@@ -11,13 +11,16 @@ public final class HomeViewModel {
     
     private let getHomeFeedUseCase: GetHomeFeedUseCase
     private let watchlistRepository: WatchlistRepository
+    private let historyRepository: HistoryRepository
     
     public init(
         getHomeFeedUseCase: GetHomeFeedUseCase,
-        watchlistRepository: WatchlistRepository
+        watchlistRepository: WatchlistRepository,
+        historyRepository: HistoryRepository = AppContainer.shared.historyRepository
     ) {
         self.getHomeFeedUseCase = getHomeFeedUseCase
         self.watchlistRepository = watchlistRepository
+        self.historyRepository = historyRepository
     }
     
     /// Loads the consolidated home feed.
@@ -100,6 +103,48 @@ public final class HomeViewModel {
             watchlistMovieIds = Set(watchlist.map { $0.id })
         } catch {
             AppLogger.ui.error("Failed to load initial watchlist status.")
+        }
+    }
+    
+    /// Removes a title from Continue Watching directly from Home screen.
+    public func removeFromContinueWatching(movieId: String) async {
+        do {
+            try await historyRepository.removeFromHistory(movieId: movieId)
+            if case .loaded(let currentData) = state {
+                let updatedContinueWatching = currentData.continueWatching.filter { $0.movieId != movieId }
+                let updatedData = HomeFeedData(
+                    featuredMovie: currentData.featuredMovie,
+                    continueWatching: updatedContinueWatching,
+                    trendingMovies: currentData.trendingMovies,
+                    popularMovies: currentData.popularMovies,
+                    genres: currentData.genres
+                )
+                self.state = .loaded(updatedData)
+            }
+            AppLogger.ui.info("Removed movie ID \(movieId) from continue watching.")
+        } catch {
+            AppLogger.ui.error("Failed to remove movie from history: \(error.localizedDescription)")
+        }
+    }
+    
+    /// Silently reloads playback progress and history without resetting the entire feed.
+    public func refreshContinueWatching() async {
+        guard case .loaded(let currentData) = state else { return }
+        do {
+            let updatedHistory = try await historyRepository.getHistory()
+            let filteredHistory = updatedHistory.filter {
+                $0.progressPercentage >= 0.01 && $0.progressPercentage <= 0.95
+            }
+            let updatedData = HomeFeedData(
+                featuredMovie: currentData.featuredMovie,
+                continueWatching: filteredHistory,
+                trendingMovies: currentData.trendingMovies,
+                popularMovies: currentData.popularMovies,
+                genres: currentData.genres
+            )
+            self.state = .loaded(updatedData)
+        } catch {
+            AppLogger.ui.error("Failed to silently refresh continue watching: \(error.localizedDescription)")
         }
     }
 }

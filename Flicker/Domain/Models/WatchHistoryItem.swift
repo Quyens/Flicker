@@ -1,7 +1,7 @@
 import Foundation
 
 /// Domain model representing a movie or episode's playback progress for Continue Watching.
-public struct WatchHistoryItem: Identifiable, Hashable, Sendable {
+public struct WatchHistoryItem: Identifiable, Hashable, Sendable, Codable {
     public var id: String { movieId }
     public let movieId: String
     public let movie: Movie

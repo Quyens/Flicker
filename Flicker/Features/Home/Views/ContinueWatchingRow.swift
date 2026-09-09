@@ -1,16 +1,19 @@
 import SwiftUI
 
-/// Horizontal carousel displaying user playback progress for Continue Watching (ROADMAP 3.2).
+/// Horizontal carousel displaying user playback progress for Continue Watching (ROADMAP Phase 9).
 public struct ContinueWatchingRow: View {
     private let items: [WatchHistoryItem]
     private let onResumeAction: (WatchHistoryItem) -> Void
+    private let onRemoveAction: ((WatchHistoryItem) -> Void)?
     
     public init(
         items: [WatchHistoryItem],
-        onResumeAction: @escaping (WatchHistoryItem) -> Void
+        onResumeAction: @escaping (WatchHistoryItem) -> Void,
+        onRemoveAction: ((WatchHistoryItem) -> Void)? = nil
     ) {
         self.items = items
         self.onResumeAction = onResumeAction
+        self.onRemoveAction = onRemoveAction
     }
     
     public var body: some View {
@@ -71,6 +74,28 @@ public struct ContinueWatchingRow: View {
                             Circle()
                                 .stroke(Color.white.opacity(0.2), lineWidth: 1)
                         )
+                    
+                    // Top-right close button to remove from Continue Watching (ROADMAP Phase 9)
+                    if let onRemoveAction {
+                        VStack {
+                            HStack {
+                                Spacer()
+                                Button {
+                                    onRemoveAction(item)
+                                } label: {
+                                    Image(systemName: "xmark")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(FlickerColors.textPrimary)
+                                        .frame(width: 24, height: 24)
+                                        .background(Color.black.opacity(0.65))
+                                        .clipShape(Circle())
+                                }
+                                .accessibilityLabel("Remove \(item.movie.title) from Continue Watching")
+                                .padding(FlickerSpacing.xSmall)
+                            }
+                            Spacer()
+                        }
+                    }
                 }
                 .frame(width: 220, height: 124)
                 .clipped()
@@ -117,12 +142,5 @@ public struct ContinueWatchingRow: View {
         }
         .buttonStyle(FlickerCardPressStyle())
         .accessibilityLabel("Resume \(item.movie.title), \(item.formattedRemainingTime)")
-    }
-}
-
-#Preview {
-    ZStack {
-        FlickerColors.backgroundPrimary.ignoresSafeArea()
-        ContinueWatchingRow(items: MockData.sampleHistory) { _ in }
     }
 }

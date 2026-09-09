@@ -54,6 +54,11 @@ public struct HomeView: View {
         .task {
             await viewModel.loadFeed()
         }
+        .onAppear {
+            Task {
+                await viewModel.refreshContinueWatching()
+            }
+        }
     }
     
     // MARK: - Loaded Feed View
@@ -80,9 +85,17 @@ public struct HomeView: View {
                 
                 // 3.2 Continue Watching
                 if !data.continueWatching.isEmpty {
-                    ContinueWatchingRow(items: data.continueWatching) { historyItem in
-                        router.navigate(to: .player(id: historyItem.movieId))
-                    }
+                    ContinueWatchingRow(
+                        items: data.continueWatching,
+                        onResumeAction: { historyItem in
+                            router.navigate(to: .player(id: historyItem.movieId))
+                        },
+                        onRemoveAction: { historyItem in
+                            Task {
+                                await viewModel.removeFromContinueWatching(movieId: historyItem.movieId)
+                            }
+                        }
+                    )
                 }
                 
                 // 3.5 Genres Browser Filter

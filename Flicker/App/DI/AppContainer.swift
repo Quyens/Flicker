@@ -20,7 +20,7 @@ public final class AppContainer {
         apiClient: APIClient? = nil,
         movieRepository: MovieRepository? = nil,
         watchlistRepository: WatchlistRepository = UserDefaultsWatchlistRepository(),
-        historyRepository: HistoryRepository = MockHistoryRepository(),
+        historyRepository: HistoryRepository = UserDefaultsHistoryRepository(),
         searchHistoryRepository: SearchHistoryRepository = UserDefaultsSearchHistoryRepository()
     ) {
         self.configuration = configuration

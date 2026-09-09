@@ -7,6 +7,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case movieDetail(id: String)
     case player(id: String)
     case watchlist
+    case history
     case profile
     case settings
     case designSystemShowcase
@@ -23,6 +24,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "player_\(id)"
         case .watchlist:
             return "watchlist"
+        case .history:
+            return "history"
         case .profile:
             return "profile"
         case .settings:

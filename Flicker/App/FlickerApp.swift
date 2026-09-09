@@ -39,6 +39,8 @@ struct FlickerApp: App {
             DesignSystemShowcaseView()
         case .watchlist:
             WatchlistView()
+        case .history:
+            WatchHistoryView()
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()
