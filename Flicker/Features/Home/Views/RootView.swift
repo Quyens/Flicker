@@ -82,20 +82,25 @@ public struct RootView: View {
                 )
                 .padding(.horizontal, FlickerSpacing.large)
                 
-                // Sample Navigation Test Button
-                Button(action: {
-                    router.navigate(to: .movieDetail(id: "preview-init"))
-                }) {
-                    HStack {
-                        Image(systemName: "play.fill")
-                        Text("Test Navigation Route")
-                            .font(FlickerTypography.titleSmall)
+                // Action Buttons
+                VStack(spacing: FlickerSpacing.small) {
+                    FlickerButton(
+                        title: "Explore Design System",
+                        icon: "paintpalette.fill",
+                        style: .primary,
+                        size: .large
+                    ) {
+                        router.navigate(to: .designSystemShowcase)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, FlickerSpacing.medium)
-                    .background(FlickerColors.brandPrimary)
-                    .foregroundStyle(FlickerColors.textPrimary)
-                    .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))
+                    
+                    FlickerButton(
+                        title: "Test Navigation Route",
+                        icon: "arrow.right.circle",
+                        style: .secondary,
+                        size: .medium
+                    ) {
+                        router.navigate(to: .movieDetail(id: "preview-init"))
+                    }
                 }
                 .padding(.horizontal, FlickerSpacing.large)
                 
@@ -122,25 +127,25 @@ public struct RootView: View {
     
     @ViewBuilder
     private func destinationView(for route: AppRoute) -> some View {
-        ZStack {
-            FlickerColors.backgroundPrimary.ignoresSafeArea()
-            VStack(spacing: FlickerSpacing.medium) {
-                Text("Route Destination")
-                    .font(FlickerTypography.titleMedium)
-                    .foregroundStyle(FlickerColors.textPrimary)
-                
-                Text(route.id)
-                    .font(FlickerTypography.caption)
-                    .foregroundStyle(FlickerColors.textSecondary)
-                
-                Button("Back") {
-                    router.pop()
+        switch route {
+        case .designSystemShowcase:
+            DesignSystemShowcaseView()
+        default:
+            ZStack {
+                FlickerColors.backgroundPrimary.ignoresSafeArea()
+                VStack(spacing: FlickerSpacing.medium) {
+                    Text("Route Destination")
+                        .font(FlickerTypography.titleMedium)
+                        .foregroundStyle(FlickerColors.textPrimary)
+                    
+                    Text(route.id)
+                        .font(FlickerTypography.caption)
+                        .foregroundStyle(FlickerColors.textSecondary)
+                    
+                    FlickerButton(title: "Back", style: .secondary) {
+                        router.pop()
+                    }
                 }
-                .padding(.horizontal, FlickerSpacing.large)
-                .padding(.vertical, FlickerSpacing.small)
-                .background(FlickerColors.surfaceGlass)
-                .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.small))
-                .foregroundStyle(FlickerColors.textPrimary)
             }
         }
     }

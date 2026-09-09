@@ -7,38 +7,62 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		8983D318FE0F4CC188CF2A2A /* FlickerRadius.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D93E9A6B724AFCAE9BC687 /* FlickerRadius.swift */; };
-		4863B8B5D22A4B43A9F0619D /* FlickerColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C70CC1B16EC84262B67C2398 /* FlickerColors.swift */; };
-		8FA58170C2774459B509B9F9 /* FlickerSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149B1C96291D47EDB183D042 /* FlickerSpacing.swift */; };
-		2899E1573AD04F49BCB92F21 /* FlickerTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB36AA126BE4FCDB8C6F6B4 /* FlickerTypography.swift */; };
-		373B89942D8949D1983B870F /* NavigationRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0D6CC31A3D438ABA240C13 /* NavigationRouter.swift */; };
-		199E310DEA29438D978E9421 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E40D82A9C9E49099542C315 /* AppRoute.swift */; };
-		A1A8D31E54B845C38D98AFEA /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ED6F2149ACB40928317C249 /* AppLogger.swift */; };
-		31D47BBACFBB4DD7A9B76CBA /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9FA2E5CF474A01828D82FC /* AppConfiguration.swift */; };
-		7E52A0A45CC646E382F0E64A /* FlickerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA30DB33076D4207B03BA44E /* FlickerApp.swift */; };
-		A10AD52755B94BF6AB586EE8 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E9A01D62EB748479C0BAB39 /* AppContainer.swift */; };
-		ADC24FA5D2A04A22B8A099D8 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FDE06E0890442DBCEB70E7 /* RootView.swift */; };
-		AAFE050628784704945CCABB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1D8B8DD40794300BBEA2909 /* Assets.xcassets */; };
+		298B5121AFE64BDAB79C458A /* AppConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94925E4BB19240FBAAE96F2E /* AppConfiguration.swift */; };
+		729A636D3BD84E9CBA97673D /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62BBE7A4014546F7873FB87B /* AppContainer.swift */; };
+		07560707578940F482A702F7 /* FlickerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEE79AFABBB4A1F8D165360 /* FlickerApp.swift */; };
+		BE6ACA3F18034C1DA82DF9DA /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F42E075CB28141D5B88ED8B7 /* AppLogger.swift */; };
+		83C3B684354D4D059ABAD9A9 /* AppRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474D5DAC150242AA8E3BEE23 /* AppRoute.swift */; };
+		1A8B74F033D84719ABBEE62E /* NavigationRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83DA6967C169442CB71C23EF /* NavigationRouter.swift */; };
+		9189EDD8B31E4F898FA3F9E2 /* FlickerColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A255F48355B48B8A1EB994D /* FlickerColors.swift */; };
+		7114FF8B26AC4D7BA4A44D01 /* FlickerBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB9103FA67947A9B58B2B5D /* FlickerBadge.swift */; };
+		0C9755F20F3646F1BEC6C742 /* FlickerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B2627FA6834967B615666C /* FlickerButton.swift */; };
+		F6D38D3AD1D24C9EAD4C7019 /* FlickerEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1AB0CC7FBD448628D0DB529 /* FlickerEmptyState.swift */; };
+		1DB1F29980104CF689FEB614 /* FlickerErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA49FB485B3437785CD89A9 /* FlickerErrorView.swift */; };
+		AC81F0CBA63B450E91CD7BA8 /* FlickerLoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0168FA50B11C402F9D5CF50B /* FlickerLoadingView.swift */; };
+		07EA94D86A1E4CE4A226303D /* FlickerMovieCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77C55327AF9B4FE6BF75021F /* FlickerMovieCard.swift */; };
+		631BC843855744D2AE1E6EB8 /* FlickerPoster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 348004DA93004DBB9D884D4D /* FlickerPoster.swift */; };
+		AE1B2D2F68E34EF083C458A6 /* FlickerSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AB34ADB86740AB9A804EB3 /* FlickerSectionHeader.swift */; };
+		325FFFB8453C479E96AE8051 /* FlickerSkeleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FACD7DC975B9498EAC5BAE98 /* FlickerSkeleton.swift */; };
+		867EE380D02248B5B31E704E /* FlickerIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEC4380036747FE9A0DC538 /* FlickerIcons.swift */; };
+		C57B47BEEA0B4AAB9372E7D6 /* FlickerRadius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 604C4209D1594567BA22F0B5 /* FlickerRadius.swift */; };
+		A7228D33A2444E2380EAEA96 /* FlickerShadows.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66131C8DAF34C8E99C0A8DE /* FlickerShadows.swift */; };
+		5AEE60BE72104E9DB5FEB3A0 /* FlickerSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3429AA5BF77D49C09E50F512 /* FlickerSpacing.swift */; };
+		BBBFC044C035426E8930BAF5 /* FlickerTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DB5F4DB30F4CF4B37464E0 /* FlickerTypography.swift */; };
+		38C591BC676C413FAC64D9C8 /* DesignSystemShowcaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EFD554ACD2C4680AC721762 /* DesignSystemShowcaseView.swift */; };
+		5EDBBE0D24054BF89B517764 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72EAE47DEF6F479788F396CC /* RootView.swift */; };
+		AABD349D7E4A4DBA84EAD9EC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 87FB5A45A78049E4A21622DE /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		6FBD04B968B6499BA47BDED6 /* Flicker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flicker.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A0D93E9A6B724AFCAE9BC687 /* FlickerRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerRadius.swift"; sourceTree = "<group>"; };
-		C70CC1B16EC84262B67C2398 /* FlickerColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerColors.swift"; sourceTree = "<group>"; };
-		149B1C96291D47EDB183D042 /* FlickerSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerSpacing.swift"; sourceTree = "<group>"; };
-		AAB36AA126BE4FCDB8C6F6B4 /* FlickerTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerTypography.swift"; sourceTree = "<group>"; };
-		1D0D6CC31A3D438ABA240C13 /* NavigationRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NavigationRouter.swift"; sourceTree = "<group>"; };
-		3E40D82A9C9E49099542C315 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppRoute.swift"; sourceTree = "<group>"; };
-		4ED6F2149ACB40928317C249 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppLogger.swift"; sourceTree = "<group>"; };
-		FF9FA2E5CF474A01828D82FC /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConfiguration.swift"; sourceTree = "<group>"; };
-		DA30DB33076D4207B03BA44E /* FlickerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerApp.swift"; sourceTree = "<group>"; };
-		5E9A01D62EB748479C0BAB39 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppContainer.swift"; sourceTree = "<group>"; };
-		F2FDE06E0890442DBCEB70E7 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView.swift"; sourceTree = "<group>"; };
-		A1D8B8DD40794300BBEA2909 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		8C99F274DB5645259C36925C /* Flicker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flicker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		94925E4BB19240FBAAE96F2E /* AppConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConfiguration.swift"; sourceTree = "<group>"; };
+		62BBE7A4014546F7873FB87B /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppContainer.swift"; sourceTree = "<group>"; };
+		ABEE79AFABBB4A1F8D165360 /* FlickerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerApp.swift"; sourceTree = "<group>"; };
+		F42E075CB28141D5B88ED8B7 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppLogger.swift"; sourceTree = "<group>"; };
+		474D5DAC150242AA8E3BEE23 /* AppRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppRoute.swift"; sourceTree = "<group>"; };
+		83DA6967C169442CB71C23EF /* NavigationRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NavigationRouter.swift"; sourceTree = "<group>"; };
+		7A255F48355B48B8A1EB994D /* FlickerColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerColors.swift"; sourceTree = "<group>"; };
+		EFB9103FA67947A9B58B2B5D /* FlickerBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerBadge.swift"; sourceTree = "<group>"; };
+		E1B2627FA6834967B615666C /* FlickerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerButton.swift"; sourceTree = "<group>"; };
+		C1AB0CC7FBD448628D0DB529 /* FlickerEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerEmptyState.swift"; sourceTree = "<group>"; };
+		3DA49FB485B3437785CD89A9 /* FlickerErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerErrorView.swift"; sourceTree = "<group>"; };
+		0168FA50B11C402F9D5CF50B /* FlickerLoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerLoadingView.swift"; sourceTree = "<group>"; };
+		77C55327AF9B4FE6BF75021F /* FlickerMovieCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerMovieCard.swift"; sourceTree = "<group>"; };
+		348004DA93004DBB9D884D4D /* FlickerPoster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerPoster.swift"; sourceTree = "<group>"; };
+		76AB34ADB86740AB9A804EB3 /* FlickerSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerSectionHeader.swift"; sourceTree = "<group>"; };
+		FACD7DC975B9498EAC5BAE98 /* FlickerSkeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerSkeleton.swift"; sourceTree = "<group>"; };
+		4BEC4380036747FE9A0DC538 /* FlickerIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerIcons.swift"; sourceTree = "<group>"; };
+		604C4209D1594567BA22F0B5 /* FlickerRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerRadius.swift"; sourceTree = "<group>"; };
+		F66131C8DAF34C8E99C0A8DE /* FlickerShadows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerShadows.swift"; sourceTree = "<group>"; };
+		3429AA5BF77D49C09E50F512 /* FlickerSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerSpacing.swift"; sourceTree = "<group>"; };
+		A5DB5F4DB30F4CF4B37464E0 /* FlickerTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlickerTypography.swift"; sourceTree = "<group>"; };
+		6EFD554ACD2C4680AC721762 /* DesignSystemShowcaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DesignSystemShowcaseView.swift"; sourceTree = "<group>"; };
+		72EAE47DEF6F479788F396CC /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView.swift"; sourceTree = "<group>"; };
+		87FB5A45A78049E4A21622DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		90A791F653014951B67D266F /* Frameworks */ = {
+		900408FF4E5B49A2AE496362 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -48,283 +72,319 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9C26A4365A4D4235B1EA10E0 /* Products */ = {
+		4B1AE4D93B5B4B61A95ED215 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				6FBD04B968B6499BA47BDED6 /* Flicker.app */,
+				8C99F274DB5645259C36925C /* Flicker.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		0ACF8D3877D142DD9A5F1C4E /* Flicker */ = {
+		D7586FB2538B4103A8FF2FCF /* Flicker */ = {
 			isa = PBXGroup;
 			children = (
-				576194F95A514D9EA639B5EC /* DesignSystem */,
-				3E2011FF67B843D08E896B87 /* Core */,
-				9B0F8E2FBA8446F890917039 /* App */,
-				325672C7C7A040CF9FC81CF4 /* Resources */,
-				5915E92523604FC8B6515703 /* Features */,
-				52CCDBBA6CFD4C59A012F216 /* Data */,
-				D907455286D24208AF9E31B7 /* Domain */,
+				65F111CDD65247DE80C5E344 /* App */,
+				43D3C3BB3B4D4C68B8C5D910 /* Core */,
+				F38A7D2CAE854B3A9B82B170 /* Data */,
+				FB850EEEB6384E12A347F4DF /* DesignSystem */,
+				127EED748B394F2BAAEED79F /* Domain */,
+				15B43B4487EE441D9227D9CB /* Features */,
+				09C5C41A91B24C7BB6D2B71F /* Resources */,
 			);
 			path = "Flicker";
 			sourceTree = "<group>";
 		};
-		576194F95A514D9EA639B5EC /* DesignSystem */ = {
+		65F111CDD65247DE80C5E344 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				48AACB009B064C4393715321 /* Radius */,
-				E2CC8D8B05C14896B415342D /* Colors */,
-				61A13A1DDA994A27B4BAA1AA /* Spacing */,
-				615466A9574A437C821FADF0 /* Typography */,
-			);
-			path = "DesignSystem";
-			sourceTree = "<group>";
-		};
-		48AACB009B064C4393715321 /* Radius */ = {
-			isa = PBXGroup;
-			children = (
-				A0D93E9A6B724AFCAE9BC687 /* FlickerRadius.swift */,
-			);
-			path = "Radius";
-			sourceTree = "<group>";
-		};
-		E2CC8D8B05C14896B415342D /* Colors */ = {
-			isa = PBXGroup;
-			children = (
-				C70CC1B16EC84262B67C2398 /* FlickerColors.swift */,
-			);
-			path = "Colors";
-			sourceTree = "<group>";
-		};
-		61A13A1DDA994A27B4BAA1AA /* Spacing */ = {
-			isa = PBXGroup;
-			children = (
-				149B1C96291D47EDB183D042 /* FlickerSpacing.swift */,
-			);
-			path = "Spacing";
-			sourceTree = "<group>";
-		};
-		615466A9574A437C821FADF0 /* Typography */ = {
-			isa = PBXGroup;
-			children = (
-				AAB36AA126BE4FCDB8C6F6B4 /* FlickerTypography.swift */,
-			);
-			path = "Typography";
-			sourceTree = "<group>";
-		};
-		3E2011FF67B843D08E896B87 /* Core */ = {
-			isa = PBXGroup;
-			children = (
-				3A80E951F65344E3A721B322 /* Navigation */,
-				7C02EF25EF6344708EB91E19 /* Logging */,
-			);
-			path = "Core";
-			sourceTree = "<group>";
-		};
-		3A80E951F65344E3A721B322 /* Navigation */ = {
-			isa = PBXGroup;
-			children = (
-				1D0D6CC31A3D438ABA240C13 /* NavigationRouter.swift */,
-				3E40D82A9C9E49099542C315 /* AppRoute.swift */,
-			);
-			path = "Navigation";
-			sourceTree = "<group>";
-		};
-		7C02EF25EF6344708EB91E19 /* Logging */ = {
-			isa = PBXGroup;
-			children = (
-				4ED6F2149ACB40928317C249 /* AppLogger.swift */,
-			);
-			path = "Logging";
-			sourceTree = "<group>";
-		};
-		9B0F8E2FBA8446F890917039 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				4FC1409A9708402380C79619 /* DI */,
-				FF9FA2E5CF474A01828D82FC /* AppConfiguration.swift */,
-				DA30DB33076D4207B03BA44E /* FlickerApp.swift */,
+				AF1E5DE4E2234F18B83AE330 /* DI */,
+				94925E4BB19240FBAAE96F2E /* AppConfiguration.swift */,
+				ABEE79AFABBB4A1F8D165360 /* FlickerApp.swift */,
 			);
 			path = "App";
 			sourceTree = "<group>";
 		};
-		4FC1409A9708402380C79619 /* DI */ = {
+		AF1E5DE4E2234F18B83AE330 /* DI */ = {
 			isa = PBXGroup;
 			children = (
-				5E9A01D62EB748479C0BAB39 /* AppContainer.swift */,
+				62BBE7A4014546F7873FB87B /* AppContainer.swift */,
 			);
 			path = "DI";
 			sourceTree = "<group>";
 		};
-		325672C7C7A040CF9FC81CF4 /* Resources */ = {
+		43D3C3BB3B4D4C68B8C5D910 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				A1D8B8DD40794300BBEA2909 /* Assets.xcassets */,
+				A3595AF5E15A46099A7FBE8C /* Logging */,
+				54AA4BFE0D564371B575EA81 /* Navigation */,
 			);
-			path = "Resources";
+			path = "Core";
 			sourceTree = "<group>";
 		};
-		5915E92523604FC8B6515703 /* Features */ = {
+		A3595AF5E15A46099A7FBE8C /* Logging */ = {
 			isa = PBXGroup;
 			children = (
-				F23CEF08772646C5841A227F /* Home */,
-				680B75CA7A6C40B58533F475 /* Search */,
-				B5E0DE9996B84394AC806EDB /* Profile */,
-				D37A53FCF3A0489FB7D2B09E /* MovieDetail */,
-				20420340914443BAA9D90B61 /* Watchlist */,
-				9A6C3F296C7E47CE987BE2DA /* Player */,
+				F42E075CB28141D5B88ED8B7 /* AppLogger.swift */,
 			);
-			path = "Features";
+			path = "Logging";
 			sourceTree = "<group>";
 		};
-		F23CEF08772646C5841A227F /* Home */ = {
+		54AA4BFE0D564371B575EA81 /* Navigation */ = {
 			isa = PBXGroup;
 			children = (
-				6E4521886A9E417EA9C9230D /* Views */,
+				474D5DAC150242AA8E3BEE23 /* AppRoute.swift */,
+				83DA6967C169442CB71C23EF /* NavigationRouter.swift */,
 			);
-			path = "Home";
+			path = "Navigation";
 			sourceTree = "<group>";
 		};
-		6E4521886A9E417EA9C9230D /* Views */ = {
+		F38A7D2CAE854B3A9B82B170 /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				F2FDE06E0890442DBCEB70E7 /* RootView.swift */,
-			);
-			path = "Views";
-			sourceTree = "<group>";
-		};
-		680B75CA7A6C40B58533F475 /* Search */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Search";
-			sourceTree = "<group>";
-		};
-		B5E0DE9996B84394AC806EDB /* Profile */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Profile";
-			sourceTree = "<group>";
-		};
-		D37A53FCF3A0489FB7D2B09E /* MovieDetail */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "MovieDetail";
-			sourceTree = "<group>";
-		};
-		20420340914443BAA9D90B61 /* Watchlist */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Watchlist";
-			sourceTree = "<group>";
-		};
-		9A6C3F296C7E47CE987BE2DA /* Player */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Player";
-			sourceTree = "<group>";
-		};
-		52CCDBBA6CFD4C59A012F216 /* Data */ = {
-			isa = PBXGroup;
-			children = (
-				15105E24F1C048A0AF3BAA7E /* Repositories */,
-				803E7C124035427E90F3615E /* Local */,
-				CD7949A4D0CC49CB993E9A61 /* DTOs */,
-				57E113D8FC9B41E498EFD678 /* API */,
-				AD6C5FB4CE4049CCA5EF532B /* Mappers */,
+				2D4C87BD143A4764BF4CD703 /* API */,
+				430D68DA578E4A8FB6812267 /* DTOs */,
+				531CBB0D04C94E8793681787 /* Local */,
+				F445B0FB3BC047B39481E11A /* Mappers */,
+				20F1788CA348424C85BE56B8 /* Repositories */,
 			);
 			path = "Data";
 			sourceTree = "<group>";
 		};
-		15105E24F1C048A0AF3BAA7E /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Repositories";
-			sourceTree = "<group>";
-		};
-		803E7C124035427E90F3615E /* Local */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "Local";
-			sourceTree = "<group>";
-		};
-		CD7949A4D0CC49CB993E9A61 /* DTOs */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "DTOs";
-			sourceTree = "<group>";
-		};
-		57E113D8FC9B41E498EFD678 /* API */ = {
+		2D4C87BD143A4764BF4CD703 /* API */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = "API";
 			sourceTree = "<group>";
 		};
-		AD6C5FB4CE4049CCA5EF532B /* Mappers */ = {
+		430D68DA578E4A8FB6812267 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "DTOs";
+			sourceTree = "<group>";
+		};
+		531CBB0D04C94E8793681787 /* Local */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Local";
+			sourceTree = "<group>";
+		};
+		F445B0FB3BC047B39481E11A /* Mappers */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = "Mappers";
 			sourceTree = "<group>";
 		};
-		D907455286D24208AF9E31B7 /* Domain */ = {
-			isa = PBXGroup;
-			children = (
-				DCAF01CB94154AECB169ABF4 /* Repositories */,
-				AA7EEEF15B3A42849670A11A /* Models */,
-				6B1D056C2E4A4D2C84DE4566 /* UseCases */,
-			);
-			path = "Domain";
-			sourceTree = "<group>";
-		};
-		DCAF01CB94154AECB169ABF4 /* Repositories */ = {
+		20F1788CA348424C85BE56B8 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = "Repositories";
 			sourceTree = "<group>";
 		};
-		AA7EEEF15B3A42849670A11A /* Models */ = {
+		FB850EEEB6384E12A347F4DF /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				9F832DCBE4D947C0B1643496 /* Colors */,
+				4BC5D773B03549648B84BEFA /* Components */,
+				0D6C10D768BD4018ACC0A3A8 /* Icons */,
+				61EE0E5EE47A418E97F7A045 /* Radius */,
+				6D68E4AF89064EB09FC9D017 /* Shadows */,
+				94B13F949106427EBDC4079D /* Spacing */,
+				21BA46B5DD62437787CB6729 /* Typography */,
+			);
+			path = "DesignSystem";
+			sourceTree = "<group>";
+		};
+		9F832DCBE4D947C0B1643496 /* Colors */ = {
+			isa = PBXGroup;
+			children = (
+				7A255F48355B48B8A1EB994D /* FlickerColors.swift */,
+			);
+			path = "Colors";
+			sourceTree = "<group>";
+		};
+		4BC5D773B03549648B84BEFA /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				EFB9103FA67947A9B58B2B5D /* FlickerBadge.swift */,
+				E1B2627FA6834967B615666C /* FlickerButton.swift */,
+				C1AB0CC7FBD448628D0DB529 /* FlickerEmptyState.swift */,
+				3DA49FB485B3437785CD89A9 /* FlickerErrorView.swift */,
+				0168FA50B11C402F9D5CF50B /* FlickerLoadingView.swift */,
+				77C55327AF9B4FE6BF75021F /* FlickerMovieCard.swift */,
+				348004DA93004DBB9D884D4D /* FlickerPoster.swift */,
+				76AB34ADB86740AB9A804EB3 /* FlickerSectionHeader.swift */,
+				FACD7DC975B9498EAC5BAE98 /* FlickerSkeleton.swift */,
+			);
+			path = "Components";
+			sourceTree = "<group>";
+		};
+		0D6C10D768BD4018ACC0A3A8 /* Icons */ = {
+			isa = PBXGroup;
+			children = (
+				4BEC4380036747FE9A0DC538 /* FlickerIcons.swift */,
+			);
+			path = "Icons";
+			sourceTree = "<group>";
+		};
+		61EE0E5EE47A418E97F7A045 /* Radius */ = {
+			isa = PBXGroup;
+			children = (
+				604C4209D1594567BA22F0B5 /* FlickerRadius.swift */,
+			);
+			path = "Radius";
+			sourceTree = "<group>";
+		};
+		6D68E4AF89064EB09FC9D017 /* Shadows */ = {
+			isa = PBXGroup;
+			children = (
+				F66131C8DAF34C8E99C0A8DE /* FlickerShadows.swift */,
+			);
+			path = "Shadows";
+			sourceTree = "<group>";
+		};
+		94B13F949106427EBDC4079D /* Spacing */ = {
+			isa = PBXGroup;
+			children = (
+				3429AA5BF77D49C09E50F512 /* FlickerSpacing.swift */,
+			);
+			path = "Spacing";
+			sourceTree = "<group>";
+		};
+		21BA46B5DD62437787CB6729 /* Typography */ = {
+			isa = PBXGroup;
+			children = (
+				A5DB5F4DB30F4CF4B37464E0 /* FlickerTypography.swift */,
+			);
+			path = "Typography";
+			sourceTree = "<group>";
+		};
+		127EED748B394F2BAAEED79F /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				36B62B8350F740F7B1B08628 /* Models */,
+				2CFBEBB021EB49ABAB7BF641 /* Repositories */,
+				484034D5E34C43F4997D8794 /* UseCases */,
+			);
+			path = "Domain";
+			sourceTree = "<group>";
+		};
+		36B62B8350F740F7B1B08628 /* Models */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = "Models";
 			sourceTree = "<group>";
 		};
-		6B1D056C2E4A4D2C84DE4566 /* UseCases */ = {
+		2CFBEBB021EB49ABAB7BF641 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Repositories";
+			sourceTree = "<group>";
+		};
+		484034D5E34C43F4997D8794 /* UseCases */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = "UseCases";
 			sourceTree = "<group>";
 		};
-		36DE8CA6512A440087C7A7FA = {
+		15B43B4487EE441D9227D9CB /* Features */ = {
 			isa = PBXGroup;
 			children = (
-				0ACF8D3877D142DD9A5F1C4E /* Flicker */,
-				9C26A4365A4D4235B1EA10E0 /* Products */,
+				2829576835F8422FBEE7669D /* Home */,
+				3EF109A1C6F643CE8A842BA4 /* MovieDetail */,
+				76381FFC00E2419BB5F43384 /* Player */,
+				C8696A2529F9415B8EB76B39 /* Profile */,
+				5C7F190B32604DBAAB2EFF67 /* Search */,
+				177F25C3C67E4EE1A09FDD0A /* Watchlist */,
+			);
+			path = "Features";
+			sourceTree = "<group>";
+		};
+		2829576835F8422FBEE7669D /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				1AA834FEB5EA49919144716F /* Views */,
+			);
+			path = "Home";
+			sourceTree = "<group>";
+		};
+		1AA834FEB5EA49919144716F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6EFD554ACD2C4680AC721762 /* DesignSystemShowcaseView.swift */,
+				72EAE47DEF6F479788F396CC /* RootView.swift */,
+			);
+			path = "Views";
+			sourceTree = "<group>";
+		};
+		3EF109A1C6F643CE8A842BA4 /* MovieDetail */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "MovieDetail";
+			sourceTree = "<group>";
+		};
+		76381FFC00E2419BB5F43384 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Player";
+			sourceTree = "<group>";
+		};
+		C8696A2529F9415B8EB76B39 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Profile";
+			sourceTree = "<group>";
+		};
+		5C7F190B32604DBAAB2EFF67 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Search";
+			sourceTree = "<group>";
+		};
+		177F25C3C67E4EE1A09FDD0A /* Watchlist */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "Watchlist";
+			sourceTree = "<group>";
+		};
+		09C5C41A91B24C7BB6D2B71F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				87FB5A45A78049E4A21622DE /* Assets.xcassets */,
+			);
+			path = "Resources";
+			sourceTree = "<group>";
+		};
+		B08350F4845F402BAADBF0BE = {
+			isa = PBXGroup;
+			children = (
+				D7586FB2538B4103A8FF2FCF /* Flicker */,
+				4B1AE4D93B5B4B61A95ED215 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		9285D8CFB67747AC827B9150 /* Flicker */ = {
+		2C06AA2E2B3A4A82A3B8DB7B /* Flicker */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 3A8A277DD54E47288C8CA421 /* Build configuration list for PBXNativeTarget "Flicker" */;
+			buildConfigurationList = B4928451114244B2B44BC81F /* Build configuration list for PBXNativeTarget "Flicker" */;
 			buildPhases = (
-				58DC93068969471A87B6D0C5 /* Sources */,
-				90A791F653014951B67D266F /* Frameworks */,
-				66D45B31AFC146749176780E /* Resources */,
+				4F675DDB7FB6432A9387A82B /* Sources */,
+				900408FF4E5B49A2AE496362 /* Frameworks */,
+				C36B2DABA92B4741B20AEC81 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -332,19 +392,19 @@
 			);
 			name = Flicker;
 			productName = Flicker;
-			productReference = 6FBD04B968B6499BA47BDED6 /* Flicker.app */;
+			productReference = 8C99F274DB5645259C36925C /* Flicker.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		FADC6367637946A28A905843 /* Project object */ = {
+		E4933F4346C54BF28BB834B2 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = 576476FDACC64E8198C6A228 /* Build configuration list for PBXProject "Flicker" */;
+			buildConfigurationList = 2144D081E1254998876A0B26 /* Build configuration list for PBXProject "Flicker" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -352,50 +412,62 @@
 				en,
 				Base,
 			);
-			mainGroup = 36DE8CA6512A440087C7A7FA;
-			productRefGroup = 9C26A4365A4D4235B1EA10E0 /* Products */;
+			mainGroup = B08350F4845F402BAADBF0BE;
+			productRefGroup = 4B1AE4D93B5B4B61A95ED215 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9285D8CFB67747AC827B9150 /* Flicker */,
+				2C06AA2E2B3A4A82A3B8DB7B /* Flicker */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		66D45B31AFC146749176780E /* Resources */ = {
+		C36B2DABA92B4741B20AEC81 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AAFE050628784704945CCABB /* Assets.xcassets in Resources */,
+				AABD349D7E4A4DBA84EAD9EC /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		58DC93068969471A87B6D0C5 /* Sources */ = {
+		4F675DDB7FB6432A9387A82B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8983D318FE0F4CC188CF2A2A /* FlickerRadius.swift in Sources */,
-				4863B8B5D22A4B43A9F0619D /* FlickerColors.swift in Sources */,
-				8FA58170C2774459B509B9F9 /* FlickerSpacing.swift in Sources */,
-				2899E1573AD04F49BCB92F21 /* FlickerTypography.swift in Sources */,
-				373B89942D8949D1983B870F /* NavigationRouter.swift in Sources */,
-				199E310DEA29438D978E9421 /* AppRoute.swift in Sources */,
-				A1A8D31E54B845C38D98AFEA /* AppLogger.swift in Sources */,
-				31D47BBACFBB4DD7A9B76CBA /* AppConfiguration.swift in Sources */,
-				7E52A0A45CC646E382F0E64A /* FlickerApp.swift in Sources */,
-				A10AD52755B94BF6AB586EE8 /* AppContainer.swift in Sources */,
-				ADC24FA5D2A04A22B8A099D8 /* RootView.swift in Sources */,
+				298B5121AFE64BDAB79C458A /* AppConfiguration.swift in Sources */,
+				729A636D3BD84E9CBA97673D /* AppContainer.swift in Sources */,
+				07560707578940F482A702F7 /* FlickerApp.swift in Sources */,
+				BE6ACA3F18034C1DA82DF9DA /* AppLogger.swift in Sources */,
+				83C3B684354D4D059ABAD9A9 /* AppRoute.swift in Sources */,
+				1A8B74F033D84719ABBEE62E /* NavigationRouter.swift in Sources */,
+				9189EDD8B31E4F898FA3F9E2 /* FlickerColors.swift in Sources */,
+				7114FF8B26AC4D7BA4A44D01 /* FlickerBadge.swift in Sources */,
+				0C9755F20F3646F1BEC6C742 /* FlickerButton.swift in Sources */,
+				F6D38D3AD1D24C9EAD4C7019 /* FlickerEmptyState.swift in Sources */,
+				1DB1F29980104CF689FEB614 /* FlickerErrorView.swift in Sources */,
+				AC81F0CBA63B450E91CD7BA8 /* FlickerLoadingView.swift in Sources */,
+				07EA94D86A1E4CE4A226303D /* FlickerMovieCard.swift in Sources */,
+				631BC843855744D2AE1E6EB8 /* FlickerPoster.swift in Sources */,
+				AE1B2D2F68E34EF083C458A6 /* FlickerSectionHeader.swift in Sources */,
+				325FFFB8453C479E96AE8051 /* FlickerSkeleton.swift in Sources */,
+				867EE380D02248B5B31E704E /* FlickerIcons.swift in Sources */,
+				C57B47BEEA0B4AAB9372E7D6 /* FlickerRadius.swift in Sources */,
+				A7228D33A2444E2380EAEA96 /* FlickerShadows.swift in Sources */,
+				5AEE60BE72104E9DB5FEB3A0 /* FlickerSpacing.swift in Sources */,
+				BBBFC044C035426E8930BAF5 /* FlickerTypography.swift in Sources */,
+				38C591BC676C413FAC64D9C8 /* DesignSystemShowcaseView.swift in Sources */,
+				5EDBBE0D24054BF89B517764 /* RootView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		5461214B34F147C7AE4B23C8 /* Debug */ = {
+		F41C73E24DDB4FA389CC88EF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -424,7 +496,7 @@
 			};
 			name = Debug;
 		};
-		C80FA3FB2A7345FDA578C1BE /* Release */ = {
+		0E1B0C6EB7E049D9ABCCCC75 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -446,7 +518,7 @@
 			};
 			name = Release;
 		};
-		7CF79CE4421A41F3A42239A2 /* Debug */ = {
+		DD9EC5BC417440F08AB53B42 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -469,7 +541,7 @@
 			};
 			name = Debug;
 		};
-		DC1EB0B5D85F43F98B28B35B /* Release */ = {
+		2E3D36491A414C10860155D2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -495,25 +567,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		576476FDACC64E8198C6A228 /* Build configuration list for PBXProject "Flicker" */ = {
+		2144D081E1254998876A0B26 /* Build configuration list for PBXProject "Flicker" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				5461214B34F147C7AE4B23C8 /* Debug */,
-				C80FA3FB2A7345FDA578C1BE /* Release */,
+				F41C73E24DDB4FA389CC88EF /* Debug */,
+				0E1B0C6EB7E049D9ABCCCC75 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		3A8A277DD54E47288C8CA421 /* Build configuration list for PBXNativeTarget "Flicker" */ = {
+		B4928451114244B2B44BC81F /* Build configuration list for PBXNativeTarget "Flicker" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				7CF79CE4421A41F3A42239A2 /* Debug */,
-				DC1EB0B5D85F43F98B28B35B /* Release */,
+				DD9EC5BC417440F08AB53B42 /* Debug */,
+				2E3D36491A414C10860155D2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = FADC6367637946A28A905843 /* Project object */;
+	rootObject = E4933F4346C54BF28BB834B2 /* Project object */;
 }

@@ -9,6 +9,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case watchlist
     case profile
     case settings
+    case designSystemShowcase
     
     public var id: String {
         switch self {
@@ -26,6 +27,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "profile"
         case .settings:
             return "settings"
+        case .designSystemShowcase:
+            return "designSystemShowcase"
         }
     }
 }
