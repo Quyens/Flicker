@@ -7,6 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		411356BF24C04314BAAF19E5 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264E9FC97F944EFA9DADD8C9 /* Review.swift */; };
+		EB4E4CD3534D437D9E962D24 /* ReviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF7DD732D9C4AB9AA414D36 /* ReviewRepository.swift */; };
+		CC1B099DC81F45D386FD3330 /* ReviewUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F83CC9614054180B1B0E666 /* ReviewUseCases.swift */; };
+		50AC591D818C4549804CF067 /* UserDefaultsReviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C366A11C8D71431A823A5535 /* UserDefaultsReviewRepository.swift */; };
+		1E85B872B4D74E23976002DF /* ReviewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA36CC7EFBEC4B01951BAFB5 /* ReviewState.swift */; };
+		3833E12216E2402B97A51F91 /* ReviewsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D6481C75C9490EBF7F8089 /* ReviewsViewModel.swift */; };
+		0BE3A5E6EDA44EEEAC32E7CE /* WriteReviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D40949697C9499E85B8D281 /* WriteReviewSheet.swift */; };
+		3D7BF31726194034A197DAFB /* ReviewCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F911D4FF618F4C11B63DC647 /* ReviewCardView.swift */; };
+		52AC753ABA6145F3B34B2554 /* MovieReviewsSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB425A4EADAD4BF38DDC5305 /* MovieReviewsSectionView.swift */; };
+		E1CA35EF121047E59A9C0AC0 /* AllReviewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A76D80DF1A1F4E059D893A0A /* AllReviewsView.swift */; };
 		2651C61029C54240A48BE265 /* PersonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA63612EFC54D5488CE8D58 /* PersonDetailView.swift */; };
 		FDE07144809648978C48C11F /* DiscoveryFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */; };
 		671ABD6C3B5B4C02B863F77D /* DiscoveryUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */; };
@@ -136,6 +146,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		264E9FC97F944EFA9DADD8C9 /* Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/Review.swift"; sourceTree = "<group>"; };
+		FEF7DD732D9C4AB9AA414D36 /* ReviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/ReviewRepository.swift"; sourceTree = "<group>"; };
+		0F83CC9614054180B1B0E666 /* ReviewUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/ReviewUseCases.swift"; sourceTree = "<group>"; };
+		C366A11C8D71431A823A5535 /* UserDefaultsReviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Data/Repositories/Local/UserDefaultsReviewRepository.swift"; sourceTree = "<group>"; };
+		CA36CC7EFBEC4B01951BAFB5 /* ReviewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Reviews/ViewModels/ReviewState.swift"; sourceTree = "<group>"; };
+		C8D6481C75C9490EBF7F8089 /* ReviewsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Reviews/ViewModels/ReviewsViewModel.swift"; sourceTree = "<group>"; };
+		5D40949697C9499E85B8D281 /* WriteReviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Reviews/Views/WriteReviewSheet.swift"; sourceTree = "<group>"; };
+		F911D4FF618F4C11B63DC647 /* ReviewCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Reviews/Views/ReviewCardView.swift"; sourceTree = "<group>"; };
+		DB425A4EADAD4BF38DDC5305 /* MovieReviewsSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Reviews/Views/MovieReviewsSectionView.swift"; sourceTree = "<group>"; };
+		A76D80DF1A1F4E059D893A0A /* AllReviewsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Reviews/Views/AllReviewsView.swift"; sourceTree = "<group>"; };
 		7FA63612EFC54D5488CE8D58 /* PersonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/Views/PersonDetailView.swift"; sourceTree = "<group>"; };
 		CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/DiscoveryFilter.swift"; sourceTree = "<group>"; };
 		E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/DiscoveryUseCases.swift"; sourceTree = "<group>"; };
@@ -406,6 +426,16 @@
 				BF1C1161D57A4ADB9DD0998D /* DiscoveryMovieCard.swift */,
 				56BB8E299A814A77B3BE8E69 /* DiscoveryView.swift */,
 				7FA63612EFC54D5488CE8D58 /* PersonDetailView.swift */,
+				264E9FC97F944EFA9DADD8C9 /* Review.swift */,
+				FEF7DD732D9C4AB9AA414D36 /* ReviewRepository.swift */,
+				0F83CC9614054180B1B0E666 /* ReviewUseCases.swift */,
+				C366A11C8D71431A823A5535 /* UserDefaultsReviewRepository.swift */,
+				CA36CC7EFBEC4B01951BAFB5 /* ReviewState.swift */,
+				C8D6481C75C9490EBF7F8089 /* ReviewsViewModel.swift */,
+				5D40949697C9499E85B8D281 /* WriteReviewSheet.swift */,
+				F911D4FF618F4C11B63DC647 /* ReviewCardView.swift */,
+				DB425A4EADAD4BF38DDC5305 /* MovieReviewsSectionView.swift */,
+				A76D80DF1A1F4E059D893A0A /* AllReviewsView.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -611,6 +641,16 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				B97D0167B5AB43CB822F1033 /* DiscoveryMovieCard.swift in Sources */,
 				7A519353C7C0431CA64B2B65 /* DiscoveryView.swift in Sources */,
 				2651C61029C54240A48BE265 /* PersonDetailView.swift in Sources */,
+				411356BF24C04314BAAF19E5 /* Review.swift in Sources */,
+				EB4E4CD3534D437D9E962D24 /* ReviewRepository.swift in Sources */,
+				CC1B099DC81F45D386FD3330 /* ReviewUseCases.swift in Sources */,
+				50AC591D818C4549804CF067 /* UserDefaultsReviewRepository.swift in Sources */,
+				1E85B872B4D74E23976002DF /* ReviewState.swift in Sources */,
+				3833E12216E2402B97A51F91 /* ReviewsViewModel.swift in Sources */,
+				0BE3A5E6EDA44EEEAC32E7CE /* WriteReviewSheet.swift in Sources */,
+				3D7BF31726194034A197DAFB /* ReviewCardView.swift in Sources */,
+				52AC753ABA6145F3B34B2554 /* MovieReviewsSectionView.swift in Sources */,
+				E1CA35EF121047E59A9C0AC0 /* AllReviewsView.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -53,6 +53,8 @@ struct FlickerApp: App {
             DiscoveryView(initialCategory: category)
         case .personDetail(let person):
             PersonDetailView(person: person)
+        case .movieReviews(let movieId, let movieTitle):
+            AllReviewsView(movieId: movieId, movieTitle: movieTitle)
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()

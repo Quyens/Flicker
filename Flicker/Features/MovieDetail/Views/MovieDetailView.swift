@@ -97,6 +97,12 @@ public struct MovieDetailView: View {
                 SimilarMoviesSection(movies: similar) { selectedSimilar in
                     router.navigate(to: .movieDetail(id: selectedSimilar.id))
                 }
+                
+                // 6. Audience Ratings & Reviews Section (Phase 12)
+                MovieReviewsSectionView(
+                    movieId: movie.id,
+                    movieTitle: movie.title
+                )
             }
             .padding(.bottom, FlickerSpacing.xxxLarge)
         }

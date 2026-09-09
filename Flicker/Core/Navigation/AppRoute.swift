@@ -14,6 +14,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case register
     case discovery(category: DiscoveryCategory? = nil)
     case personDetail(person: Person)
+    case movieReviews(movieId: String, movieTitle: String)
     case settings
     case designSystemShowcase
     
@@ -43,6 +44,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "discovery_\(category?.rawValue ?? "all")"
         case .personDetail(let person):
             return "personDetail_\(person.id)"
+        case .movieReviews(let movieId, _):
+            return "movieReviews_\(movieId)"
         case .settings:
             return "settings"
         case .designSystemShowcase:
