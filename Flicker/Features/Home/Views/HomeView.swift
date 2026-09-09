@@ -209,44 +209,24 @@ public struct HomeView: View {
             // Brand Logo & Title
             HStack(spacing: FlickerSpacing.xxSmall) {
                 Image(systemName: "film.stack.fill")
-                    .font(.system(size: 22, weight: .bold))
+                    .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(FlickerColors.brandPrimary)
                 
                 Text("FLICKER")
                     .font(FlickerTypography.titleMedium.weight(.black))
                     .foregroundStyle(FlickerColors.textPrimary)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
             }
             
             Spacer()
             
-            // Recommendations (For You) Icon
-            Button(action: { router.navigate(to: .recommendations) }) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(FlickerColors.brandPrimary)
-                    .frame(width: 38, height: 38)
-                    .background(FlickerColors.surfaceGlass)
-                    .clipShape(Circle())
-            }
-            .accessibilityLabel("Smart Recommendations")
-            
-            // Discovery Icon
-            Button(action: { router.navigate(to: .discovery()) }) {
-                Image(systemName: "safari")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(FlickerColors.textPrimary)
-                    .frame(width: 38, height: 38)
-                    .background(FlickerColors.surfaceGlass)
-                    .clipShape(Circle())
-            }
-            .accessibilityLabel("Discover Movies")
-            
             // Search Icon
             Button(action: { router.navigate(to: .search) }) {
                 Image(systemName: FlickerIcons.search)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(FlickerColors.textPrimary)
-                    .frame(width: 38, height: 38)
+                    .frame(width: 36, height: 36)
                     .background(FlickerColors.surfaceGlass)
                     .clipShape(Circle())
             }
@@ -255,9 +235,9 @@ public struct HomeView: View {
             // Watchlist Icon
             Button(action: { router.navigate(to: .watchlist) }) {
                 Image(systemName: FlickerIcons.watchlist)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(FlickerColors.textPrimary)
-                    .frame(width: 38, height: 38)
+                    .frame(width: 36, height: 36)
                     .background(FlickerColors.surfaceGlass)
                     .clipShape(Circle())
             }
@@ -267,16 +247,16 @@ public struct HomeView: View {
             Button(action: { router.navigate(to: .notifications) }) {
                 ZStack(alignment: .topTrailing) {
                     Image(systemName: "bell.fill")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(FlickerColors.textPrimary)
-                        .frame(width: 38, height: 38)
+                        .frame(width: 36, height: 36)
                         .background(FlickerColors.surfaceGlass)
                         .clipShape(Circle())
                     
                     Circle()
                         .fill(FlickerColors.brandPrimary)
                         .frame(width: 8, height: 8)
-                        .offset(x: -3, y: 3)
+                        .offset(x: -2, y: 2)
                 }
             }
             .accessibilityLabel("Notifications")
@@ -284,22 +264,23 @@ public struct HomeView: View {
             // Profile Icon
             Button(action: { router.navigate(to: .profile) }) {
                 Image(systemName: FlickerIcons.profile)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(FlickerColors.textPrimary)
-                    .frame(width: 38, height: 38)
+                    .frame(width: 36, height: 36)
                     .background(FlickerColors.surfaceGlass)
                     .clipShape(Circle())
             }
             .accessibilityLabel("Profile")
         }
         .padding(.horizontal, FlickerSpacing.large)
-        .padding(.top, FlickerSpacing.medium)
+        .padding(.top, FlickerSpacing.small)
         .padding(.bottom, FlickerSpacing.small)
+        .frame(maxWidth: .infinity)
         .background(
             LinearGradient(
                 gradient: Gradient(colors: [
+                    FlickerColors.backgroundPrimary,
                     FlickerColors.backgroundPrimary.opacity(0.85),
-                    FlickerColors.backgroundPrimary.opacity(0.4),
                     Color.clear
                 ]),
                 startPoint: .top,

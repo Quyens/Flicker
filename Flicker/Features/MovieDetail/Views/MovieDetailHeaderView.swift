@@ -121,46 +121,87 @@ public struct MovieDetailHeaderView: View {
                 .padding(.top, FlickerSpacing.medium)
             }
             
-            // 4. Primary Action Buttons (Watch, Watchlist, Share)
-            HStack(spacing: FlickerSpacing.medium) {
-                // Main Watch button
-                FlickerButton(
-                    title: "Watch Movie",
-                    icon: FlickerIcons.play,
-                    style: .primary,
-                    size: .large,
-                    action: onWatchAction
-                )
-                
-                // Watchlist button
-                FlickerButton(
-                    title: isInWatchlist ? "In Watchlist" : "Add to List",
-                    icon: isInWatchlist ? FlickerIcons.watchlistRemove : FlickerIcons.watchlistAdd,
-                    style: .secondary,
-                    size: .large,
-                    action: onWatchlistToggle
-                )
-                
-                // Download button
-                if let onDownloadAction {
-                    FlickerButton(
-                        icon: FlickerIcons.download,
-                        style: .iconOnly,
-                        size: .large,
-                        action: onDownloadAction
+            // 4. Primary Action Buttons (Watch, Watchlist, Download, Share)
+            VStack(spacing: FlickerSpacing.small) {
+                // Primary Watch Button
+                Button(action: onWatchAction) {
+                    HStack(spacing: FlickerSpacing.small) {
+                        Image(systemName: FlickerIcons.play)
+                            .font(.system(size: 18, weight: .bold))
+                        Text("Watch Movie")
+                            .font(FlickerTypography.titleSmall)
+                            .fontWeight(.bold)
+                    }
+                    .foregroundColor(FlickerColors.textPrimary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(
+                        LinearGradient(
+                            colors: [FlickerColors.brandPrimary, FlickerColors.brandGlow],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
                     )
+                    .cornerRadius(FlickerRadius.medium)
+                    .shadow(color: FlickerColors.brandPrimary.opacity(0.3), radius: 8, y: 3)
                 }
                 
-                // Share button
-                FlickerButton(
-                    icon: FlickerIcons.share,
-                    style: .iconOnly,
-                    size: .large,
-                    action: onShareAction
-                )
+                // Secondary Actions Row (Watchlist, Download, Share)
+                HStack(spacing: FlickerSpacing.small) {
+                    // Watchlist button
+                    Button(action: onWatchlistToggle) {
+                        HStack(spacing: 6) {
+                            Image(systemName: isInWatchlist ? FlickerIcons.watchlistRemove : FlickerIcons.watchlistAdd)
+                                .font(.system(size: 14, weight: .semibold))
+                            Text(isInWatchlist ? "In Watchlist" : "Add to List")
+                                .font(FlickerTypography.bodySmall.weight(.semibold))
+                        }
+                        .foregroundColor(FlickerColors.textPrimary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .background(FlickerColors.surfaceCard)
+                        .cornerRadius(FlickerRadius.medium)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: FlickerRadius.medium)
+                                .stroke(FlickerColors.borderSubtle, lineWidth: 1)
+                        )
+                    }
+                    
+                    // Download button
+                    if let onDownloadAction {
+                        Button(action: onDownloadAction) {
+                            Image(systemName: FlickerIcons.download)
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(FlickerColors.textPrimary)
+                                .frame(width: 44, height: 44)
+                                .background(FlickerColors.surfaceCard)
+                                .cornerRadius(FlickerRadius.medium)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: FlickerRadius.medium)
+                                        .stroke(FlickerColors.borderSubtle, lineWidth: 1)
+                                )
+                        }
+                        .accessibilityLabel("Download Movie")
+                    }
+                    
+                    // Share button
+                    Button(action: onShareAction) {
+                        Image(systemName: FlickerIcons.share)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(FlickerColors.textPrimary)
+                            .frame(width: 44, height: 44)
+                            .background(FlickerColors.surfaceCard)
+                            .cornerRadius(FlickerRadius.medium)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: FlickerRadius.medium)
+                                    .stroke(FlickerColors.borderSubtle, lineWidth: 1)
+                            )
+                    }
+                    .accessibilityLabel("Share Movie")
+                }
             }
             .padding(.horizontal, FlickerSpacing.large)
-            .padding(.top, FlickerSpacing.large)
+            .padding(.top, FlickerSpacing.medium)
         }
     }
 }

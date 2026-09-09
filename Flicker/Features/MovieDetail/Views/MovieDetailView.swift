@@ -81,6 +81,7 @@ public struct MovieDetailView: View {
                 // 2. Overview / Storyline Section
                 VStack(alignment: .leading, spacing: FlickerSpacing.small) {
                     FlickerSectionHeader(title: "Storyline")
+                        .padding(.horizontal, FlickerSpacing.large)
                     
                     Text(movie.overview)
                         .font(FlickerTypography.bodyMedium)
