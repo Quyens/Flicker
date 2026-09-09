@@ -204,6 +204,12 @@ public struct ProfileView: View {
                 badge: "\(viewModel.historyCount)",
                 action: { router.navigate(to: .history) }
             )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Offline Downloads",
+                icon: "arrow.down.circle",
+                action: { router.navigate(to: .downloads) }
+            )
         }
         .background(FlickerColors.surfaceCard)
         .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))

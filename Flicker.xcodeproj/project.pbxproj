@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DD6752BB6D034EADA7F6D11A /* DownloadItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D97F8D5F5D0407C86F0BEB5 /* DownloadItem.swift */; };
+		4B5AF723FF8C445FB45B3CE3 /* DownloadRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC1400FF0EB4E7696AA2C88 /* DownloadRepository.swift */; };
+		8B1DD2E7B3B6496F92DBD194 /* DownloadUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E91BCDF5794EE59A90A3F0 /* DownloadUseCases.swift */; };
+		EECD9412547A4D49B59EFE4A /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 382B8FABC8CB4CEFA8E31B88 /* DownloadManager.swift */; };
+		B1DF66DD11DD44FBAE1956DA /* LocalDownloadRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA93B538EAD48B8AA209581 /* LocalDownloadRepository.swift */; };
+		EC82727EA55648D2A87BE638 /* DownloadsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0D84CB04114A0C9B81C43C /* DownloadsState.swift */; };
+		F352DBAB5AB44E1FB5DFC3C9 /* DownloadsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0BBF88A5594E0D8A3AF313 /* DownloadsViewModel.swift */; };
+		AD2CB6F51DD4434BA251A96A /* StorageUsageBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56370FED016B4A548564CE23 /* StorageUsageBarView.swift */; };
+		D4BC14B8627748F38F9C1551 /* QualitySelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B9B30CE8036420C9554E693 /* QualitySelectionSheet.swift */; };
+		EF47B3DDCB8248BB99BC6905 /* DownloadItemRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19F0D765018D463D83CC2C04 /* DownloadItemRowView.swift */; };
+		1F3A6D6C68BB4CE0B43A2375 /* DownloadsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041E10C1099C40CD92D3C2F4 /* DownloadsView.swift */; };
 		9566BAF9F8494921921C9B6D /* FlickerNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52950C046C7F4B1F9FB0BBF4 /* FlickerNotification.swift */; };
 		FF2E72E84A0F436C9EAF4619 /* NotificationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CBA1DB2DD494DC2B5B1BB5B /* NotificationRepository.swift */; };
 		5B1BA65685294A688D9508E8 /* NotificationUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D59E47E89A41A0876B7B1D /* NotificationUseCases.swift */; };
@@ -155,6 +166,17 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4D97F8D5F5D0407C86F0BEB5 /* DownloadItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/DownloadItem.swift"; sourceTree = "<group>"; };
+		8FC1400FF0EB4E7696AA2C88 /* DownloadRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/DownloadRepository.swift"; sourceTree = "<group>"; };
+		C8E91BCDF5794EE59A90A3F0 /* DownloadUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/DownloadUseCases.swift"; sourceTree = "<group>"; };
+		382B8FABC8CB4CEFA8E31B88 /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Downloads/DownloadManager.swift"; sourceTree = "<group>"; };
+		0BA93B538EAD48B8AA209581 /* LocalDownloadRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Data/Repositories/Local/LocalDownloadRepository.swift"; sourceTree = "<group>"; };
+		AE0D84CB04114A0C9B81C43C /* DownloadsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Downloads/ViewModels/DownloadsState.swift"; sourceTree = "<group>"; };
+		7A0BBF88A5594E0D8A3AF313 /* DownloadsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Downloads/ViewModels/DownloadsViewModel.swift"; sourceTree = "<group>"; };
+		56370FED016B4A548564CE23 /* StorageUsageBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Downloads/Views/StorageUsageBarView.swift"; sourceTree = "<group>"; };
+		5B9B30CE8036420C9554E693 /* QualitySelectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Downloads/Views/QualitySelectionSheet.swift"; sourceTree = "<group>"; };
+		19F0D765018D463D83CC2C04 /* DownloadItemRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Downloads/Views/DownloadItemRowView.swift"; sourceTree = "<group>"; };
+		041E10C1099C40CD92D3C2F4 /* DownloadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Downloads/Views/DownloadsView.swift"; sourceTree = "<group>"; };
 		52950C046C7F4B1F9FB0BBF4 /* FlickerNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/FlickerNotification.swift"; sourceTree = "<group>"; };
 		5CBA1DB2DD494DC2B5B1BB5B /* NotificationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/NotificationRepository.swift"; sourceTree = "<group>"; };
 		F0D59E47E89A41A0876B7B1D /* NotificationUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/NotificationUseCases.swift"; sourceTree = "<group>"; };
@@ -463,6 +485,17 @@
 				89CA1797061145BAB3226B4F /* NotificationRowView.swift */,
 				FD1C1DD3A8304178BA151514 /* NotificationPreferencesSheet.swift */,
 				66FDDB83DFB14E5FA711141E /* NotificationsCenterView.swift */,
+				4D97F8D5F5D0407C86F0BEB5 /* DownloadItem.swift */,
+				8FC1400FF0EB4E7696AA2C88 /* DownloadRepository.swift */,
+				C8E91BCDF5794EE59A90A3F0 /* DownloadUseCases.swift */,
+				382B8FABC8CB4CEFA8E31B88 /* DownloadManager.swift */,
+				0BA93B538EAD48B8AA209581 /* LocalDownloadRepository.swift */,
+				AE0D84CB04114A0C9B81C43C /* DownloadsState.swift */,
+				7A0BBF88A5594E0D8A3AF313 /* DownloadsViewModel.swift */,
+				56370FED016B4A548564CE23 /* StorageUsageBarView.swift */,
+				5B9B30CE8036420C9554E693 /* QualitySelectionSheet.swift */,
+				19F0D765018D463D83CC2C04 /* DownloadItemRowView.swift */,
+				041E10C1099C40CD92D3C2F4 /* DownloadsView.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -687,6 +720,17 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				F68A08DEFF4747BF87B13E7A /* NotificationRowView.swift in Sources */,
 				D8C5231DF72847B6908ED714 /* NotificationPreferencesSheet.swift in Sources */,
 				26B6EA5F45A6444B8F880F4A /* NotificationsCenterView.swift in Sources */,
+				DD6752BB6D034EADA7F6D11A /* DownloadItem.swift in Sources */,
+				4B5AF723FF8C445FB45B3CE3 /* DownloadRepository.swift in Sources */,
+				8B1DD2E7B3B6496F92DBD194 /* DownloadUseCases.swift in Sources */,
+				EECD9412547A4D49B59EFE4A /* DownloadManager.swift in Sources */,
+				B1DF66DD11DD44FBAE1956DA /* LocalDownloadRepository.swift in Sources */,
+				EC82727EA55648D2A87BE638 /* DownloadsState.swift in Sources */,
+				F352DBAB5AB44E1FB5DFC3C9 /* DownloadsViewModel.swift in Sources */,
+				AD2CB6F51DD4434BA251A96A /* StorageUsageBarView.swift in Sources */,
+				D4BC14B8627748F38F9C1551 /* QualitySelectionSheet.swift in Sources */,
+				EF47B3DDCB8248BB99BC6905 /* DownloadItemRowView.swift in Sources */,
+				1F3A6D6C68BB4CE0B43A2375 /* DownloadsView.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};

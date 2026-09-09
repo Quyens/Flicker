@@ -4,6 +4,7 @@ import SwiftUI
 public struct MovieDetailView: View {
     @Environment(NavigationRouter.self) private var router
     @State private var viewModel: MovieDetailViewModel
+    @State private var isQualitySheetPresented: Bool = false
     
     public init(movieId: String, viewModel: MovieDetailViewModel? = nil) {
         let defaultViewModel = viewModel ?? MovieDetailViewModel(
@@ -36,6 +37,13 @@ public struct MovieDetailView: View {
                 
             case .loaded(let data):
                 loadedDetailView(movie: data.movie, similar: data.similarMovies)
+                    .sheet(isPresented: $isQualitySheetPresented) {
+                        QualitySelectionSheet(movie: data.movie) { quality in
+                            Task {
+                                _ = try? await AppContainer.shared.downloadRepository.startDownload(movie: data.movie, quality: quality)
+                            }
+                        }
+                    }
             }
             
             // Floating Top Navigation Bar
@@ -64,6 +72,9 @@ public struct MovieDetailView: View {
                     },
                     onShareAction: {
                         shareMovie(movie)
+                    },
+                    onDownloadAction: {
+                        isQualitySheetPresented = true
                     }
                 )
                 

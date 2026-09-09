@@ -57,6 +57,8 @@ struct FlickerApp: App {
             AllReviewsView(movieId: movieId, movieTitle: movieTitle)
         case .notifications:
             NotificationsCenterView()
+        case .downloads:
+            DownloadsView()
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()

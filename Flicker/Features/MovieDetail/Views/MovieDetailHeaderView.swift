@@ -7,19 +7,22 @@ public struct MovieDetailHeaderView: View {
     private let onWatchAction: () -> Void
     private let onWatchlistToggle: () -> Void
     private let onShareAction: () -> Void
+    private let onDownloadAction: (() -> Void)?
     
     public init(
         movie: Movie,
         isInWatchlist: Bool,
         onWatchAction: @escaping () -> Void,
         onWatchlistToggle: @escaping () -> Void,
-        onShareAction: @escaping () -> Void
+        onShareAction: @escaping () -> Void,
+        onDownloadAction: (() -> Void)? = nil
     ) {
         self.movie = movie
         self.isInWatchlist = isInWatchlist
         self.onWatchAction = onWatchAction
         self.onWatchlistToggle = onWatchlistToggle
         self.onShareAction = onShareAction
+        self.onDownloadAction = onDownloadAction
     }
     
     public var body: some View {
@@ -137,6 +140,16 @@ public struct MovieDetailHeaderView: View {
                     size: .large,
                     action: onWatchlistToggle
                 )
+                
+                // Download button
+                if let onDownloadAction {
+                    FlickerButton(
+                        icon: FlickerIcons.download,
+                        style: .iconOnly,
+                        size: .large,
+                        action: onDownloadAction
+                    )
+                }
                 
                 // Share button
                 FlickerButton(
