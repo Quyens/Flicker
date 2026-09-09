@@ -48,8 +48,11 @@ public struct HomeView: View {
                 loadedFeedView(data: data)
             }
             
-            // Floating Top Header Bar
-            topHeaderBar
+            // Floating Top Header Bar with Network Status
+            VStack(spacing: FlickerSpacing.xSmall) {
+                topHeaderBar
+                FlickerNetworkBanner()
+            }
         }
         .task {
             await viewModel.loadFeed()

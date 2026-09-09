@@ -31,6 +31,8 @@ public final class PlayerViewModel {
         self.historyRepository = historyRepository
     }
     
+    private var lifecycleObservers: [NSObjectProtocol] = []
+    
     /// Initializes video session, checks resume position, and begins playback.
     public func startSession() async {
         do {
@@ -54,6 +56,31 @@ public final class PlayerViewModel {
             startPeriodicProgressSaving()
             scheduleControlsAutoHide()
             
+            // Observe application background and termination to guarantee zero data loss (ROADMAP Phase 20)
+            let resignObserver = NotificationCenter.default.addObserver(
+                forName: UIApplication.willResignActiveNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self else { return }
+                    self.playerManager.pause()
+                    await self.saveCurrentProgress()
+                }
+            }
+            
+            let terminateObserver = NotificationCenter.default.addObserver(
+                forName: UIApplication.willTerminateNotification,
+                object: nil,
+                queue: .main
+            ) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    await self?.saveCurrentProgress()
+                }
+            }
+            
+            lifecycleObservers.append(contentsOf: [resignObserver, terminateObserver])
+            
             AppLogger.player.info("Player session initiated for '\(fetchedMovie.title)' (Resuming at \(resumeSeconds)s).")
             
             // Track Movie Played event (Phase 17)
@@ -76,6 +103,11 @@ public final class PlayerViewModel {
     public func endSession() async {
         controlsHideTask?.cancel()
         progressSaveTimer?.cancel()
+        
+        for observer in lifecycleObservers {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        lifecycleObservers.removeAll()
         
         await saveCurrentProgress()
         playerManager.cleanup()
