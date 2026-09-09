@@ -19,4 +19,17 @@ public protocol MovieRepository: Sendable {
     
     /// Retrieves similar or recommended movies based on a movie ID.
     func getSimilarMovies(movieId: String) async throws -> [Movie]
+    
+    /// Retrieves top rated cinematic titles.
+    func getTopRatedMovies() async throws -> [Movie]
+    
+    /// Retrieves newly released movies.
+    func getNewReleases() async throws -> [Movie]
+    
+    /// Retrieves upcoming titles (Coming Soon).
+    func getComingSoonMovies() async throws -> [Movie]
+    
+    /// Discovers movies matching multi-criteria filter.
+    func discoverMovies(filter: DiscoveryFilter) async throws -> [Movie]
 }
+

@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FDE07144809648978C48C11F /* DiscoveryFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */; };
+		671ABD6C3B5B4C02B863F77D /* DiscoveryUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */; };
+		AA36BE3FB5FB4CBABE6A6B83 /* DiscoveryState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B60AAF93A496781F24DD4 /* DiscoveryState.swift */; };
+		41E1C0859CB043CC8934FB38 /* DiscoveryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BD222298D7542949E7E54F8 /* DiscoveryViewModel.swift */; };
+		C45F30F4718041F8907FB13B /* DiscoveryQuickFilterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060499FB44F04F59AF0DA7EA /* DiscoveryQuickFilterBar.swift */; };
+		E467B50A30C8441E8309A3D7 /* DiscoveryFilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0E0B814D7846759A47EFC1 /* DiscoveryFilterSheet.swift */; };
+		B97D0167B5AB43CB822F1033 /* DiscoveryMovieCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1C1161D57A4ADB9DD0998D /* DiscoveryMovieCard.swift */; };
+		7A519353C7C0431CA64B2B65 /* DiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56BB8E299A814A77B3BE8E69 /* DiscoveryView.swift */; };
 		49C56EEF5EB053A39449A8E5 /* FlickerShadows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9239B1F3D291563D9BD340E7 /* FlickerShadows.swift */; };
 		30F8CE83EA6F5EB6BEBC08B4 /* FlickerRadius.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74590E4F019E5D3CA5A8C756 /* FlickerRadius.swift */; };
 		571A0BA8083C58AF93C2D166 /* FlickerBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73047211D40F5D50BE2644F9 /* FlickerBadge.swift */; };
@@ -127,6 +135,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/DiscoveryFilter.swift"; sourceTree = "<group>"; };
+		E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/DiscoveryUseCases.swift"; sourceTree = "<group>"; };
+		DA1B60AAF93A496781F24DD4 /* DiscoveryState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/ViewModels/DiscoveryState.swift"; sourceTree = "<group>"; };
+		4BD222298D7542949E7E54F8 /* DiscoveryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/ViewModels/DiscoveryViewModel.swift"; sourceTree = "<group>"; };
+		060499FB44F04F59AF0DA7EA /* DiscoveryQuickFilterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/Views/DiscoveryQuickFilterBar.swift"; sourceTree = "<group>"; };
+		5F0E0B814D7846759A47EFC1 /* DiscoveryFilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/Views/DiscoveryFilterSheet.swift"; sourceTree = "<group>"; };
+		BF1C1161D57A4ADB9DD0998D /* DiscoveryMovieCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/Views/DiscoveryMovieCard.swift"; sourceTree = "<group>"; };
+		56BB8E299A814A77B3BE8E69 /* DiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/Views/DiscoveryView.swift"; sourceTree = "<group>"; };
 		9239B1F3D291563D9BD340E7 /* FlickerShadows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/DesignSystem/Shadows/FlickerShadows.swift"; sourceTree = "<group>"; };
 		74590E4F019E5D3CA5A8C756 /* FlickerRadius.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/DesignSystem/Radius/FlickerRadius.swift"; sourceTree = "<group>"; };
 		73047211D40F5D50BE2644F9 /* FlickerBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/DesignSystem/Components/FlickerBadge.swift"; sourceTree = "<group>"; };
@@ -379,7 +395,15 @@
 				4129EBD151135A8CAAF26373 /* ToggleWatchlistUseCase.swift */,
 				F0BFAD3FF85D567E8A58BED0 /* Assets.xcassets */,
 				4B8D037F7386522CB3AF95E3 /* Products */,
-			);
+							CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */,
+				E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */,
+				DA1B60AAF93A496781F24DD4 /* DiscoveryState.swift */,
+				4BD222298D7542949E7E54F8 /* DiscoveryViewModel.swift */,
+				060499FB44F04F59AF0DA7EA /* DiscoveryQuickFilterBar.swift */,
+				5F0E0B814D7846759A47EFC1 /* DiscoveryFilterSheet.swift */,
+				BF1C1161D57A4ADB9DD0998D /* DiscoveryMovieCard.swift */,
+				56BB8E299A814A77B3BE8E69 /* DiscoveryView.swift */,
+);
 			sourceTree = "<group>";
 		};
 		4B8D037F7386522CB3AF95E3 /* Products */ = {
@@ -575,7 +599,15 @@ D97C28D8BC06560AB9260499 /* RemoveFromHistoryUseCase.swift in Sources */,
 A62DAD2897DC5C1393E76868 /* SavePlaybackProgressUseCase.swift in Sources */,
 FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 16B832CA06305D8E91E2D96C /* ToggleWatchlistUseCase.swift in Sources */,
-			);
+							FDE07144809648978C48C11F /* DiscoveryFilter.swift in Sources */,
+				671ABD6C3B5B4C02B863F77D /* DiscoveryUseCases.swift in Sources */,
+				AA36BE3FB5FB4CBABE6A6B83 /* DiscoveryState.swift in Sources */,
+				41E1C0859CB043CC8934FB38 /* DiscoveryViewModel.swift in Sources */,
+				C45F30F4718041F8907FB13B /* DiscoveryQuickFilterBar.swift in Sources */,
+				E467B50A30C8441E8309A3D7 /* DiscoveryFilterSheet.swift in Sources */,
+				B97D0167B5AB43CB822F1033 /* DiscoveryMovieCard.swift in Sources */,
+				7A519353C7C0431CA64B2B65 /* DiscoveryView.swift in Sources */,
+);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */

@@ -112,10 +112,38 @@ public final class RemoteMovieRepository: MovieRepository, @unchecked Sendable {
     }
     
     public func getSimilarMovies(movieId: String) async throws -> [Movie] {
-        // Similar endpoint will be expanded in Phase 5; delegate to fallback
         if let fallback = fallbackRepository {
             return try await fallback.getSimilarMovies(movieId: movieId)
         }
         return []
     }
+    
+    public func getTopRatedMovies() async throws -> [Movie] {
+        if let fallback = fallbackRepository {
+            return try await fallback.getTopRatedMovies()
+        }
+        return []
+    }
+    
+    public func getNewReleases() async throws -> [Movie] {
+        if let fallback = fallbackRepository {
+            return try await fallback.getNewReleases()
+        }
+        return []
+    }
+    
+    public func getComingSoonMovies() async throws -> [Movie] {
+        if let fallback = fallbackRepository {
+            return try await fallback.getComingSoonMovies()
+        }
+        return []
+    }
+    
+    public func discoverMovies(filter: DiscoveryFilter) async throws -> [Movie] {
+        if let fallback = fallbackRepository {
+            return try await fallback.discoverMovies(filter: filter)
+        }
+        return []
+    }
 }
+

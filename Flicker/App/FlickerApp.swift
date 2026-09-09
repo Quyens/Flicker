@@ -49,6 +49,8 @@ struct FlickerApp: App {
             LoginView()
         case .register:
             RegisterView()
+        case .discovery(let category):
+            DiscoveryView(initialCategory: category)
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()

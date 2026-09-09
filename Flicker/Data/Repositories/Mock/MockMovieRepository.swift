@@ -52,6 +52,76 @@ public final class MockMovieRepository: MovieRepository, @unchecked Sendable {
         return movies.filter { $0.id != movieId }
     }
     
+    public func getTopRatedMovies() async throws -> [Movie] {
+        try await simulateDelay()
+        return movies.filter { !$0.isComingSoon }.sorted { $0.rating > $1.rating }
+    }
+    
+    public func getNewReleases() async throws -> [Movie] {
+        try await simulateDelay()
+        return movies.filter { !$0.isComingSoon }.sorted { ($0.releaseDate ?? "") > ($1.releaseDate ?? "") }
+    }
+    
+    public func getComingSoonMovies() async throws -> [Movie] {
+        try await simulateDelay()
+        return movies.filter { $0.isComingSoon }
+    }
+    
+    public func discoverMovies(filter: DiscoveryFilter) async throws -> [Movie] {
+        try await simulateDelay()
+        
+        var result = movies
+        
+        // 1. Filter by category
+        switch filter.category {
+        case .all:
+            break
+        case .topRated:
+            result = result.filter { !$0.isComingSoon && $0.rating >= 8.0 }
+        case .newReleases:
+            result = result.filter { !$0.isComingSoon && ($0.releaseYear == "2024" || $0.releaseYear == "2023") }
+        case .comingSoon:
+            result = result.filter { $0.isComingSoon }
+        case .trending:
+            result = result.filter { !$0.isComingSoon }
+        }
+        
+        // 2. Filter by genre
+        if let targetGenre = filter.genre {
+            result = result.filter { movie in
+                movie.genres.contains { $0.id == targetGenre.id || $0.name.lowercased() == targetGenre.name.lowercased() }
+            }
+        }
+        
+        // 3. Filter by country
+        if let targetCountry = filter.country, !targetCountry.isEmpty {
+            result = result.filter { movie in
+                movie.country?.lowercased() == targetCountry.lowercased()
+            }
+        }
+        
+        // 4. Filter by year
+        if let targetYear = filter.year, !targetYear.isEmpty {
+            result = result.filter { movie in
+                movie.releaseYear == targetYear
+            }
+        }
+        
+        // 5. Sort
+        switch filter.sortOption {
+        case .popular:
+            result.sort { $0.voteCount > $1.voteCount }
+        case .highestRated:
+            result.sort { $0.rating > $1.rating }
+        case .newest:
+            result.sort { ($0.releaseDate ?? "") > ($1.releaseDate ?? "") }
+        case .titleAZ:
+            result.sort { $0.title.localizedCompare($1.title) == .orderedAscending }
+        }
+        
+        return result
+    }
+    
     private func simulateDelay() async throws {
         if simulatedDelayNanoseconds > 0 {
             try await Task.sleep(nanoseconds: simulatedDelayNanoseconds)

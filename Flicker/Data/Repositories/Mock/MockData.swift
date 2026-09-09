@@ -10,10 +10,13 @@ public enum MockData {
     public static let thriller = Genre(id: 53, name: "Thriller")
     public static let crime = Genre(id: 80, name: "Crime")
     public static let animation = Genre(id: 16, name: "Animation")
+    public static let mystery = Genre(id: 9648, name: "Mystery")
     
     // Directors
     public static let nolan = Person(id: "d1", name: "Christopher Nolan", role: .director)
     public static let villeneuve = Person(id: "d2", name: "Denis Villeneuve", role: .director)
+    public static let bong = Person(id: "d3", name: "Bong Joon-ho", role: .director)
+    public static let miyazaki = Person(id: "d4", name: "Hayao Miyazaki", role: .director)
     
     // Cast
     public static let chalamet = Person(id: "c1", name: "Timothée Chalamet", role: .actor, characterName: "Paul Atreides")
@@ -33,6 +36,8 @@ public enum MockData {
     public static let dicaprio = Person(id: "c11", name: "Leonardo DiCaprio", role: .actor, characterName: "Dom Cobb")
     public static let bale = Person(id: "c12", name: "Christian Bale", role: .actor, characterName: "Bruce Wayne / Batman")
     public static let ledger = Person(id: "c13", name: "Heath Ledger", role: .actor, characterName: "Joker")
+    public static let songKangHo = Person(id: "c14", name: "Song Kang-ho", role: .actor, characterName: "Kim Ki-taek")
+    public static let pattinson = Person(id: "c15", name: "Robert Pattinson", role: .actor, characterName: "Mickey Barnes")
     
     // Movies
     public static let dunePartTwo = Movie(
@@ -49,7 +54,9 @@ public enum MockData {
         genres: [sciFi, adventure, drama],
         cast: [chalamet, zendaya, ferguson],
         directors: [villeneuve],
-        isFeatured: true
+        isFeatured: true,
+        country: "United States",
+        isComingSoon: false
     )
     
     public static let oppenheimer = Movie(
@@ -66,7 +73,9 @@ public enum MockData {
         genres: [drama, thriller],
         cast: [murphy, rdj, blunt],
         directors: [nolan],
-        isFeatured: false
+        isFeatured: false,
+        country: "United States",
+        isComingSoon: false
     )
     
     public static let interstellar = Movie(
@@ -83,7 +92,9 @@ public enum MockData {
         genres: [adventure, drama, sciFi],
         cast: [mcconaughey, hathaway],
         directors: [nolan],
-        isFeatured: false
+        isFeatured: false,
+        country: "United States",
+        isComingSoon: false
     )
     
     public static let bladeRunner2049 = Movie(
@@ -100,7 +111,9 @@ public enum MockData {
         genres: [sciFi, drama, thriller],
         cast: [gosling, ford],
         directors: [villeneuve],
-        isFeatured: false
+        isFeatured: false,
+        country: "United States",
+        isComingSoon: false
     )
     
     public static let inception = Movie(
@@ -117,13 +130,15 @@ public enum MockData {
         genres: [action, sciFi, adventure],
         cast: [dicaprio],
         directors: [nolan],
-        isFeatured: false
+        isFeatured: false,
+        country: "United States",
+        isComingSoon: false
     )
     
     public static let theDarkKnight = Movie(
         id: "m_dark_knight",
         title: "The Dark Knight",
-        overview: "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known as the Joker.",
+        overview: "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets.",
         posterURL: URL(string: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"),
         backdropURL: URL(string: "https://image.tmdb.org/t/p/w1280/nMKdUUepR0i5zn0y1T4CsSB5chy.jpg"),
         rating: 9.0,
@@ -134,16 +149,78 @@ public enum MockData {
         genres: [action, crime, drama],
         cast: [bale, ledger],
         directors: [nolan],
-        isFeatured: false
+        isFeatured: false,
+        country: "United States",
+        isComingSoon: false
+    )
+    
+    public static let parasite = Movie(
+        id: "m_parasite",
+        title: "Parasite",
+        overview: "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident.",
+        posterURL: URL(string: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg"),
+        backdropURL: URL(string: "https://image.tmdb.org/t/p/w1280/hiKmp9SmF5rpB47xTgg8yPdnk1F.jpg"),
+        rating: 8.5,
+        voteCount: 17800,
+        releaseYear: "2019",
+        releaseDate: "2019-05-30",
+        runtimeMinutes: 132,
+        genres: [drama, thriller, crime],
+        cast: [songKangHo],
+        directors: [bong],
+        isFeatured: false,
+        country: "South Korea",
+        isComingSoon: false
+    )
+    
+    public static let spiritedAway = Movie(
+        id: "m_spirited_away",
+        title: "Spirited Away",
+        overview: "A 10-year-old girl, Chihiro, wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts.",
+        posterURL: URL(string: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"),
+        backdropURL: URL(string: "https://image.tmdb.org/t/p/w1280/Ab8mkHmkYADjU7wQiOkia9BzGvS.jpg"),
+        rating: 8.6,
+        voteCount: 16500,
+        releaseYear: "2001",
+        releaseDate: "2001-07-20",
+        runtimeMinutes: 125,
+        genres: [animation, adventure],
+        cast: [],
+        directors: [miyazaki],
+        isFeatured: false,
+        country: "Japan",
+        isComingSoon: false
+    )
+    
+    public static let mickey17 = Movie(
+        id: "m_mickey17",
+        title: "Mickey 17",
+        overview: "An \"expendable\", an employee on a human expedition sent to colonize the ice world Niflheim, refuses to let his clone replacement take his place.",
+        posterURL: URL(string: "https://image.tmdb.org/t/p/w500/lr1eMsd9U3b8p9jL4l8uT8E6hWv.jpg"),
+        backdropURL: URL(string: "https://image.tmdb.org/t/p/w1280/59b15pGz1e3TfJcWvVd8R7PqT6k.jpg"),
+        rating: 0.0,
+        voteCount: 0,
+        releaseYear: "2025",
+        releaseDate: "2025-01-31",
+        runtimeMinutes: 139,
+        genres: [sciFi, adventure],
+        cast: [pattinson],
+        directors: [bong],
+        isFeatured: false,
+        country: "United States",
+        isComingSoon: true
     )
     
     public static let allMovies: [Movie] = [
         dunePartTwo,
         oppenheimer,
         interstellar,
-        bladeRunner2049,
+        theDarkKnight,
         inception,
-        theDarkKnight
+        bladeRunner2049,
+        parasite,
+        spiritedAway,
+        mickey17
     ]
     
     public static let sampleHistory: [WatchHistoryItem] = [

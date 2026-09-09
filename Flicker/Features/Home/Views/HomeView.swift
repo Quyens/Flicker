@@ -122,7 +122,7 @@ public struct HomeView: View {
                         router.navigate(to: .movieDetail(id: movie.id))
                     },
                     onSeeAllAction: {
-                        router.navigate(to: .search)
+                        router.navigate(to: .discovery(category: .trending))
                     }
                 )
                 
@@ -134,11 +134,11 @@ public struct HomeView: View {
                         router.navigate(to: .movieDetail(id: movie.id))
                     },
                     onSeeAllAction: {
-                        router.navigate(to: .search)
+                        router.navigate(to: .discovery(category: .topRated))
                     }
                 )
             }
-            .padding(.bottom, FlickerSpacing.xxxLarge)
+            .padding(.bottom, FlickerSpacing.xxLarge)
         }
         .refreshable {
             await viewModel.refreshFeed()
@@ -146,9 +146,9 @@ public struct HomeView: View {
         .ignoresSafeArea(edges: .top)
     }
     
-    // MARK: - Top Header Bar
+    // MARK: - Header Bar
     private var topHeaderBar: some View {
-        HStack(spacing: FlickerSpacing.medium) {
+        HStack(spacing: FlickerSpacing.small) {
             // Brand Logo & Title
             HStack(spacing: FlickerSpacing.xxSmall) {
                 Image(systemName: "film.stack.fill")
@@ -162,16 +162,16 @@ public struct HomeView: View {
             
             Spacer()
             
-            // Design System Showcase Shortcut
-            Button(action: { router.navigate(to: .designSystemShowcase) }) {
-                Image(systemName: "paintpalette.fill")
+            // Discovery Icon
+            Button(action: { router.navigate(to: .discovery()) }) {
+                Image(systemName: "sparkles")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(FlickerColors.textPrimary)
+                    .foregroundStyle(FlickerColors.brandPrimary)
                     .frame(width: 38, height: 38)
                     .background(FlickerColors.surfaceGlass)
                     .clipShape(Circle())
             }
-            .accessibilityLabel("Design System Showcase")
+            .accessibilityLabel("Discover Movies")
             
             // Search Icon
             Button(action: { router.navigate(to: .search) }) {

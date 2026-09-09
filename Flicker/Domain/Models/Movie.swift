@@ -19,6 +19,8 @@ public struct Movie: Identifiable, Hashable, Sendable, Codable {
     public let videoURL: URL?
     public let seasons: [Season]?
     public let isFeatured: Bool
+    public let country: String?
+    public let isComingSoon: Bool
     
     public init(
         id: String,
@@ -37,7 +39,9 @@ public struct Movie: Identifiable, Hashable, Sendable, Codable {
         trailerURL: URL? = nil,
         videoURL: URL? = nil,
         seasons: [Season]? = nil,
-        isFeatured: Bool = false
+        isFeatured: Bool = false,
+        country: String? = nil,
+        isComingSoon: Bool = false
     ) {
         self.id = id
         self.title = title
@@ -56,6 +60,8 @@ public struct Movie: Identifiable, Hashable, Sendable, Codable {
         self.videoURL = videoURL
         self.seasons = seasons
         self.isFeatured = isFeatured
+        self.country = country
+        self.isComingSoon = isComingSoon
     }
     
     public var primaryGenreName: String? {
