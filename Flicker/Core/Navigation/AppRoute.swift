@@ -13,6 +13,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case login
     case register
     case discovery(category: DiscoveryCategory? = nil)
+    case personDetail(person: Person)
     case settings
     case designSystemShowcase
     
@@ -40,6 +41,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "register"
         case .discovery(let category):
             return "discovery_\(category?.rawValue ?? "all")"
+        case .personDetail(let person):
+            return "personDetail_\(person.id)"
         case .settings:
             return "settings"
         case .designSystemShowcase:

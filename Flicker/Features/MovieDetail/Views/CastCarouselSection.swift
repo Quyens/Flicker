@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Section displaying movie cast and crew information with actor avatars and roles.
 public struct CastCarouselSection: View {
+    @Environment(NavigationRouter.self) private var router
     private let cast: [Person]
     private let directors: [Person]
     
@@ -19,9 +20,19 @@ public struct CastCarouselSection: View {
                         .font(FlickerTypography.caption)
                         .foregroundStyle(FlickerColors.textTertiary)
                     
-                    Text(directors.map { $0.name }.joined(separator: ", "))
-                        .font(FlickerTypography.bodyMedium.weight(.semibold))
-                        .foregroundStyle(FlickerColors.textPrimary)
+                    HStack(spacing: 8) {
+                        ForEach(directors) { director in
+                            Button {
+                                router.navigate(to: .personDetail(person: director))
+                            } label: {
+                                Text(director.name)
+                                    .font(FlickerTypography.bodyMedium.weight(.semibold))
+                                    .foregroundStyle(FlickerColors.brandPrimary)
+                                    .underline()
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
                 .padding(.horizontal, FlickerSpacing.large)
             }
@@ -34,7 +45,12 @@ public struct CastCarouselSection: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         LazyHStack(spacing: FlickerSpacing.large) {
                             ForEach(cast) { person in
-                                castCard(person)
+                                Button {
+                                    router.navigate(to: .personDetail(person: person))
+                                } label: {
+                                    castCard(person)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                         .padding(.horizontal, FlickerSpacing.large)

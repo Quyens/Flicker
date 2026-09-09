@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2651C61029C54240A48BE265 /* PersonDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA63612EFC54D5488CE8D58 /* PersonDetailView.swift */; };
 		FDE07144809648978C48C11F /* DiscoveryFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */; };
 		671ABD6C3B5B4C02B863F77D /* DiscoveryUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */; };
 		AA36BE3FB5FB4CBABE6A6B83 /* DiscoveryState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1B60AAF93A496781F24DD4 /* DiscoveryState.swift */; };
@@ -135,6 +136,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		7FA63612EFC54D5488CE8D58 /* PersonDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/Views/PersonDetailView.swift"; sourceTree = "<group>"; };
 		CFC42469C9C2463CBAFE7983 /* DiscoveryFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/DiscoveryFilter.swift"; sourceTree = "<group>"; };
 		E976EA71F6FB4BA9A1CBB458 /* DiscoveryUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/DiscoveryUseCases.swift"; sourceTree = "<group>"; };
 		DA1B60AAF93A496781F24DD4 /* DiscoveryState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Discovery/ViewModels/DiscoveryState.swift"; sourceTree = "<group>"; };
@@ -403,6 +405,7 @@
 				5F0E0B814D7846759A47EFC1 /* DiscoveryFilterSheet.swift */,
 				BF1C1161D57A4ADB9DD0998D /* DiscoveryMovieCard.swift */,
 				56BB8E299A814A77B3BE8E69 /* DiscoveryView.swift */,
+				7FA63612EFC54D5488CE8D58 /* PersonDetailView.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -607,6 +610,7 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				E467B50A30C8441E8309A3D7 /* DiscoveryFilterSheet.swift in Sources */,
 				B97D0167B5AB43CB822F1033 /* DiscoveryMovieCard.swift in Sources */,
 				7A519353C7C0431CA64B2B65 /* DiscoveryView.swift in Sources */,
+				2651C61029C54240A48BE265 /* PersonDetailView.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
