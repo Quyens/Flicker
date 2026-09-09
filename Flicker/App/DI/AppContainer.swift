@@ -17,6 +17,7 @@ public final class AppContainer {
     public let reviewRepository: ReviewRepository
     public let notificationRepository: NotificationRepository
     public let downloadRepository: DownloadRepository
+    public let recommendationRepository: RecommendationRepository
     
     public init(
         configuration: AppConfiguration = .shared,
@@ -29,7 +30,8 @@ public final class AppContainer {
         userRepository: UserRepository = LocalUserRepository(),
         reviewRepository: ReviewRepository = UserDefaultsReviewRepository(),
         notificationRepository: NotificationRepository = LocalNotificationRepository(),
-        downloadRepository: DownloadRepository = LocalDownloadRepository()
+        downloadRepository: DownloadRepository = LocalDownloadRepository(),
+        recommendationRepository: RecommendationRepository? = nil
     ) {
         self.configuration = configuration
         self.router = router ?? NavigationRouter()
@@ -49,10 +51,11 @@ public final class AppContainer {
         self.apiClient = resolvedAPIClient
         
         // MovieRepository defaults to RemoteMovieRepository backed by Mock fallback
-        self.movieRepository = movieRepository ?? RemoteMovieRepository(
+        let resolvedMovieRepository = movieRepository ?? RemoteMovieRepository(
             apiClient: resolvedAPIClient,
             fallbackRepository: MockMovieRepository()
         )
+        self.movieRepository = resolvedMovieRepository
         
         self.watchlistRepository = watchlistRepository
         self.historyRepository = historyRepository
@@ -61,5 +64,10 @@ public final class AppContainer {
         self.reviewRepository = reviewRepository
         self.notificationRepository = notificationRepository
         self.downloadRepository = downloadRepository
+        self.recommendationRepository = recommendationRepository ?? LocalRecommendationRepository(
+            movieRepository: resolvedMovieRepository,
+            historyRepository: historyRepository,
+            watchlistRepository: watchlistRepository
+        )
     }
 }

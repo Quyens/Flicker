@@ -210,6 +210,12 @@ public struct ProfileView: View {
                 icon: "arrow.down.circle",
                 action: { router.navigate(to: .downloads) }
             )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Smart Recommendations",
+                icon: "sparkles",
+                action: { router.navigate(to: .recommendations) }
+            )
         }
         .background(FlickerColors.surfaceCard)
         .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))

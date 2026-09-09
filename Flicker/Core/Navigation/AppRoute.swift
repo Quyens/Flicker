@@ -17,6 +17,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case movieReviews(movieId: String, movieTitle: String)
     case notifications
     case downloads
+    case recommendations
     case settings
     case designSystemShowcase
     
@@ -52,6 +53,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "notifications"
         case .downloads:
             return "downloads"
+        case .recommendations:
+            return "recommendations"
         case .settings:
             return "settings"
         case .designSystemShowcase:

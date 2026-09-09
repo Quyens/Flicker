@@ -98,6 +98,63 @@ public struct HomeView: View {
                     )
                 }
                 
+                // Smart Recommendations Quick Banner
+                Button(action: { router.navigate(to: .recommendations) }) {
+                    HStack(spacing: FlickerSpacing.medium) {
+                        ZStack {
+                            Circle()
+                                .fill(FlickerColors.brandPrimary.opacity(0.15))
+                                .frame(width: 44, height: 44)
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 20, weight: .bold))
+                                .foregroundColor(FlickerColors.brandPrimary)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: FlickerSpacing.xxSmall) {
+                                Text("Gợi Ý Cho Bạn")
+                                    .font(FlickerTypography.titleSmall)
+                                    .foregroundColor(FlickerColors.textPrimary)
+                                
+                                Text("AI & GU PHIM")
+                                    .font(.system(size: 9, weight: .bold))
+                                    .foregroundColor(FlickerColors.brandPrimary)
+                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, 2)
+                                    .background(FlickerColors.brandPrimary.opacity(0.15))
+                                    .cornerRadius(4)
+                            }
+                            
+                            Text("Xem các phim được cá nhân hóa theo gu xem của bạn")
+                                .font(FlickerTypography.caption)
+                                .foregroundColor(FlickerColors.textSecondary)
+                        }
+                        
+                        Spacer()
+                        
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(FlickerColors.textTertiary)
+                    }
+                    .padding(FlickerSpacing.medium)
+                    .background(
+                        LinearGradient(
+                            colors: [
+                                FlickerColors.surfaceCard,
+                                FlickerColors.surfaceCard.opacity(0.6)
+                            ],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
+                    .cornerRadius(FlickerRadius.medium)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: FlickerRadius.medium)
+                            .stroke(FlickerColors.borderSubtle, lineWidth: 1)
+                    )
+                    .padding(.horizontal, FlickerSpacing.large)
+                }
+                
                 // 3.5 Genres Browser Filter
                 if !data.genres.isEmpty {
                     GenreFilterRow(
@@ -162,11 +219,22 @@ public struct HomeView: View {
             
             Spacer()
             
-            // Discovery Icon
-            Button(action: { router.navigate(to: .discovery()) }) {
+            // Recommendations (For You) Icon
+            Button(action: { router.navigate(to: .recommendations) }) {
                 Image(systemName: "sparkles")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(FlickerColors.brandPrimary)
+                    .frame(width: 38, height: 38)
+                    .background(FlickerColors.surfaceGlass)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel("Smart Recommendations")
+            
+            // Discovery Icon
+            Button(action: { router.navigate(to: .discovery()) }) {
+                Image(systemName: "safari")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FlickerColors.textPrimary)
                     .frame(width: 38, height: 38)
                     .background(FlickerColors.surfaceGlass)
                     .clipShape(Circle())

@@ -7,6 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F54F383DE7F54EB9B3C9C40B /* SmartQueryMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855CF56F23624129A195566F /* SmartQueryMatcher.swift */; };
+		2721ABB908A14DF5B0354330 /* RecommendationsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460281DB0FC2441AA098B2BB /* RecommendationsState.swift */; };
+		53DEAC85905F45D5A0C9715F /* RecommendationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0120E24BDC524B56A9A68867 /* RecommendationsViewModel.swift */; };
+		8636BDA897F241D9B1C11385 /* RecommendationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE8E822CCFD84D14B05D7B95 /* RecommendationsView.swift */; };
+		B8900604542B4303A97679B7 /* RecommendationClusterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB60E499A474A6C9D6FDA01 /* RecommendationClusterView.swift */; };
+		A816F1375E604BEB9C8BC244 /* SmartQueryBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 933084ECAF034C0F8D6B9A00 /* SmartQueryBarView.swift */; };
+		D7747EC4B2F64DC4A1414A30 /* LocalRecommendationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4229A86A719449A0B4F9B650 /* LocalRecommendationRepository.swift */; };
+		E79F26D1FF3F4FC4B0C69560 /* RecommendationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D6AD3BAB3647F0BC15D683 /* RecommendationRepository.swift */; };
+		1580F26C314C43DEB2CC458F /* RecommendationCluster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DD7C93402F34EA792D44E0C /* RecommendationCluster.swift */; };
+		992846E87F334BB6976995F9 /* RecommendationUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F60146CDA1147C590A04FDB /* RecommendationUseCases.swift */; };
 		DD6752BB6D034EADA7F6D11A /* DownloadItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D97F8D5F5D0407C86F0BEB5 /* DownloadItem.swift */; };
 		4B5AF723FF8C445FB45B3CE3 /* DownloadRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC1400FF0EB4E7696AA2C88 /* DownloadRepository.swift */; };
 		8B1DD2E7B3B6496F92DBD194 /* DownloadUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8E91BCDF5794EE59A90A3F0 /* DownloadUseCases.swift */; };
@@ -166,6 +176,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		855CF56F23624129A195566F /* SmartQueryMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Recommendations/SmartQueryMatcher.swift"; sourceTree = "<group>"; };
+		460281DB0FC2441AA098B2BB /* RecommendationsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/ViewModels/RecommendationsState.swift"; sourceTree = "<group>"; };
+		0120E24BDC524B56A9A68867 /* RecommendationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/ViewModels/RecommendationsViewModel.swift"; sourceTree = "<group>"; };
+		FE8E822CCFD84D14B05D7B95 /* RecommendationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/Views/RecommendationsView.swift"; sourceTree = "<group>"; };
+		4EB60E499A474A6C9D6FDA01 /* RecommendationClusterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/Views/RecommendationClusterView.swift"; sourceTree = "<group>"; };
+		933084ECAF034C0F8D6B9A00 /* SmartQueryBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/Views/SmartQueryBarView.swift"; sourceTree = "<group>"; };
+		4229A86A719449A0B4F9B650 /* LocalRecommendationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Data/Repositories/Local/LocalRecommendationRepository.swift"; sourceTree = "<group>"; };
+		97D6AD3BAB3647F0BC15D683 /* RecommendationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/RecommendationRepository.swift"; sourceTree = "<group>"; };
+		3DD7C93402F34EA792D44E0C /* RecommendationCluster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/RecommendationCluster.swift"; sourceTree = "<group>"; };
+		3F60146CDA1147C590A04FDB /* RecommendationUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/RecommendationUseCases.swift"; sourceTree = "<group>"; };
 		4D97F8D5F5D0407C86F0BEB5 /* DownloadItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/DownloadItem.swift"; sourceTree = "<group>"; };
 		8FC1400FF0EB4E7696AA2C88 /* DownloadRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/DownloadRepository.swift"; sourceTree = "<group>"; };
 		C8E91BCDF5794EE59A90A3F0 /* DownloadUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/DownloadUseCases.swift"; sourceTree = "<group>"; };
@@ -496,6 +516,16 @@
 				5B9B30CE8036420C9554E693 /* QualitySelectionSheet.swift */,
 				19F0D765018D463D83CC2C04 /* DownloadItemRowView.swift */,
 				041E10C1099C40CD92D3C2F4 /* DownloadsView.swift */,
+				855CF56F23624129A195566F /* SmartQueryMatcher.swift */,
+				460281DB0FC2441AA098B2BB /* RecommendationsState.swift */,
+				0120E24BDC524B56A9A68867 /* RecommendationsViewModel.swift */,
+				FE8E822CCFD84D14B05D7B95 /* RecommendationsView.swift */,
+				4EB60E499A474A6C9D6FDA01 /* RecommendationClusterView.swift */,
+				933084ECAF034C0F8D6B9A00 /* SmartQueryBarView.swift */,
+				4229A86A719449A0B4F9B650 /* LocalRecommendationRepository.swift */,
+				97D6AD3BAB3647F0BC15D683 /* RecommendationRepository.swift */,
+				3DD7C93402F34EA792D44E0C /* RecommendationCluster.swift */,
+				3F60146CDA1147C590A04FDB /* RecommendationUseCases.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -731,6 +761,16 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				D4BC14B8627748F38F9C1551 /* QualitySelectionSheet.swift in Sources */,
 				EF47B3DDCB8248BB99BC6905 /* DownloadItemRowView.swift in Sources */,
 				1F3A6D6C68BB4CE0B43A2375 /* DownloadsView.swift in Sources */,
+				F54F383DE7F54EB9B3C9C40B /* SmartQueryMatcher.swift in Sources */,
+				2721ABB908A14DF5B0354330 /* RecommendationsState.swift in Sources */,
+				53DEAC85905F45D5A0C9715F /* RecommendationsViewModel.swift in Sources */,
+				8636BDA897F241D9B1C11385 /* RecommendationsView.swift in Sources */,
+				B8900604542B4303A97679B7 /* RecommendationClusterView.swift in Sources */,
+				A816F1375E604BEB9C8BC244 /* SmartQueryBarView.swift in Sources */,
+				D7747EC4B2F64DC4A1414A30 /* LocalRecommendationRepository.swift in Sources */,
+				E79F26D1FF3F4FC4B0C69560 /* RecommendationRepository.swift in Sources */,
+				1580F26C314C43DEB2CC458F /* RecommendationCluster.swift in Sources */,
+				992846E87F334BB6976995F9 /* RecommendationUseCases.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
