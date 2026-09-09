@@ -3,7 +3,7 @@ import Foundation
 /// Swift Concurrency Actor handling persistent storage of download metadata and managing the download lifecycle.
 public actor LocalDownloadRepository: DownloadRepository {
     private let userDefaults: UserDefaults
-    private let storageKey = "flicker_downloads_v1"
+    private static let storageKey = "flicker_downloads_v1"
     private var downloads: [DownloadItem] = []
     private let downloadManager: DownloadManager
     
@@ -13,9 +13,15 @@ public actor LocalDownloadRepository: DownloadRepository {
     ) {
         self.userDefaults = userDefaults
         self.downloadManager = downloadManager
-        loadStorage()
-        if downloads.isEmpty {
-            seedSampleDownload()
+        if let data = userDefaults.data(forKey: Self.storageKey),
+           let decoded = try? JSONDecoder().decode([DownloadItem].self, from: data) {
+            self.downloads = decoded
+        } else {
+            let sample = Self.makeSampleDownload()
+            self.downloads = [sample]
+            if let encoded = try? JSONEncoder().encode([sample]) {
+                userDefaults.set(encoded, forKey: Self.storageKey)
+            }
         }
     }
     
@@ -185,32 +191,22 @@ public actor LocalDownloadRepository: DownloadRepository {
     
     // MARK: - Persistence
     
-    private func loadStorage() {
-        if let data = userDefaults.data(forKey: storageKey) {
-            do {
-                self.downloads = try JSONDecoder().decode([DownloadItem].self, from: data)
-            } catch {
-                AppLogger.database.error("Failed to decode downloads: \(error.localizedDescription)")
-            }
-        }
-    }
-    
     private func persistStorage() {
         do {
             let data = try JSONEncoder().encode(downloads)
-            userDefaults.set(data, forKey: storageKey)
+            userDefaults.set(data, forKey: Self.storageKey)
         } catch {
             AppLogger.database.error("Failed to persist downloads: \(error.localizedDescription)")
         }
     }
     
-    private func seedSampleDownload() {
-        let sample = DownloadItem(
+    private static func makeSampleDownload() -> DownloadItem {
+        DownloadItem(
             id: "dl_dune2_completed",
             movieId: "m_dune2",
             movieTitle: "Dune: Part Two",
             posterURL: URL(string: "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"),
-            backdropURL: URL(string: "https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5200SV.jpg"),
+            backdropURL: URL(string: "https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg"),
             quality: .hd1080p,
             fileSizeBytes: 2_800_000_000,
             downloadedBytes: 2_800_000_000,
@@ -218,7 +214,5 @@ public actor LocalDownloadRepository: DownloadRepository {
             status: .completed,
             createdAt: Date().addingTimeInterval(-86400)
         )
-        self.downloads = [sample]
-        persistStorage()
     }
 }

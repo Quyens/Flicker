@@ -3,16 +3,23 @@ import Foundation
 /// Swift Concurrency Actor providing persistent storage for movie reviews and community feedback.
 public actor UserDefaultsReviewRepository: ReviewRepository {
     private let userDefaults: UserDefaults
-    private let storageKey = "flicker_movie_reviews_v1"
+    private static let storageKey = "flicker_movie_reviews_v1"
     private var reviewsMap: [String: [Review]] = [:] // movieId -> [Review]
     private var reportedReviews: Set<String> = []
     
     public init(userDefaults: UserDefaults = .standard) {
         self.userDefaults = userDefaults
-        loadFromStorage()
-        if reviewsMap.isEmpty {
-            seedSampleReviews()
+        if let data = userDefaults.data(forKey: Self.storageKey),
+           let decoded = try? JSONDecoder().decode([String: [Review]].self, from: data) {
+            self.reviewsMap = decoded
+        } else {
+            let samples = Self.makeSampleReviews()
+            self.reviewsMap = samples
+            if let encoded = try? JSONEncoder().encode(samples) {
+                userDefaults.set(encoded, forKey: Self.storageKey)
+            }
         }
+        self.reportedReviews = []
     }
     
     // MARK: - ReviewRepository
@@ -129,19 +136,10 @@ public actor UserDefaultsReviewRepository: ReviewRepository {
     
     // MARK: - Persistence
     
-    private func loadFromStorage() {
-        guard let data = userDefaults.data(forKey: storageKey) else { return }
-        do {
-            self.reviewsMap = try JSONDecoder().decode([String: [Review]].self, from: data)
-        } catch {
-            AppLogger.database.error("Failed to decode reviews: \(error.localizedDescription)")
-        }
-    }
-    
     private func persistToStorage() {
         do {
             let data = try JSONEncoder().encode(reviewsMap)
-            userDefaults.set(data, forKey: storageKey)
+            userDefaults.set(data, forKey: Self.storageKey)
         } catch {
             AppLogger.database.error("Failed to encode reviews: \(error.localizedDescription)")
         }
@@ -149,7 +147,7 @@ public actor UserDefaultsReviewRepository: ReviewRepository {
     
     // MARK: - Sample Seed
     
-    private func seedSampleReviews() {
+    private static func makeSampleReviews() -> [String: [Review]] {
         let duneReviews: [Review] = [
             Review(
                 id: "rev_dune_1",
@@ -215,10 +213,11 @@ public actor UserDefaultsReviewRepository: ReviewRepository {
             )
         ]
         
-        reviewsMap["m_dune2"] = duneReviews
-        reviewsMap["m_oppenheimer"] = oppenheimerReviews
-        reviewsMap["m_interstellar"] = interstellarReviews
-        persistToStorage()
+        var map: [String: [Review]] = [:]
+        map["m_dune2"] = duneReviews
+        map["m_oppenheimer"] = oppenheimerReviews
+        map["m_interstellar"] = interstellarReviews
+        return map
     }
 }
 

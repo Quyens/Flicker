@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		32E4E534A59E44F7BC042EB1 /* ProfileMenuRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B67B8F16041484DBB898E4C /* ProfileMenuRow.swift */; };
+		C9900817F541449F8007A06E /* ProfileHeaderCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DC90217A87493FA6E42543 /* ProfileHeaderCard.swift */; };
+		38527289FAD948AC9FF2434D /* FlickerTestSuite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 403111624D72400D98737845 /* FlickerTestSuite.swift */; };
 		DA79BE522BDE45D59E852882 /* LegalInformationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42489E983A6549E29628A80C /* LegalInformationView.swift */; };
 		A09EB94485034473BB3BFDF9 /* FlickerNetworkBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9222A67FE064354923EA598 /* FlickerNetworkBanner.swift */; };
 		92194BBD8F0B47F0A997528C /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB0FF05E98D499A85013658 /* NetworkMonitor.swift */; };
@@ -198,6 +201,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0B67B8F16041484DBB898E4C /* ProfileMenuRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Profile/Views/Components/ProfileMenuRow.swift"; sourceTree = "<group>"; };
+		84DC90217A87493FA6E42543 /* ProfileHeaderCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Profile/Views/Components/ProfileHeaderCard.swift"; sourceTree = "<group>"; };
+		403111624D72400D98737845 /* FlickerTestSuite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Testing/FlickerTestSuite.swift"; sourceTree = "<group>"; };
 		42489E983A6549E29628A80C /* LegalInformationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Settings/Views/LegalInformationView.swift"; sourceTree = "<group>"; };
 		C9222A67FE064354923EA598 /* FlickerNetworkBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/DesignSystem/Components/FlickerNetworkBanner.swift"; sourceTree = "<group>"; };
 		8EB0FF05E98D499A85013658 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Network/NetworkMonitor.swift"; sourceTree = "<group>"; };
@@ -592,6 +598,9 @@
 				C9222A67FE064354923EA598 /* FlickerNetworkBanner.swift */,
 				8EB0FF05E98D499A85013658 /* NetworkMonitor.swift */,
 				42489E983A6549E29628A80C /* LegalInformationView.swift */,
+				403111624D72400D98737845 /* FlickerTestSuite.swift */,
+				0B67B8F16041484DBB898E4C /* ProfileMenuRow.swift */,
+				84DC90217A87493FA6E42543 /* ProfileHeaderCard.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -859,6 +868,9 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				A09EB94485034473BB3BFDF9 /* FlickerNetworkBanner.swift in Sources */,
 				92194BBD8F0B47F0A997528C /* NetworkMonitor.swift in Sources */,
 				DA79BE522BDE45D59E852882 /* LegalInformationView.swift in Sources */,
+				38527289FAD948AC9FF2434D /* FlickerTestSuite.swift in Sources */,
+				32E4E534A59E44F7BC042EB1 /* ProfileMenuRow.swift in Sources */,
+				C9900817F541449F8007A06E /* ProfileHeaderCard.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};

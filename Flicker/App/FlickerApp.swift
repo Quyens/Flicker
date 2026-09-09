@@ -17,6 +17,23 @@ struct FlickerApp: App {
             subtitle: "Environment: \(initialContainer.configuration.currentEnvironment.rawValue)",
             parameters: ["env": initialContainer.configuration.currentEnvironment.rawValue]
         )
+        
+        #if DEBUG
+        if CommandLine.arguments.contains("-runTests") {
+            Task {
+                let report = await FlickerTestSuite.runAllTests()
+                print("\n==========================================")
+                print("FLICKER AUTOMATED TEST SUITE REPORT")
+                print("Total: \(report.totalTests) | Passed: \(report.passedTests) | Failed: \(report.failedTests) | Duration: \(String(format: "%.3f", report.duration))s")
+                print("==========================================")
+                for r in report.results {
+                    let mark = r.passed ? "✅ [PASS]" : "❌ [FAIL]"
+                    print("\(mark) [\(r.domain)] \(r.name) - \(r.message)")
+                }
+                print("==========================================\n")
+            }
+        }
+        #endif
     }
     
     var body: some Scene {

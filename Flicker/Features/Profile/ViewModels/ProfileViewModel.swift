@@ -22,16 +22,17 @@ public final class ProfileViewModel {
         getCurrentUserUseCase: GetCurrentUserUseCase? = nil,
         logoutUseCase: LogoutUseCase? = nil,
         updateProfileUseCase: UpdateProfileUseCase? = nil,
-        watchlistRepository: WatchlistRepository = AppContainer.shared.watchlistRepository,
-        historyRepository: HistoryRepository = AppContainer.shared.historyRepository,
-        userRepository: UserRepository = AppContainer.shared.userRepository
+        watchlistRepository: WatchlistRepository? = nil,
+        historyRepository: HistoryRepository? = nil,
+        userRepository: UserRepository? = nil
     ) {
-        self.getCurrentUserUseCase = getCurrentUserUseCase ?? DefaultGetCurrentUserUseCase(userRepository: userRepository)
-        self.logoutUseCase = logoutUseCase ?? DefaultLogoutUseCase(userRepository: userRepository)
-        self.updateProfileUseCase = updateProfileUseCase ?? DefaultUpdateProfileUseCase(userRepository: userRepository)
-        self.watchlistRepository = watchlistRepository
-        self.historyRepository = historyRepository
-        self.userRepository = userRepository
+        let userRepo = userRepository ?? AppContainer.shared.userRepository
+        self.getCurrentUserUseCase = getCurrentUserUseCase ?? DefaultGetCurrentUserUseCase(userRepository: userRepo)
+        self.logoutUseCase = logoutUseCase ?? DefaultLogoutUseCase(userRepository: userRepo)
+        self.updateProfileUseCase = updateProfileUseCase ?? DefaultUpdateProfileUseCase(userRepository: userRepo)
+        self.watchlistRepository = watchlistRepository ?? AppContainer.shared.watchlistRepository
+        self.historyRepository = historyRepository ?? AppContainer.shared.historyRepository
+        self.userRepository = userRepo
     }
     
     /// Loads profile data along with saved watchlist and history statistics.

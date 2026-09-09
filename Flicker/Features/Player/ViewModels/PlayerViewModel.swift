@@ -22,13 +22,13 @@ public final class PlayerViewModel {
     public init(
         movieId: String,
         playerManager: PlayerManager? = nil,
-        movieRepository: MovieRepository = AppContainer.shared.movieRepository,
-        historyRepository: HistoryRepository = AppContainer.shared.historyRepository
+        movieRepository: MovieRepository? = nil,
+        historyRepository: HistoryRepository? = nil
     ) {
         self.movieId = movieId
         self.playerManager = playerManager ?? PlayerManager()
-        self.movieRepository = movieRepository
-        self.historyRepository = historyRepository
+        self.movieRepository = movieRepository ?? AppContainer.shared.movieRepository
+        self.historyRepository = historyRepository ?? AppContainer.shared.historyRepository
     }
     
     private var lifecycleObservers: [NSObjectProtocol] = []

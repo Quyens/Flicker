@@ -133,7 +133,7 @@ public actor LocalSubscriptionRepository: SubscriptionRepository {
     }
     
     public func cancelSubscription() async throws -> UserSubscription {
-        var current = try await getCurrentSubscription()
+        let current = try await getCurrentSubscription()
         guard current.isActive else { return current }
         
         let updated = UserSubscription(

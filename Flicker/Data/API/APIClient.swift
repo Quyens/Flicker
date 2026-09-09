@@ -9,6 +9,23 @@ public protocol APIClient: Sendable {
     func requestRaw(_ endpoint: Endpoint) async throws -> (Data, HTTPURLResponse)
 }
 
+/// Actor managing concurrent in-flight HTTP requests to ensure thread safety without NSLock async warnings
+private actor RequestDeduplicator {
+    private var inFlightRequests: [String: Task<(Data, HTTPURLResponse), Error>] = [:]
+    
+    func getInFlight(for key: String) -> Task<(Data, HTTPURLResponse), Error>? {
+        inFlightRequests[key]
+    }
+    
+    func setInFlight(_ task: Task<(Data, HTTPURLResponse), Error>, for key: String) {
+        inFlightRequests[key] = task
+    }
+    
+    func removeInFlight(for key: String) {
+        inFlightRequests.removeValue(forKey: key)
+    }
+}
+
 /// Standard production implementation of APIClient utilizing URLSession with response caching and request deduplication (ROADMAP Phase 18).
 public final class DefaultAPIClient: APIClient, @unchecked Sendable {
     private let baseURL: URL
@@ -17,8 +34,7 @@ public final class DefaultAPIClient: APIClient, @unchecked Sendable {
     private let decoder: JSONDecoder
     
     // Request Deduplication
-    private let lock = NSLock()
-    private var inFlightRequests: [String: Task<(Data, HTTPURLResponse), Error>] = [:]
+    private let deduplicator = RequestDeduplicator()
     
     public init(
         baseURL: URL,
@@ -52,7 +68,7 @@ public final class DefaultAPIClient: APIClient, @unchecked Sendable {
     }
     
     public func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T {
-        let (data, response) = try await requestRaw(endpoint)
+        let (data, _) = try await requestRaw(endpoint)
         
         do {
             let decoded = try decoder.decode(T.self, from: data)
@@ -69,13 +85,10 @@ public final class DefaultAPIClient: APIClient, @unchecked Sendable {
         
         // Deduplicate concurrent in-flight GET requests
         if endpoint.method == .get {
-            lock.lock()
-            if let ongoingTask = inFlightRequests[requestKey] {
-                lock.unlock()
+            if let ongoingTask = await deduplicator.getInFlight(for: requestKey) {
                 AppLogger.network.debug("Deduplicating in-flight request: \(requestKey)")
                 return try await ongoingTask.value
             }
-            lock.unlock()
         }
         
         let task = Task<(Data, HTTPURLResponse), Error> {
@@ -130,16 +143,14 @@ public final class DefaultAPIClient: APIClient, @unchecked Sendable {
         }
         
         if endpoint.method == .get {
-            lock.lock()
-            inFlightRequests[requestKey] = task
-            lock.unlock()
+            await deduplicator.setInFlight(task, for: requestKey)
         }
         
         defer {
             if endpoint.method == .get {
-                lock.lock()
-                inFlightRequests.removeValue(forKey: requestKey)
-                lock.unlock()
+                Task {
+                    await deduplicator.removeInFlight(for: requestKey)
+                }
             }
         }
         

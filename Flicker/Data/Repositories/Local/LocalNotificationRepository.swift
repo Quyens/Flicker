@@ -4,17 +4,28 @@ import UserNotifications
 /// Swift Concurrency Actor handling local notification storage and Apple UNUserNotificationCenter integration.
 public actor LocalNotificationRepository: NotificationRepository {
     private let userDefaults: UserDefaults
-    private let notificationsKey = "flicker_notifications_v1"
-    private let preferencesKey = "flicker_notification_prefs_v1"
+    private static let notificationsKey = "flicker_notifications_v1"
+    private static let preferencesKey = "flicker_notification_prefs_v1"
     
     private var notifications: [FlickerNotification] = []
     private var preferences: NotificationPreferences = NotificationPreferences()
     
     public init(userDefaults: UserDefaults = .standard) {
         self.userDefaults = userDefaults
-        loadStorage()
-        if notifications.isEmpty {
-            seedSampleNotifications()
+        let (loadedNotifications, loadedPrefs) = Self.loadInitialData(
+            userDefaults: userDefaults,
+            notificationsKey: Self.notificationsKey,
+            preferencesKey: Self.preferencesKey
+        )
+        self.preferences = loadedPrefs
+        if loadedNotifications.isEmpty {
+            let sample = Self.makeSampleNotifications()
+            self.notifications = sample
+            if let data = try? JSONEncoder().encode(sample) {
+                userDefaults.set(data, forKey: Self.notificationsKey)
+            }
+        } else {
+            self.notifications = loadedNotifications
         }
     }
     
@@ -119,10 +130,17 @@ public actor LocalNotificationRepository: NotificationRepository {
         }
     }
     
-    private func loadStorage() {
+    private static func loadInitialData(
+        userDefaults: UserDefaults,
+        notificationsKey: String,
+        preferencesKey: String
+    ) -> ([FlickerNotification], NotificationPreferences) {
+        var notifs: [FlickerNotification] = []
+        var prefs = NotificationPreferences()
+        
         if let data = userDefaults.data(forKey: notificationsKey) {
             do {
-                self.notifications = try JSONDecoder().decode([FlickerNotification].self, from: data)
+                notifs = try JSONDecoder().decode([FlickerNotification].self, from: data)
             } catch {
                 AppLogger.database.error("Failed to decode notifications: \(error.localizedDescription)")
             }
@@ -130,17 +148,19 @@ public actor LocalNotificationRepository: NotificationRepository {
         
         if let prefData = userDefaults.data(forKey: preferencesKey) {
             do {
-                self.preferences = try JSONDecoder().decode(NotificationPreferences.self, from: prefData)
+                prefs = try JSONDecoder().decode(NotificationPreferences.self, from: prefData)
             } catch {
                 AppLogger.database.error("Failed to decode notification preferences: \(error.localizedDescription)")
             }
         }
+        
+        return (notifs, prefs)
     }
     
     private func persistStorage() {
         do {
             let data = try JSONEncoder().encode(notifications)
-            userDefaults.set(data, forKey: notificationsKey)
+            userDefaults.set(data, forKey: Self.notificationsKey)
         } catch {
             AppLogger.database.error("Failed to save notifications: \(error.localizedDescription)")
         }
@@ -149,14 +169,14 @@ public actor LocalNotificationRepository: NotificationRepository {
     private func persistPreferences() {
         do {
             let data = try JSONEncoder().encode(preferences)
-            userDefaults.set(data, forKey: preferencesKey)
+            userDefaults.set(data, forKey: Self.preferencesKey)
         } catch {
             AppLogger.database.error("Failed to save notification preferences: \(error.localizedDescription)")
         }
     }
     
-    private func seedSampleNotifications() {
-        self.notifications = [
+    private static func makeSampleNotifications() -> [FlickerNotification] {
+        return [
             FlickerNotification(
                 id: "notif_1",
                 type: .newMovie,
@@ -198,6 +218,5 @@ public actor LocalNotificationRepository: NotificationRepository {
                 isRead: true
             )
         ]
-        persistStorage()
     }
 }

@@ -26,12 +26,13 @@ public final class DiscoveryViewModel {
     
     // MARK: - Init
     public init(
-        movieRepository: MovieRepository = AppContainer.shared.movieRepository,
+        movieRepository: MovieRepository? = nil,
         initialCategory: DiscoveryCategory? = nil
     ) {
-        self.movieRepository = movieRepository
-        self.getDiscoveryFeedUseCase = GetDiscoveryFeedUseCase(movieRepository: movieRepository)
-        self.filterMoviesUseCase = FilterMoviesUseCase(movieRepository: movieRepository)
+        let repo = movieRepository ?? AppContainer.shared.movieRepository
+        self.movieRepository = repo
+        self.getDiscoveryFeedUseCase = GetDiscoveryFeedUseCase(movieRepository: repo)
+        self.filterMoviesUseCase = FilterMoviesUseCase(movieRepository: repo)
         self.filter = DiscoveryFilter(category: initialCategory ?? .all)
     }
     

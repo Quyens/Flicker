@@ -16,11 +16,11 @@ public final class HomeViewModel {
     public init(
         getHomeFeedUseCase: GetHomeFeedUseCase,
         watchlistRepository: WatchlistRepository,
-        historyRepository: HistoryRepository = AppContainer.shared.historyRepository
+        historyRepository: HistoryRepository? = nil
     ) {
         self.getHomeFeedUseCase = getHomeFeedUseCase
         self.watchlistRepository = watchlistRepository
-        self.historyRepository = historyRepository
+        self.historyRepository = historyRepository ?? AppContainer.shared.historyRepository
     }
     
     /// Loads the consolidated home feed.

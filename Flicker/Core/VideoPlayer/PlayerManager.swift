@@ -120,6 +120,8 @@ public final class PlayerManager: NSObject {
         player?.replaceCurrentItem(with: nil)
         player = nil
         
+        NotificationCenter.default.removeObserver(self, name: .AVPlayerItemDidPlayToEndTime, object: nil)
+        
         state = .idle
         progress = PlaybackProgress()
     }

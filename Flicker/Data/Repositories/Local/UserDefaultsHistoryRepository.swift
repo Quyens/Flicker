@@ -53,7 +53,7 @@ public actor UserDefaultsHistoryRepository: HistoryRepository {
     }
     
     public func clearAllHistory() async throws {
-        userDefaults.removeObject(forKey: storageKey)
+        try persist(map: [:])
         AppLogger.player.info("Cleared all watch history.")
     }
     

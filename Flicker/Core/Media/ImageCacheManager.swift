@@ -1,6 +1,22 @@
 import UIKit
 import CryptoKit
 
+private actor ImageTaskDeduplicator {
+    private var inFlightTasks: [URL: Task<UIImage, Error>] = [:]
+    
+    func getInFlight(for url: URL) -> Task<UIImage, Error>? {
+        inFlightTasks[url]
+    }
+    
+    func setInFlight(_ task: Task<UIImage, Error>, for url: URL) {
+        inFlightTasks[url] = task
+    }
+    
+    func removeInFlight(for url: URL) {
+        inFlightTasks.removeValue(forKey: url)
+    }
+}
+
 /// Thread-safe image caching manager providing two-tier (Memory + Disk) caching and download deduplication (AGENTS.md Section 12 & ROADMAP Phase 18).
 public final class ImageCacheManager: @unchecked Sendable {
     public static let shared = ImageCacheManager()
@@ -18,8 +34,7 @@ public final class ImageCacheManager: @unchecked Sendable {
     private let fileManager = FileManager.default
     
     // Request Deduplication
-    private let taskLock = NSLock()
-    private var inFlightTasks: [URL: Task<UIImage, Error>] = [:]
+    private let deduplicator = ImageTaskDeduplicator()
     
     private init() {
         let paths = fileManager.urls(for: .cachesDirectory, in: .userDomainMask)
@@ -72,9 +87,7 @@ public final class ImageCacheManager: @unchecked Sendable {
         }
         
         // 3. Network Fetch with Deduplication
-        taskLock.lock()
-        if let existingTask = inFlightTasks[url] {
-            taskLock.unlock()
+        if let existingTask = await deduplicator.getInFlight(for: url) {
             return try await existingTask.value
         }
         
@@ -99,13 +112,12 @@ public final class ImageCacheManager: @unchecked Sendable {
             return downloadedImage
         }
         
-        inFlightTasks[url] = downloadTask
-        taskLock.unlock()
+        await deduplicator.setInFlight(downloadTask, for: url)
         
         defer {
-            taskLock.lock()
-            inFlightTasks.removeValue(forKey: url)
-            taskLock.unlock()
+            Task {
+                await deduplicator.removeInFlight(for: url)
+            }
         }
         
         return try await downloadTask.value
