@@ -1,16 +1,16 @@
 import SwiftUI
 
-/// Flicker Typography tokens and text modifiers supporting Dynamic Type.
+/// Flicker Typography tokens and text modifiers supporting Dynamic Type (AGENTS.md Section 17 & ROADMAP Phase 19).
 public enum FlickerTypography {
-    public static let displayHero = Font.system(size: 34, weight: .black, design: .rounded)
-    public static let titleLarge = Font.system(size: 26, weight: .bold, design: .default)
-    public static let titleMedium = Font.system(size: 20, weight: .semibold, design: .default)
-    public static let titleSmall = Font.system(size: 16, weight: .semibold, design: .default)
+    public static let displayHero = Font.system(.largeTitle, design: .rounded).weight(.black)
+    public static let titleLarge = Font.system(.title, design: .default).weight(.bold)
+    public static let titleMedium = Font.system(.title2, design: .default).weight(.semibold)
+    public static let titleSmall = Font.system(.headline, design: .default).weight(.semibold)
     
-    public static let bodyLarge = Font.system(size: 16, weight: .regular, design: .default)
-    public static let bodyMedium = Font.system(size: 14, weight: .regular, design: .default)
-    public static let bodySmall = Font.system(size: 12, weight: .regular, design: .default)
+    public static let bodyLarge = Font.system(.body, design: .default)
+    public static let bodyMedium = Font.system(.callout, design: .default)
+    public static let bodySmall = Font.system(.subheadline, design: .default)
     
-    public static let caption = Font.system(size: 11, weight: .medium, design: .default)
-    public static let badge = Font.system(size: 10, weight: .bold, design: .rounded)
+    public static let caption = Font.system(.caption, design: .default).weight(.medium)
+    public static let badge = Font.system(.caption2, design: .rounded).weight(.bold)
 }

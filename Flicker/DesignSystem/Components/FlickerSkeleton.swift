@@ -1,36 +1,45 @@
 import SwiftUI
 
-/// Shimmer effect modifier simulating content loading across cards and text placeholders.
+/// Shimmer effect modifier simulating content loading across cards and text placeholders (AGENTS.md Section 17).
 public struct FlickerShimmerModifier: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = -1.0
     
     public func body(content: Content) -> some View {
-        content
-            .overlay(
-                GeometryReader { geometry in
-                    let width = geometry.size.width
-                    LinearGradient(
-                        gradient: Gradient(stops: [
-                            .init(color: Color.clear, location: 0.0),
-                            .init(color: Color.white.opacity(0.12), location: 0.5),
-                            .init(color: Color.clear, location: 1.0)
-                        ]),
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(width: width * 1.5)
-                    .offset(x: phase * width * 1.5)
+        if reduceMotion {
+            // Static subtle opacity when Reduce Motion is enabled in iOS Settings
+            content
+                .opacity(0.8)
+                .accessibilityLabel("Loading content")
+        } else {
+            content
+                .overlay(
+                    GeometryReader { geometry in
+                        let width = geometry.size.width
+                        LinearGradient(
+                            gradient: Gradient(stops: [
+                                .init(color: Color.clear, location: 0.0),
+                                .init(color: Color.white.opacity(0.12), location: 0.5),
+                                .init(color: Color.clear, location: 1.0)
+                            ]),
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                        .frame(width: width * 1.5)
+                        .offset(x: phase * width * 1.5)
+                    }
+                )
+                .mask(content)
+                .onAppear {
+                    withAnimation(
+                        .linear(duration: 1.5)
+                        .repeatForever(autoreverses: false)
+                    ) {
+                        phase = 1.0
+                    }
                 }
-            )
-            .mask(content)
-            .onAppear {
-                withAnimation(
-                    .linear(duration: 1.5)
-                    .repeatForever(autoreverses: false)
-                ) {
-                    phase = 1.0
-                }
-            }
+                .accessibilityLabel("Loading content")
+        }
     }
 }
 

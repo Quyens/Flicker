@@ -57,6 +57,7 @@ public struct GenreFilterRow: View {
                 .foregroundStyle(isSelected ? FlickerColors.textPrimary : FlickerColors.textSecondary)
                 .padding(.horizontal, FlickerSpacing.medium)
                 .padding(.vertical, FlickerSpacing.small)
+                .frame(minHeight: 44)
                 .background(isSelected ? FlickerColors.brandPrimary : FlickerColors.surfaceCard)
                 .clipShape(Capsule())
                 .overlay(
@@ -67,6 +68,9 @@ public struct GenreFilterRow: View {
         .buttonStyle(.plain)
         .flickerShadow(isSelected ? FlickerShadows.glow : FlickerShadows.card)
         .animation(.easeInOut(duration: 0.2), value: isSelected)
+        .accessibilityLabel("\(title) genre")
+        .accessibilityHint(isSelected ? "Selected. Double tap to clear filter." : "Double tap to filter movies by \(title).")
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 }
 

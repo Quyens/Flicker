@@ -94,6 +94,7 @@ public struct PlayerControlsOverlay: View {
                     .clipShape(Circle())
             }
             .accessibilityLabel("Rewind 10 seconds")
+            .accessibilityHint("Rewinds playback by 10 seconds")
             
             // Play / Pause Large Center Button
             Button(action: {
@@ -114,6 +115,7 @@ public struct PlayerControlsOverlay: View {
             }
             .buttonStyle(FlickerPressableButtonStyle(style: .primary))
             .accessibilityLabel(viewModel.playerManager.state.isPlaying ? "Pause" : "Play")
+            .accessibilityHint("Toggles video playback")
             
             // Forward 10s
             Button(action: {
@@ -128,6 +130,7 @@ public struct PlayerControlsOverlay: View {
                     .clipShape(Circle())
             }
             .accessibilityLabel("Forward 10 seconds")
+            .accessibilityHint("Fast forwards playback by 10 seconds")
         }
     }
     
@@ -154,6 +157,18 @@ public struct PlayerControlsOverlay: View {
                 }
             )
             .tint(FlickerColors.brandPrimary)
+            .accessibilityLabel("Playback progress")
+            .accessibilityValue("\(viewModel.playerManager.progress.formattedCurrentTime) of \(viewModel.playerManager.progress.formattedDuration)")
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment:
+                    viewModel.playerManager.seekRelative(seconds: 15)
+                case .decrement:
+                    viewModel.playerManager.seekRelative(seconds: -15)
+                @unknown default:
+                    break
+                }
+            }
             
             // Times & Fullscreen Button
             HStack {
@@ -176,9 +191,10 @@ public struct PlayerControlsOverlay: View {
                     Image(systemName: FlickerIcons.fullScreen)
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(FlickerColors.textPrimary)
-                        .padding(.leading, FlickerSpacing.small)
+                        .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel("Toggle fullscreen")
+                .accessibilityLabel("Toggle aspect ratio")
+                .accessibilityHint("Switches between aspect fit and fullscreen crop")
             }
         }
     }

@@ -74,6 +74,8 @@ public struct FlickerMovieCard: View {
         .buttonStyle(FlickerCardPressStyle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityText)
+        .accessibilityHint("Double tap to view movie details and play")
+        .accessibilityAddTraits(.isButton)
     }
     
     private var accessibilityText: String {
@@ -91,13 +93,15 @@ public struct FlickerMovieCard: View {
     }
 }
 
-/// Custom button style for movie cards giving a smooth lift/press animation
+/// Custom button style for movie cards giving a smooth lift/press animation, respecting Reduce Motion (AGENTS.md Section 17).
 public struct FlickerCardPressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
+            .scaleEffect(reduceMotion ? 1.0 : (configuration.isPressed ? 0.95 : 1.0))
             .opacity(configuration.isPressed ? 0.85 : 1.0)
-            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+            .animation(reduceMotion ? .none : .spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }
 
