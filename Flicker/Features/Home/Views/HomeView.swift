@@ -55,6 +55,7 @@ public struct HomeView: View {
             await viewModel.loadFeed()
         }
         .onAppear {
+            PerformanceTracker.shared.recordFirstScreenRendered()
             Task {
                 await viewModel.refreshContinueWatching()
             }
@@ -65,7 +66,7 @@ public struct HomeView: View {
     @ViewBuilder
     private func loadedFeedView(data: HomeFeedData) -> some View {
         ScrollView(showsIndicators: false) {
-            VStack(spacing: FlickerSpacing.xLarge) {
+            LazyVStack(spacing: FlickerSpacing.xLarge) {
                 // 3.1 Hero Banner
                 if let featured = data.featuredMovie {
                     HeroBannerView(

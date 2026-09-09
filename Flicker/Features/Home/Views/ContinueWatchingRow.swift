@@ -16,10 +16,9 @@ public struct ContinueWatchingRow: View {
         self.onRemoveAction = onRemoveAction
     }
     
+    @ViewBuilder
     public var body: some View {
-        guard !items.isEmpty else { return AnyView(EmptyView()) }
-        
-        return AnyView(
+        if !items.isEmpty {
             VStack(alignment: .leading, spacing: FlickerSpacing.small) {
                 FlickerSectionHeader(title: "Continue Watching")
                 
@@ -32,7 +31,7 @@ public struct ContinueWatchingRow: View {
                     .padding(.horizontal, FlickerSpacing.large)
                 }
             }
-        )
+        }
     }
     
     @ViewBuilder

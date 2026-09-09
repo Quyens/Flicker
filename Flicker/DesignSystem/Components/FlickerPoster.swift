@@ -23,22 +23,13 @@ public struct FlickerPoster: View {
         GeometryReader { geometry in
             ZStack(alignment: .bottom) {
                 if let imageURL {
-                    AsyncImage(url: imageURL) { phase in
-                        switch phase {
-                        case .empty:
-                            FlickerSkeleton(.poster(
-                                width: geometry.size.width,
-                                height: geometry.size.height
-                            ))
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fill)
-                        case .failure:
-                            fallbackView
-                        @unknown default:
-                            fallbackView
-                        }
+                    FlickerAsyncImage(url: imageURL) {
+                        FlickerSkeleton(.poster(
+                            width: geometry.size.width,
+                            height: geometry.size.height
+                        ))
+                    } failure: {
+                        fallbackView
                     }
                 } else {
                     fallbackView

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3C07FB4F047C490F8ADDFDE1 /* FlickerAsyncImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9C87C9407EC42E2B2881AD8 /* FlickerAsyncImage.swift */; };
+		CAA25963D7CE4FD0A7106424 /* PerformanceTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B16B784A63D4B488B4FDA8A /* PerformanceTracker.swift */; };
+		8BD3B9A154554C03990AF09D /* ImageCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B999B3AEA6E49E1A0EE5F1A /* ImageCacheManager.swift */; };
 		9E26A12052A24B7B9D5CFF8D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8A7979B6B74235B8032E1F /* AnalyticsService.swift */; };
 		D8DC9911BD574DDBA2CF798A /* AnalyticsInsightsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93BE058FFB17477385C57EAD /* AnalyticsInsightsViewModel.swift */; };
 		C69D2118CF9D46E78BF7AB30 /* UsageInsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA364C07506A492B874988C8 /* UsageInsightsView.swift */; };
@@ -192,6 +195,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A9C87C9407EC42E2B2881AD8 /* FlickerAsyncImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/DesignSystem/Components/FlickerAsyncImage.swift"; sourceTree = "<group>"; };
+		0B16B784A63D4B488B4FDA8A /* PerformanceTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Performance/PerformanceTracker.swift"; sourceTree = "<group>"; };
+		1B999B3AEA6E49E1A0EE5F1A /* ImageCacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Media/ImageCacheManager.swift"; sourceTree = "<group>"; };
 		0D8A7979B6B74235B8032E1F /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Analytics/AnalyticsService.swift"; sourceTree = "<group>"; };
 		93BE058FFB17477385C57EAD /* AnalyticsInsightsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Analytics/ViewModels/AnalyticsInsightsViewModel.swift"; sourceTree = "<group>"; };
 		FA364C07506A492B874988C8 /* UsageInsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Analytics/Views/UsageInsightsView.swift"; sourceTree = "<group>"; };
@@ -574,6 +580,9 @@
 				23143D8FE222470D92A56EF2 /* AnalyticsRepository.swift */,
 				093E686ADBB545F2BE6E2F25 /* AnalyticsEvent.swift */,
 				F25737F8F65A433089E68FE1 /* AnalyticsUseCases.swift */,
+				A9C87C9407EC42E2B2881AD8 /* FlickerAsyncImage.swift */,
+				0B16B784A63D4B488B4FDA8A /* PerformanceTracker.swift */,
+				1B999B3AEA6E49E1A0EE5F1A /* ImageCacheManager.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -835,6 +844,9 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				1032B1BA2CA34A52B46F6A2B /* AnalyticsRepository.swift in Sources */,
 				DA6AA45B415F45D3837FF38B /* AnalyticsEvent.swift in Sources */,
 				8EC21131F1454728A3EBEBD9 /* AnalyticsUseCases.swift in Sources */,
+				3C07FB4F047C490F8ADDFDE1 /* FlickerAsyncImage.swift in Sources */,
+				CAA25963D7CE4FD0A7106424 /* PerformanceTracker.swift in Sources */,
+				8BD3B9A154554C03990AF09D /* ImageCacheManager.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};

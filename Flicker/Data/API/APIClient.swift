@@ -9,21 +9,41 @@ public protocol APIClient: Sendable {
     func requestRaw(_ endpoint: Endpoint) async throws -> (Data, HTTPURLResponse)
 }
 
-/// Standard production implementation of APIClient utilizing URLSession.
+/// Standard production implementation of APIClient utilizing URLSession with response caching and request deduplication (ROADMAP Phase 18).
 public final class DefaultAPIClient: APIClient, @unchecked Sendable {
     private let baseURL: URL
     private let session: URLSession
     private let defaultHeaders: [String: String]
     private let decoder: JSONDecoder
     
+    // Request Deduplication
+    private let lock = NSLock()
+    private var inFlightRequests: [String: Task<(Data, HTTPURLResponse), Error>] = [:]
+    
     public init(
         baseURL: URL,
-        session: URLSession = .shared,
+        session: URLSession? = nil,
         defaultHeaders: [String: String] = [:],
         decoder: JSONDecoder = JSONDecoder()
     ) {
         self.baseURL = baseURL
-        self.session = session
+        
+        // Configure standard session with optimized memory and disk caches (ROADMAP Phase 18)
+        if let session {
+            self.session = session
+        } else {
+            let config = URLSessionConfiguration.default
+            config.urlCache = URLCache(
+                memoryCapacity: 20 * 1024 * 1024, // 20 MB memory
+                diskCapacity: 100 * 1024 * 1024,  // 100 MB disk
+                diskPath: "FlickerAPICache"
+            )
+            config.requestCachePolicy = .useProtocolCachePolicy
+            config.timeoutIntervalForRequest = 15.0
+            config.timeoutIntervalForResource = 30.0
+            self.session = URLSession(configuration: config)
+        }
+        
         self.defaultHeaders = defaultHeaders
         self.decoder = decoder
         
@@ -45,53 +65,84 @@ public final class DefaultAPIClient: APIClient, @unchecked Sendable {
     }
     
     public func requestRaw(_ endpoint: Endpoint) async throws -> (Data, HTTPURLResponse) {
-        let request: URLRequest
-        do {
-            request = try endpoint.makeURLRequest(baseURL: baseURL, defaultHeaders: defaultHeaders)
-        } catch {
-            throw error
-        }
+        let requestKey = "\(endpoint.method.rawValue)_\(endpoint.path)_\(endpoint.queryParameters ?? [:])"
         
-        let path = endpoint.path
-        let method = endpoint.method.rawValue
-        AppLogger.network.info("Sending request: [\(method)] \(path)")
-        
-        let data: Data
-        let response: URLResponse
-        
-        do {
-            (data, response) = try await session.data(for: request)
-        } catch let urlError as URLError {
-            AppLogger.network.error("URLSession error for [\(method)] \(path): \(urlError.localizedDescription)")
-            switch urlError.code {
-            case .notConnectedToInternet, .networkConnectionLost:
-                throw NetworkError.noInternetConnection
-            case .timedOut:
-                throw NetworkError.timeout
-            case .cancelled:
-                throw NetworkError.cancelled
-            default:
-                throw NetworkError.networkFailure(underlying: urlError.localizedDescription)
+        // Deduplicate concurrent in-flight GET requests
+        if endpoint.method == .get {
+            lock.lock()
+            if let ongoingTask = inFlightRequests[requestKey] {
+                lock.unlock()
+                AppLogger.network.debug("Deduplicating in-flight request: \(requestKey)")
+                return try await ongoingTask.value
             }
-        } catch {
-            AppLogger.network.error("Network error: \(error.localizedDescription)")
-            throw NetworkError.networkFailure(underlying: error.localizedDescription)
+            lock.unlock()
         }
         
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw NetworkError.unknown
-        }
-        
-        let statusCode = httpResponse.statusCode
-        AppLogger.network.info("Received response: [\(statusCode)] for \(path) (\(data.count) bytes)")
-        
-        guard (200...299).contains(statusCode) else {
-            if statusCode == 401 || statusCode == 403 {
-                throw NetworkError.unauthorized
+        let task = Task<(Data, HTTPURLResponse), Error> {
+            let request: URLRequest
+            do {
+                request = try endpoint.makeURLRequest(baseURL: baseURL, defaultHeaders: defaultHeaders)
+            } catch {
+                throw error
             }
-            throw NetworkError.httpError(statusCode: statusCode, data: data)
+            
+            let path = endpoint.path
+            let method = endpoint.method.rawValue
+            AppLogger.network.info("Sending request: [\(method)] \(path)")
+            
+            let data: Data
+            let response: URLResponse
+            
+            do {
+                (data, response) = try await session.data(for: request)
+            } catch let urlError as URLError {
+                AppLogger.network.error("URLSession error for [\(method)] \(path): \(urlError.localizedDescription)")
+                switch urlError.code {
+                case .notConnectedToInternet, .networkConnectionLost:
+                    throw NetworkError.noInternetConnection
+                case .timedOut:
+                    throw NetworkError.timeout
+                case .cancelled:
+                    throw NetworkError.cancelled
+                default:
+                    throw NetworkError.networkFailure(underlying: urlError.localizedDescription)
+                }
+            } catch {
+                AppLogger.network.error("Network error: \(error.localizedDescription)")
+                throw NetworkError.networkFailure(underlying: error.localizedDescription)
+            }
+            
+            guard let httpResponse = response as? HTTPURLResponse else {
+                throw NetworkError.unknown
+            }
+            
+            let statusCode = httpResponse.statusCode
+            AppLogger.network.info("Received response: [\(statusCode)] for \(path) (\(data.count) bytes)")
+            
+            guard (200...299).contains(statusCode) else {
+                if statusCode == 401 || statusCode == 403 {
+                    throw NetworkError.unauthorized
+                }
+                throw NetworkError.httpError(statusCode: statusCode, data: data)
+            }
+            
+            return (data, httpResponse)
         }
         
-        return (data, httpResponse)
+        if endpoint.method == .get {
+            lock.lock()
+            inFlightRequests[requestKey] = task
+            lock.unlock()
+        }
+        
+        defer {
+            if endpoint.method == .get {
+                lock.lock()
+                inFlightRequests.removeValue(forKey: requestKey)
+                lock.unlock()
+            }
+        }
+        
+        return try await task.value
     }
 }

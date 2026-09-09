@@ -22,10 +22,9 @@ public struct MovieSectionRow: View {
         self.onSeeAllAction = onSeeAllAction
     }
     
+    @ViewBuilder
     public var body: some View {
-        guard !movies.isEmpty else { return AnyView(EmptyView()) }
-        
-        return AnyView(
+        if !movies.isEmpty {
             VStack(alignment: .leading, spacing: FlickerSpacing.small) {
                 FlickerSectionHeader(
                     title: title,
@@ -51,7 +50,7 @@ public struct MovieSectionRow: View {
                     .padding(.horizontal, FlickerSpacing.large)
                 }
             }
-        )
+        }
     }
 }
 

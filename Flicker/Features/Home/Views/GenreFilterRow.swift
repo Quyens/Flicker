@@ -16,10 +16,9 @@ public struct GenreFilterRow: View {
         self.onSelectGenre = onSelectGenre
     }
     
+    @ViewBuilder
     public var body: some View {
-        guard !genres.isEmpty else { return AnyView(EmptyView()) }
-        
-        return AnyView(
+        if !genres.isEmpty {
             VStack(alignment: .leading, spacing: FlickerSpacing.small) {
                 FlickerSectionHeader(title: "Browse by Genre")
                 
@@ -43,7 +42,7 @@ public struct GenreFilterRow: View {
                     .padding(.horizontal, FlickerSpacing.large)
                 }
             }
-        )
+        }
     }
     
     @ViewBuilder

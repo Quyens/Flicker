@@ -10,10 +10,9 @@ public struct SimilarMoviesSection: View {
         self.onSelectMovie = onSelectMovie
     }
     
+    @ViewBuilder
     public var body: some View {
-        guard !movies.isEmpty else { return AnyView(EmptyView()) }
-        
-        return AnyView(
+        if !movies.isEmpty {
             VStack(alignment: .leading, spacing: FlickerSpacing.small) {
                 FlickerSectionHeader(title: "More Like This")
                 
@@ -35,7 +34,7 @@ public struct SimilarMoviesSection: View {
                     .padding(.horizontal, FlickerSpacing.large)
                 }
             }
-        )
+        }
     }
 }
 
