@@ -92,11 +92,23 @@ public final class RemoteMovieRepository: MovieRepository, @unchecked Sendable {
     }
     
     public func searchMovies(query: String) async throws -> [Movie] {
-        // Search endpoint will be formally expanded in Phase 7; delegate to fallback
-        if let fallback = fallbackRepository {
-            return try await fallback.searchMovies(query: query)
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return [] }
+        
+        do {
+            let responseDTO: MovieResponseDTO = try await apiClient.request(MovieEndpoint.search(query: trimmed))
+            let movies = responseDTO.results.map { MovieMapper.toDomain(dto: $0) }
+            guard !movies.isEmpty else {
+                return try await fallbackRepository?.searchMovies(query: query) ?? []
+            }
+            return movies
+        } catch {
+            AppLogger.network.warning("Remote search request failed (\(error.localizedDescription)). Engaging fallback.")
+            if let fallback = fallbackRepository {
+                return try await fallback.searchMovies(query: query)
+            }
+            throw error
         }
-        return []
     }
     
     public func getSimilarMovies(movieId: String) async throws -> [Movie] {

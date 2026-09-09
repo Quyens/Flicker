@@ -63,11 +63,12 @@ public extension Endpoint {
     }
 }
 
-/// Endpoints scoped specifically for Phase 4 (Trending, Popular, Movie Detail).
+/// Endpoints scoped for Movies (Trending, Popular, Movie Detail, Search).
 public enum MovieEndpoint: Endpoint {
     case trending(page: Int = 1)
     case popular(page: Int = 1)
     case detail(id: String)
+    case search(query: String, page: Int = 1)
     
     public var path: String {
         switch self {
@@ -77,6 +78,8 @@ public enum MovieEndpoint: Endpoint {
             return "movie/popular"
         case .detail(let id):
             return "movie/\(id)"
+        case .search:
+            return "search/movie"
         }
     }
     
@@ -88,6 +91,8 @@ public enum MovieEndpoint: Endpoint {
             return ["page": String(page)]
         case .detail:
             return ["append_to_response": "credits,videos"]
+        case .search(let query, let page):
+            return ["query": query, "page": String(page)]
         }
     }
 }

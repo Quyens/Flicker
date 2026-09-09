@@ -447,7 +447,7 @@ Phase 5 — [x] Completed
 
 Phase 6 — [x] Completed
 
-Phase 7 — [ ] Not started
+Phase 7 — [x] Completed
 
 Phase 8 — [ ] Not started
 
