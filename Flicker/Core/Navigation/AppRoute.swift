@@ -1,0 +1,31 @@
+import Foundation
+
+/// Centralized typed navigation routes for Flicker as mandated by AGENTS.md (Section 15).
+public enum AppRoute: Hashable, Identifiable, Sendable {
+    case home
+    case search
+    case movieDetail(id: String)
+    case player(id: String)
+    case watchlist
+    case profile
+    case settings
+    
+    public var id: String {
+        switch self {
+        case .home:
+            return "home"
+        case .search:
+            return "search"
+        case .movieDetail(let id):
+            return "movieDetail_\(id)"
+        case .player(let id):
+            return "player_\(id)"
+        case .watchlist:
+            return "watchlist"
+        case .profile:
+            return "profile"
+        case .settings:
+            return "settings"
+        }
+    }
+}
