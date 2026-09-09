@@ -21,6 +21,10 @@ public struct PlaybackProgress: Equatable, Sendable {
         return min(max(currentTime / duration, 0.0), 1.0)
     }
     
+    public var isCompleted: Bool {
+        progressPercentage >= 0.95
+    }
+    
     public var formattedCurrentTime: String {
         Self.formatTime(seconds: currentTime)
     }

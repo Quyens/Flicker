@@ -55,6 +55,18 @@ public final class PlayerViewModel {
             scheduleControlsAutoHide()
             
             AppLogger.player.info("Player session initiated for '\(fetchedMovie.title)' (Resuming at \(resumeSeconds)s).")
+            
+            // Track Movie Played event (Phase 17)
+            AnalyticsService.shared.track(
+                type: .moviePlayed,
+                title: "Played Movie",
+                subtitle: fetchedMovie.title,
+                parameters: [
+                    "movie_id": fetchedMovie.id,
+                    "title": fetchedMovie.title,
+                    "resume_seconds": String(format: "%.1f", resumeSeconds)
+                ]
+            )
         } catch {
             AppLogger.player.error("Failed to load movie for player: \(error.localizedDescription)")
         }
@@ -126,6 +138,16 @@ public final class PlayerViewModel {
                 totalDurationSeconds: total
             )
             AppLogger.player.debug("Saved progress for \(movie.id): \(current)/\(total)s")
+            
+            // Track Playback Completed event if reached end (Phase 17)
+            if playerManager.progress.isCompleted {
+                AnalyticsService.shared.track(
+                    type: .playbackCompleted,
+                    title: "Completed Movie Playback",
+                    subtitle: movie.title,
+                    parameters: ["movie_id": movie.id, "duration": String(format: "%.0f", total)]
+                )
+            }
         } catch {
             AppLogger.player.error("Failed to save progress for \(movie.id): \(error.localizedDescription)")
         }

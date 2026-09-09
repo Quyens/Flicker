@@ -81,6 +81,16 @@ public final class SearchViewModel {
             
             // Refresh history after a successful search
             await self.loadRecentSearches()
+            
+            // Track Search event (Phase 17)
+            if !trimmed.isEmpty {
+                AnalyticsService.shared.track(
+                    type: .search,
+                    title: "Searched Movies",
+                    subtitle: "\"\(trimmed)\" (\(results.count) results)",
+                    parameters: ["query": trimmed, "count": "\(results.count)"]
+                )
+            }
         } catch {
             if Task.isCancelled { return }
             AppLogger.general.error("Search failed: \(error.localizedDescription)")

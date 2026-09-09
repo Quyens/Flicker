@@ -19,6 +19,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case downloads
     case recommendations
     case paywall
+    case usageInsights
     case settings
     case designSystemShowcase
     
@@ -58,6 +59,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "recommendations"
         case .paywall:
             return "paywall"
+        case .usageInsights:
+            return "usageInsights"
         case .settings:
             return "settings"
         case .designSystemShowcase:

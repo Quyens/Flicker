@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9E26A12052A24B7B9D5CFF8D /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8A7979B6B74235B8032E1F /* AnalyticsService.swift */; };
+		D8DC9911BD574DDBA2CF798A /* AnalyticsInsightsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93BE058FFB17477385C57EAD /* AnalyticsInsightsViewModel.swift */; };
+		C69D2118CF9D46E78BF7AB30 /* UsageInsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA364C07506A492B874988C8 /* UsageInsightsView.swift */; };
+		9E909ADFEE624745854123B6 /* LocalAnalyticsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2930666884834D6E8C19CBDE /* LocalAnalyticsRepository.swift */; };
+		1032B1BA2CA34A52B46F6A2B /* AnalyticsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23143D8FE222470D92A56EF2 /* AnalyticsRepository.swift */; };
+		DA6AA45B415F45D3837FF38B /* AnalyticsEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093E686ADBB545F2BE6E2F25 /* AnalyticsEvent.swift */; };
+		8EC21131F1454728A3EBEBD9 /* AnalyticsUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25737F8F65A433089E68FE1 /* AnalyticsUseCases.swift */; };
 		50C3A647EEB946E1AF48233F /* PremiumPaywallViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E8907BAF947434FA7EF8F73 /* PremiumPaywallViewModel.swift */; };
 		45E156563A7D4A1284423B7C /* PremiumPaywallState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6772F515354126932B76A1 /* PremiumPaywallState.swift */; };
 		5A55FE7E64324D3EA3AA0D44 /* PremiumFeatureMatrixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D50ADABAD14D928DD1B491 /* PremiumFeatureMatrixView.swift */; };
@@ -185,6 +192,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0D8A7979B6B74235B8032E1F /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Analytics/AnalyticsService.swift"; sourceTree = "<group>"; };
+		93BE058FFB17477385C57EAD /* AnalyticsInsightsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Analytics/ViewModels/AnalyticsInsightsViewModel.swift"; sourceTree = "<group>"; };
+		FA364C07506A492B874988C8 /* UsageInsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Analytics/Views/UsageInsightsView.swift"; sourceTree = "<group>"; };
+		2930666884834D6E8C19CBDE /* LocalAnalyticsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Data/Repositories/Local/LocalAnalyticsRepository.swift"; sourceTree = "<group>"; };
+		23143D8FE222470D92A56EF2 /* AnalyticsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/AnalyticsRepository.swift"; sourceTree = "<group>"; };
+		093E686ADBB545F2BE6E2F25 /* AnalyticsEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/AnalyticsEvent.swift"; sourceTree = "<group>"; };
+		F25737F8F65A433089E68FE1 /* AnalyticsUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/AnalyticsUseCases.swift"; sourceTree = "<group>"; };
 		4E8907BAF947434FA7EF8F73 /* PremiumPaywallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/ViewModels/PremiumPaywallViewModel.swift"; sourceTree = "<group>"; };
 		AF6772F515354126932B76A1 /* PremiumPaywallState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/ViewModels/PremiumPaywallState.swift"; sourceTree = "<group>"; };
 		E3D50ADABAD14D928DD1B491 /* PremiumFeatureMatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/Views/PremiumFeatureMatrixView.swift"; sourceTree = "<group>"; };
@@ -553,6 +567,13 @@
 				AD8EE22C48B743B2A896D328 /* SubscriptionRepository.swift */,
 				B433C538C80A47A6B1182363 /* SubscriptionPlan.swift */,
 				A2D544918BD74144A32F2404 /* SubscriptionUseCases.swift */,
+				0D8A7979B6B74235B8032E1F /* AnalyticsService.swift */,
+				93BE058FFB17477385C57EAD /* AnalyticsInsightsViewModel.swift */,
+				FA364C07506A492B874988C8 /* UsageInsightsView.swift */,
+				2930666884834D6E8C19CBDE /* LocalAnalyticsRepository.swift */,
+				23143D8FE222470D92A56EF2 /* AnalyticsRepository.swift */,
+				093E686ADBB545F2BE6E2F25 /* AnalyticsEvent.swift */,
+				F25737F8F65A433089E68FE1 /* AnalyticsUseCases.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -807,6 +828,13 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				F19A37B45E394907AACE54F5 /* SubscriptionRepository.swift in Sources */,
 				079D5D9549DC47128B368A61 /* SubscriptionPlan.swift in Sources */,
 				B5CB195A24CB40CEA0194433 /* SubscriptionUseCases.swift in Sources */,
+				9E26A12052A24B7B9D5CFF8D /* AnalyticsService.swift in Sources */,
+				D8DC9911BD574DDBA2CF798A /* AnalyticsInsightsViewModel.swift in Sources */,
+				C69D2118CF9D46E78BF7AB30 /* UsageInsightsView.swift in Sources */,
+				9E909ADFEE624745854123B6 /* LocalAnalyticsRepository.swift in Sources */,
+				1032B1BA2CA34A52B46F6A2B /* AnalyticsRepository.swift in Sources */,
+				DA6AA45B415F45D3837FF38B /* AnalyticsEvent.swift in Sources */,
+				8EC21131F1454728A3EBEBD9 /* AnalyticsUseCases.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};

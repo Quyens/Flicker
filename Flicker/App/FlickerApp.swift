@@ -9,6 +9,14 @@ struct FlickerApp: App {
         let initialContainer = AppContainer.shared
         _router = State(initialValue: initialContainer.router)
         AppLogger.general.info("Flicker App launched successfully in \(initialContainer.configuration.currentEnvironment.rawValue) mode.")
+        
+        // Track App Launch event (Phase 17)
+        AnalyticsService.shared.track(
+            type: .appLaunch,
+            title: "App Launched",
+            subtitle: "Environment: \(initialContainer.configuration.currentEnvironment.rawValue)",
+            parameters: ["env": initialContainer.configuration.currentEnvironment.rawValue]
+        )
     }
     
     var body: some Scene {
@@ -63,6 +71,8 @@ struct FlickerApp: App {
             RecommendationsView()
         case .paywall:
             PaywallView()
+        case .usageInsights:
+            UsageInsightsView()
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()

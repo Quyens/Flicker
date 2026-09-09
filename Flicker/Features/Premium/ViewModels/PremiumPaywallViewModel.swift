@@ -77,6 +77,18 @@ public final class PremiumPaywallViewModel {
             let updated = try await purchaseSubscriptionUseCase.execute(package: package)
             self.currentSubscription = updated
             state = .success(message: "Chúc mừng bạn đã nâng cấp thành công gói \(package.name)!")
+            
+            // Track Subscription Conversion event (Phase 17)
+            AnalyticsService.shared.track(
+                type: .subscriptionConversion,
+                title: "Subscription Purchased",
+                subtitle: "\(package.name) - \(package.billingCycle.title)",
+                parameters: [
+                    "package_id": package.id,
+                    "tier": package.tier.rawValue,
+                    "cycle": package.billingCycle.rawValue
+                ]
+            )
         } catch {
             state = .error(message: "Giao dịch không thành công: \(error.localizedDescription)")
         }

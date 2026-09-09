@@ -223,6 +223,12 @@ public struct ProfileView: View {
                 badge: "NÂNG CẤP",
                 action: { router.navigate(to: .paywall) }
             )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Thống Kê Sử Dụng & Quyền Riêng Tư",
+                icon: "chart.bar.xaxis",
+                action: { router.navigate(to: .usageInsights) }
+            )
         }
         .background(FlickerColors.surfaceCard)
         .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))

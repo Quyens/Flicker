@@ -57,6 +57,15 @@ public actor LocalDownloadRepository: DownloadRepository {
         
         // Trigger download process
         await triggerDownloadTask(for: newItem)
+        
+        // Track Download event (Phase 17)
+        AnalyticsService.shared.track(
+            type: .downloadAction,
+            title: "Started Offline Download",
+            subtitle: "\(movie.title) (\(quality.rawValue))",
+            parameters: ["movie_id": movie.id, "quality": quality.rawValue]
+        )
+        
         return newItem
     }
     
