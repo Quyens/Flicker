@@ -76,6 +76,8 @@ public struct CastCarouselSection: View {
                             image
                                 .resizable()
                                 .aspectRatio(contentMode: .fill)
+                                .frame(width: 68, height: 68)
+                                .clipped()
                         default:
                             personFallbackIcon
                         }

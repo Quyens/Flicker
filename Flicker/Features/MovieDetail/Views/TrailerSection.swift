@@ -21,49 +21,53 @@ public struct TrailerSection: View {
             FlickerSectionHeader(title: "Official Trailer")
             
             Button(action: onPlayTrailer) {
-                ZStack {
-                    // Trailer thumbnail
-                    if let backdropURL {
-                        AsyncImage(url: backdropURL) { phase in
-                            switch phase {
-                            case .success(let image):
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                            default:
-                                FlickerColors.surfaceCard
+                GeometryReader { geo in
+                    ZStack {
+                        // Trailer thumbnail
+                        if let backdropURL {
+                            AsyncImage(url: backdropURL) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .aspectRatio(contentMode: .fill)
+                                        .frame(width: geo.size.width, height: 190)
+                                        .clipped()
+                                default:
+                                    FlickerColors.surfaceCard
+                                        .frame(width: geo.size.width, height: 190)
+                                }
                             }
+                        } else {
+                            FlickerColors.surfaceCard
+                                .frame(width: geo.size.width, height: 190)
                         }
-                    } else {
-                        FlickerColors.surfaceCard
-                    }
-                    
-                    // Dark dim overlay
-                    Color.black.opacity(0.35)
-                    
-                    // Play Trailer Button in Center
-                    HStack(spacing: FlickerSpacing.small) {
-                        Image(systemName: FlickerIcons.play)
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundStyle(FlickerColors.textPrimary)
                         
-                        Text("Watch Official Trailer")
-                            .font(FlickerTypography.titleSmall)
-                            .foregroundStyle(FlickerColors.textPrimary)
+                        // Dark dim overlay
+                        Color.black.opacity(0.35)
+                        
+                        // Play Trailer Button in Center
+                        HStack(spacing: FlickerSpacing.small) {
+                            Image(systemName: FlickerIcons.play)
+                                .font(.system(size: 20, weight: .bold))
+                                .foregroundStyle(FlickerColors.textPrimary)
+                            
+                            Text("Watch Official Trailer")
+                                .font(FlickerTypography.titleSmall)
+                                .foregroundStyle(FlickerColors.textPrimary)
+                        }
+                        .padding(.horizontal, FlickerSpacing.large)
+                        .padding(.vertical, FlickerSpacing.medium)
+                        .background(FlickerColors.surfaceGlass)
+                        .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.full))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: FlickerRadius.full)
+                                .stroke(Color.white.opacity(0.25), lineWidth: 1)
+                        )
+                        .flickerShadow(FlickerShadows.card)
                     }
-                    .padding(.horizontal, FlickerSpacing.large)
-                    .padding(.vertical, FlickerSpacing.medium)
-                    .background(FlickerColors.surfaceGlass)
-                    .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.full))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: FlickerRadius.full)
-                            .stroke(Color.white.opacity(0.25), lineWidth: 1)
-                    )
-                    .flickerShadow(FlickerShadows.card)
                 }
-                .frame(maxWidth: .infinity)
                 .frame(height: 190)
-                .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.large))
                 .overlay(
                     RoundedRectangle(cornerRadius: FlickerRadius.large)

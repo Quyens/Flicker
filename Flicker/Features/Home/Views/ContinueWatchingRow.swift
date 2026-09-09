@@ -49,6 +49,8 @@ public struct ContinueWatchingRow: View {
                                 image
                                     .resizable()
                                     .aspectRatio(contentMode: .fill)
+                                    .frame(width: 220, height: 124)
+                                    .clipped()
                             default:
                                 FlickerColors.surfaceCard
                             }

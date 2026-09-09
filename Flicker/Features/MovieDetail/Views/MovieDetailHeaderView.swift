@@ -29,26 +29,29 @@ public struct MovieDetailHeaderView: View {
         VStack(spacing: 0) {
             // 1. Large Immersive Backdrop with Gradients
             ZStack(alignment: .bottomLeading) {
-                if let backdropURL = movie.backdropURL {
-                    AsyncImage(url: backdropURL) { phase in
-                        switch phase {
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fill)
-                                .frame(height: 340)
-                                .clipped()
-                        case .empty:
-                            FlickerSkeleton(.backdrop(height: 340))
-                        default:
-                            FlickerColors.surfaceCard
-                                .frame(height: 340)
+                GeometryReader { geometry in
+                    if let backdropURL = movie.backdropURL {
+                        AsyncImage(url: backdropURL) { phase in
+                            switch phase {
+                            case .success(let image):
+                                image
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: geometry.size.width, height: 340)
+                                    .clipped()
+                            case .empty:
+                                FlickerSkeleton(.backdrop(height: 340))
+                            default:
+                                FlickerColors.surfaceCard
+                                    .frame(width: geometry.size.width, height: 340)
+                            }
                         }
+                    } else {
+                        FlickerColors.surfaceCard
+                            .frame(width: geometry.size.width, height: 340)
                     }
-                } else {
-                    FlickerColors.surfaceCard
-                        .frame(height: 340)
                 }
+                .frame(height: 340)
                 
                 // Vignette and Bottom Gradient blend
                 LinearGradient(
@@ -64,6 +67,7 @@ public struct MovieDetailHeaderView: View {
                 .frame(height: 340)
             }
             .frame(height: 340)
+            .frame(maxWidth: .infinity)
             
             // 2. Poster & Key Metadata Block (Overlapping layout)
             HStack(alignment: .bottom, spacing: FlickerSpacing.large) {

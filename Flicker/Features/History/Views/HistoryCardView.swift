@@ -28,6 +28,8 @@ public struct HistoryCardView: View {
                                 image
                                     .resizable()
                                     .aspectRatio(contentMode: .fill)
+                                    .frame(width: 130, height: 75)
+                                    .clipped()
                             default:
                                 FlickerColors.surfaceCard
                             }

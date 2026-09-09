@@ -81,7 +81,6 @@ public struct MovieDetailView: View {
                 // 2. Overview / Storyline Section
                 VStack(alignment: .leading, spacing: FlickerSpacing.small) {
                     FlickerSectionHeader(title: "Storyline")
-                        .padding(.horizontal, FlickerSpacing.large)
                     
                     Text(movie.overview)
                         .font(FlickerTypography.bodyMedium)
@@ -116,6 +115,7 @@ public struct MovieDetailView: View {
                     movieTitle: movie.title
                 )
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.bottom, FlickerSpacing.xxxLarge)
         }
         .ignoresSafeArea(edges: .top)
@@ -148,14 +148,12 @@ public struct MovieDetailView: View {
                     .frame(width: 40, height: 40)
                     .background(FlickerColors.surfaceGlass)
                     .clipShape(Circle())
-                    .overlay(
-                        Circle().stroke(Color.white.opacity(0.15), lineWidth: 1)
-                    )
             }
-            .accessibilityLabel("Toggle Watchlist")
+            .accessibilityLabel(viewModel.isInWatchlist ? "Remove from watchlist" : "Add to watchlist")
         }
         .padding(.horizontal, FlickerSpacing.large)
-        .padding(.top, FlickerSpacing.medium)
+        .padding(.top, FlickerSpacing.small)
+        .frame(maxWidth: .infinity)
     }
     
     private func shareMovie(_ movie: Movie) {
