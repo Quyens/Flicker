@@ -15,6 +15,7 @@ public final class AppContainer {
     public let searchHistoryRepository: SearchHistoryRepository
     public let userRepository: UserRepository
     public let reviewRepository: ReviewRepository
+    public let notificationRepository: NotificationRepository
     
     public init(
         configuration: AppConfiguration = .shared,
@@ -25,7 +26,8 @@ public final class AppContainer {
         historyRepository: HistoryRepository = UserDefaultsHistoryRepository(),
         searchHistoryRepository: SearchHistoryRepository = UserDefaultsSearchHistoryRepository(),
         userRepository: UserRepository = LocalUserRepository(),
-        reviewRepository: ReviewRepository = UserDefaultsReviewRepository()
+        reviewRepository: ReviewRepository = UserDefaultsReviewRepository(),
+        notificationRepository: NotificationRepository = LocalNotificationRepository()
     ) {
         self.configuration = configuration
         self.router = router ?? NavigationRouter()
@@ -55,5 +57,6 @@ public final class AppContainer {
         self.searchHistoryRepository = searchHistoryRepository
         self.userRepository = userRepository
         self.reviewRepository = reviewRepository
+        self.notificationRepository = notificationRepository
     }
 }

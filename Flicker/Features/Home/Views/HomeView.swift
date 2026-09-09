@@ -195,6 +195,24 @@ public struct HomeView: View {
             }
             .accessibilityLabel("Watchlist")
             
+            // Notifications Icon with Dot
+            Button(action: { router.navigate(to: .notifications) }) {
+                ZStack(alignment: .topTrailing) {
+                    Image(systemName: "bell.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(FlickerColors.textPrimary)
+                        .frame(width: 38, height: 38)
+                        .background(FlickerColors.surfaceGlass)
+                        .clipShape(Circle())
+                    
+                    Circle()
+                        .fill(FlickerColors.brandPrimary)
+                        .frame(width: 8, height: 8)
+                        .offset(x: -3, y: 3)
+                }
+            }
+            .accessibilityLabel("Notifications")
+            
             // Profile Icon
             Button(action: { router.navigate(to: .profile) }) {
                 Image(systemName: FlickerIcons.profile)

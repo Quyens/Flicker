@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9566BAF9F8494921921C9B6D /* FlickerNotification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52950C046C7F4B1F9FB0BBF4 /* FlickerNotification.swift */; };
+		FF2E72E84A0F436C9EAF4619 /* NotificationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CBA1DB2DD494DC2B5B1BB5B /* NotificationRepository.swift */; };
+		5B1BA65685294A688D9508E8 /* NotificationUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D59E47E89A41A0876B7B1D /* NotificationUseCases.swift */; };
+		43C5FE70F12149A6870BA078 /* LocalNotificationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6B41434A02C480FBF2D4684 /* LocalNotificationRepository.swift */; };
+		F2E7CDC884C045D9A2A59E85 /* NotificationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 869CA8F4F89A4EF7916AAE4C /* NotificationState.swift */; };
+		0E201CE0C1D84C7F858054B2 /* NotificationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE9A2E203E746CE8CAC3CCC /* NotificationsViewModel.swift */; };
+		F68A08DEFF4747BF87B13E7A /* NotificationRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89CA1797061145BAB3226B4F /* NotificationRowView.swift */; };
+		D8C5231DF72847B6908ED714 /* NotificationPreferencesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD1C1DD3A8304178BA151514 /* NotificationPreferencesSheet.swift */; };
+		26B6EA5F45A6444B8F880F4A /* NotificationsCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66FDDB83DFB14E5FA711141E /* NotificationsCenterView.swift */; };
 		411356BF24C04314BAAF19E5 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264E9FC97F944EFA9DADD8C9 /* Review.swift */; };
 		EB4E4CD3534D437D9E962D24 /* ReviewRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEF7DD732D9C4AB9AA414D36 /* ReviewRepository.swift */; };
 		CC1B099DC81F45D386FD3330 /* ReviewUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F83CC9614054180B1B0E666 /* ReviewUseCases.swift */; };
@@ -146,6 +155,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		52950C046C7F4B1F9FB0BBF4 /* FlickerNotification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/FlickerNotification.swift"; sourceTree = "<group>"; };
+		5CBA1DB2DD494DC2B5B1BB5B /* NotificationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/NotificationRepository.swift"; sourceTree = "<group>"; };
+		F0D59E47E89A41A0876B7B1D /* NotificationUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/NotificationUseCases.swift"; sourceTree = "<group>"; };
+		D6B41434A02C480FBF2D4684 /* LocalNotificationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Data/Repositories/Local/LocalNotificationRepository.swift"; sourceTree = "<group>"; };
+		869CA8F4F89A4EF7916AAE4C /* NotificationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Notifications/ViewModels/NotificationState.swift"; sourceTree = "<group>"; };
+		3FE9A2E203E746CE8CAC3CCC /* NotificationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Notifications/ViewModels/NotificationsViewModel.swift"; sourceTree = "<group>"; };
+		89CA1797061145BAB3226B4F /* NotificationRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Notifications/Views/NotificationRowView.swift"; sourceTree = "<group>"; };
+		FD1C1DD3A8304178BA151514 /* NotificationPreferencesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Notifications/Views/NotificationPreferencesSheet.swift"; sourceTree = "<group>"; };
+		66FDDB83DFB14E5FA711141E /* NotificationsCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Notifications/Views/NotificationsCenterView.swift"; sourceTree = "<group>"; };
 		264E9FC97F944EFA9DADD8C9 /* Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/Review.swift"; sourceTree = "<group>"; };
 		FEF7DD732D9C4AB9AA414D36 /* ReviewRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/ReviewRepository.swift"; sourceTree = "<group>"; };
 		0F83CC9614054180B1B0E666 /* ReviewUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/ReviewUseCases.swift"; sourceTree = "<group>"; };
@@ -436,6 +454,15 @@
 				F911D4FF618F4C11B63DC647 /* ReviewCardView.swift */,
 				DB425A4EADAD4BF38DDC5305 /* MovieReviewsSectionView.swift */,
 				A76D80DF1A1F4E059D893A0A /* AllReviewsView.swift */,
+				52950C046C7F4B1F9FB0BBF4 /* FlickerNotification.swift */,
+				5CBA1DB2DD494DC2B5B1BB5B /* NotificationRepository.swift */,
+				F0D59E47E89A41A0876B7B1D /* NotificationUseCases.swift */,
+				D6B41434A02C480FBF2D4684 /* LocalNotificationRepository.swift */,
+				869CA8F4F89A4EF7916AAE4C /* NotificationState.swift */,
+				3FE9A2E203E746CE8CAC3CCC /* NotificationsViewModel.swift */,
+				89CA1797061145BAB3226B4F /* NotificationRowView.swift */,
+				FD1C1DD3A8304178BA151514 /* NotificationPreferencesSheet.swift */,
+				66FDDB83DFB14E5FA711141E /* NotificationsCenterView.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -651,6 +678,15 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				3D7BF31726194034A197DAFB /* ReviewCardView.swift in Sources */,
 				52AC753ABA6145F3B34B2554 /* MovieReviewsSectionView.swift in Sources */,
 				E1CA35EF121047E59A9C0AC0 /* AllReviewsView.swift in Sources */,
+				9566BAF9F8494921921C9B6D /* FlickerNotification.swift in Sources */,
+				FF2E72E84A0F436C9EAF4619 /* NotificationRepository.swift in Sources */,
+				5B1BA65685294A688D9508E8 /* NotificationUseCases.swift in Sources */,
+				43C5FE70F12149A6870BA078 /* LocalNotificationRepository.swift in Sources */,
+				F2E7CDC884C045D9A2A59E85 /* NotificationState.swift in Sources */,
+				0E201CE0C1D84C7F858054B2 /* NotificationsViewModel.swift in Sources */,
+				F68A08DEFF4747BF87B13E7A /* NotificationRowView.swift in Sources */,
+				D8C5231DF72847B6908ED714 /* NotificationPreferencesSheet.swift in Sources */,
+				26B6EA5F45A6444B8F880F4A /* NotificationsCenterView.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
