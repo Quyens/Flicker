@@ -1,6 +1,6 @@
 import Foundation
 
-/// Dependency Injection Container managing core services and future repositories.
+/// Dependency Injection Container managing core services and repositories.
 /// Supports testability and swapping between production and mock implementations (AGENTS.md Section 8).
 @MainActor
 public final class AppContainer {
@@ -8,6 +8,7 @@ public final class AppContainer {
     
     public let configuration: AppConfiguration
     public let router: NavigationRouter
+    public let apiClient: APIClient
     public let movieRepository: MovieRepository
     public let watchlistRepository: WatchlistRepository
     public let historyRepository: HistoryRepository
@@ -15,13 +16,34 @@ public final class AppContainer {
     public init(
         configuration: AppConfiguration = .shared,
         router: NavigationRouter? = nil,
-        movieRepository: MovieRepository = MockMovieRepository(),
+        apiClient: APIClient? = nil,
+        movieRepository: MovieRepository? = nil,
         watchlistRepository: WatchlistRepository = MockWatchlistRepository(),
         historyRepository: HistoryRepository = MockHistoryRepository()
     ) {
         self.configuration = configuration
         self.router = router ?? NavigationRouter()
-        self.movieRepository = movieRepository
+        
+        // Configure default headers with optional authorization token
+        var defaultHeaders: [String: String] = [
+            "Accept": "application/json"
+        ]
+        if let token = configuration.apiAccessToken {
+            defaultHeaders["Authorization"] = "Bearer \(token)"
+        }
+        
+        let resolvedAPIClient = apiClient ?? DefaultAPIClient(
+            baseURL: configuration.apiBaseURL,
+            defaultHeaders: defaultHeaders
+        )
+        self.apiClient = resolvedAPIClient
+        
+        // MovieRepository defaults to RemoteMovieRepository backed by Mock fallback
+        self.movieRepository = movieRepository ?? RemoteMovieRepository(
+            apiClient: resolvedAPIClient,
+            fallbackRepository: MockMovieRepository()
+        )
+        
         self.watchlistRepository = watchlistRepository
         self.historyRepository = historyRepository
     }

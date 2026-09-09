@@ -16,8 +16,18 @@ public struct AppConfiguration: Sendable {
     }
     
     public let currentEnvironment: Environment
+    public let apiBaseURL: URL
     
-    public init(environment: Environment = .development) {
+    public init(
+        environment: Environment = .development,
+        apiBaseURL: URL = URL(string: "https://api.themoviedb.org/3")!
+    ) {
         self.currentEnvironment = environment
+        self.apiBaseURL = apiBaseURL
+    }
+    
+    /// Securely retrieves optional movie API token from environment variable if available (AGENTS.md Section 19).
+    public var apiAccessToken: String? {
+        ProcessInfo.processInfo.environment["FLICKER_API_KEY"]
     }
 }
