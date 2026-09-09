@@ -194,6 +194,17 @@ public struct HomeView: View {
                     .clipShape(Circle())
             }
             .accessibilityLabel("Watchlist")
+            
+            // Profile Icon
+            Button(action: { router.navigate(to: .profile) }) {
+                Image(systemName: FlickerIcons.profile)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FlickerColors.textPrimary)
+                    .frame(width: 38, height: 38)
+                    .background(FlickerColors.surfaceGlass)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel("Profile")
         }
         .padding(.horizontal, FlickerSpacing.large)
         .padding(.top, FlickerSpacing.medium)

@@ -41,6 +41,14 @@ struct FlickerApp: App {
             WatchlistView()
         case .history:
             WatchHistoryView()
+        case .profile:
+            ProfileView()
+        case .accountSettings:
+            AccountSettingsView()
+        case .login:
+            LoginView()
+        case .register:
+            RegisterView()
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()

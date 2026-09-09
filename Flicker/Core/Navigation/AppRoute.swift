@@ -9,6 +9,9 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case watchlist
     case history
     case profile
+    case accountSettings
+    case login
+    case register
     case settings
     case designSystemShowcase
     
@@ -28,6 +31,12 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "history"
         case .profile:
             return "profile"
+        case .accountSettings:
+            return "accountSettings"
+        case .login:
+            return "login"
+        case .register:
+            return "register"
         case .settings:
             return "settings"
         case .designSystemShowcase:

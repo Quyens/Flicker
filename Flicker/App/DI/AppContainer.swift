@@ -13,6 +13,7 @@ public final class AppContainer {
     public let watchlistRepository: WatchlistRepository
     public let historyRepository: HistoryRepository
     public let searchHistoryRepository: SearchHistoryRepository
+    public let userRepository: UserRepository
     
     public init(
         configuration: AppConfiguration = .shared,
@@ -21,7 +22,8 @@ public final class AppContainer {
         movieRepository: MovieRepository? = nil,
         watchlistRepository: WatchlistRepository = UserDefaultsWatchlistRepository(),
         historyRepository: HistoryRepository = UserDefaultsHistoryRepository(),
-        searchHistoryRepository: SearchHistoryRepository = UserDefaultsSearchHistoryRepository()
+        searchHistoryRepository: SearchHistoryRepository = UserDefaultsSearchHistoryRepository(),
+        userRepository: UserRepository = LocalUserRepository()
     ) {
         self.configuration = configuration
         self.router = router ?? NavigationRouter()
@@ -49,5 +51,6 @@ public final class AppContainer {
         self.watchlistRepository = watchlistRepository
         self.historyRepository = historyRepository
         self.searchHistoryRepository = searchHistoryRepository
+        self.userRepository = userRepository
     }
 }
