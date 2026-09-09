@@ -73,6 +73,8 @@ struct FlickerApp: App {
             PaywallView()
         case .usageInsights:
             UsageInsightsView()
+        case .legalInformation(let tab):
+            LegalInformationView(initialTab: tab)
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()

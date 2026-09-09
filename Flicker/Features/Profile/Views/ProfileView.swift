@@ -229,6 +229,18 @@ public struct ProfileView: View {
                 icon: "chart.bar.xaxis",
                 action: { router.navigate(to: .usageInsights) }
             )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Chính Sách & Điều Khoản",
+                icon: "doc.text.fill",
+                action: { router.navigate(to: .legalInformation(tab: .privacy)) }
+            )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Trung Tâm Trợ Giúp & FAQ",
+                icon: "questionmark.circle.fill",
+                action: { router.navigate(to: .legalInformation(tab: .support)) }
+            )
         }
         .background(FlickerColors.surfaceCard)
         .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))
@@ -259,6 +271,7 @@ public struct ProfileView: View {
     }
     
     // MARK: - Guest Profile Content
+    @ViewBuilder
     private var guestProfileContent: some View {
         VStack(spacing: FlickerSpacing.xLarge) {
             Spacer(minLength: 20)
@@ -302,6 +315,26 @@ public struct ProfileView: View {
         .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.large))
         .overlay(
             RoundedRectangle(cornerRadius: FlickerRadius.large)
+                .stroke(FlickerColors.borderSubtle, lineWidth: 1)
+        )
+        
+        VStack(spacing: 1) {
+            menuRow(
+                title: "Chính Sách & Điều Khoản",
+                icon: "doc.text.fill",
+                action: { router.navigate(to: .legalInformation(tab: .privacy)) }
+            )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Trung Tâm Trợ Giúp & FAQ",
+                icon: "questionmark.circle.fill",
+                action: { router.navigate(to: .legalInformation(tab: .support)) }
+            )
+        }
+        .background(FlickerColors.surfaceCard)
+        .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))
+        .overlay(
+            RoundedRectangle(cornerRadius: FlickerRadius.medium)
                 .stroke(FlickerColors.borderSubtle, lineWidth: 1)
         )
     }

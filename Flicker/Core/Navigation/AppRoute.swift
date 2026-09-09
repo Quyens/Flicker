@@ -1,5 +1,15 @@
 import Foundation
 
+/// Tab selection for legal and support information
+public enum LegalTab: String, CaseIterable, Identifiable, Sendable, Hashable {
+    case privacy = "Quyền riêng tư"
+    case terms = "Điều khoản"
+    case support = "Hỗ trợ"
+    case about = "Giới thiệu"
+    
+    public var id: String { rawValue }
+}
+
 /// Centralized typed navigation routes for Flicker as mandated by AGENTS.md (Section 15).
 public enum AppRoute: Hashable, Identifiable, Sendable {
     case home
@@ -20,6 +30,7 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
     case recommendations
     case paywall
     case usageInsights
+    case legalInformation(tab: LegalTab = .privacy)
     case settings
     case designSystemShowcase
     
@@ -61,6 +72,8 @@ public enum AppRoute: Hashable, Identifiable, Sendable {
             return "paywall"
         case .usageInsights:
             return "usageInsights"
+        case .legalInformation(let tab):
+            return "legalInformation_\(tab.rawValue)"
         case .settings:
             return "settings"
         case .designSystemShowcase:

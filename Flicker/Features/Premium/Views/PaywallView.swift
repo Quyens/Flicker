@@ -7,6 +7,7 @@ public struct PaywallView: View {
     
     @State private var alertMessage: String?
     @State private var showAlert: Bool = false
+    @State private var selectedLegalTab: LegalTab? = nil
     
     public init() {}
     
@@ -99,6 +100,19 @@ public struct PaywallView: View {
             }
         } message: {
             Text(alertMessage ?? "")
+        }
+        .sheet(item: $selectedLegalTab) { tab in
+            NavigationStack {
+                LegalInformationView(initialTab: tab)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Đóng") {
+                                selectedLegalTab = nil
+                            }
+                            .foregroundColor(FlickerColors.brandPrimary)
+                        }
+                    }
+            }
         }
     }
     
@@ -251,6 +265,26 @@ public struct PaywallView: View {
                         .foregroundColor(FlickerColors.textTertiary)
                         .underline()
                 }
+            }
+            .padding(.top, 2)
+            
+            // App Store Subscription Legal Links
+            HStack(spacing: FlickerSpacing.medium) {
+                Button("Điều khoản dịch vụ") {
+                    selectedLegalTab = .terms
+                }
+                .font(FlickerTypography.caption)
+                .foregroundColor(FlickerColors.textTertiary)
+                
+                Text("•")
+                    .font(FlickerTypography.caption)
+                    .foregroundColor(FlickerColors.textTertiary)
+                
+                Button("Chính sách bảo mật") {
+                    selectedLegalTab = .privacy
+                }
+                .font(FlickerTypography.caption)
+                .foregroundColor(FlickerColors.textTertiary)
             }
             .padding(.top, 2)
         }

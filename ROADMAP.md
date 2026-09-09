@@ -467,12 +467,12 @@ Phase 15 — [x] Completed
 
 Phase 16 — [x] Completed
 
-Phase 17 — [ ] Not started
+Phase 17 — [x] Completed
 
-Phase 18 — [ ] Not started
+Phase 18 — [x] Completed
 
-Phase 19 — [ ] Not started
+Phase 19 — [x] Completed
 
-Phase 20 — [ ] Not started
+Phase 20 — [x] Completed
 
-Phase 21 — [ ] Not started
+Phase 21 — [x] Completed
