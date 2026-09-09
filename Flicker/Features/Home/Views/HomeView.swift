@@ -1,0 +1,213 @@
+import SwiftUI
+
+/// Flicker Home discovery screen assembling Hero, Continue Watching, Trending, Popular, and Genres (PHASE 3).
+public struct HomeView: View {
+    @Environment(NavigationRouter.self) private var router
+    @State private var viewModel: HomeViewModel
+    
+    public init(viewModel: HomeViewModel? = nil) {
+        let defaultViewModel = viewModel ?? HomeViewModel(
+            getHomeFeedUseCase: DefaultGetHomeFeedUseCase(
+                movieRepository: AppContainer.shared.movieRepository,
+                historyRepository: AppContainer.shared.historyRepository
+            ),
+            watchlistRepository: AppContainer.shared.watchlistRepository
+        )
+        _viewModel = State(initialValue: defaultViewModel)
+    }
+    
+    public var body: some View {
+        ZStack(alignment: .top) {
+            // Dark base background
+            FlickerColors.backgroundPrimary.ignoresSafeArea()
+            
+            // Content according to explicit state
+            switch viewModel.state {
+            case .idle, .loading:
+                HomeSkeletonView()
+                
+            case .empty:
+                FlickerEmptyState(
+                    icon: FlickerIcons.emptyList,
+                    title: "No Content Available",
+                    message: "There are currently no movies available to discover. Please check back later.",
+                    actionTitle: "Refresh Feed"
+                ) {
+                    Task { await viewModel.loadFeed() }
+                }
+                
+            case .error(let message):
+                FlickerErrorView(
+                    title: "Unable to Load Feed",
+                    message: message
+                ) {
+                    Task { await viewModel.loadFeed() }
+                }
+                
+            case .loaded(let data):
+                loadedFeedView(data: data)
+            }
+            
+            // Floating Top Header Bar
+            topHeaderBar
+        }
+        .task {
+            await viewModel.loadFeed()
+        }
+    }
+    
+    // MARK: - Loaded Feed View
+    @ViewBuilder
+    private func loadedFeedView(data: HomeFeedData) -> some View {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: FlickerSpacing.xLarge) {
+                // 3.1 Hero Banner
+                if let featured = data.featuredMovie {
+                    HeroBannerView(
+                        movie: featured,
+                        isInWatchlist: viewModel.isInWatchlist(featured.id),
+                        onPlayAction: {
+                            router.navigate(to: .player(id: featured.id))
+                        },
+                        onInfoAction: {
+                            router.navigate(to: .movieDetail(id: featured.id))
+                        },
+                        onWatchlistToggle: {
+                            Task { await viewModel.toggleWatchlist(for: featured) }
+                        }
+                    )
+                }
+                
+                // 3.2 Continue Watching
+                if !data.continueWatching.isEmpty {
+                    ContinueWatchingRow(items: data.continueWatching) { historyItem in
+                        router.navigate(to: .player(id: historyItem.movieId))
+                    }
+                }
+                
+                // 3.5 Genres Browser Filter
+                if !data.genres.isEmpty {
+                    GenreFilterRow(
+                        genres: data.genres,
+                        selectedGenre: viewModel.selectedGenre,
+                        onSelectGenre: { genre in
+                            viewModel.selectGenre(genre)
+                        }
+                    )
+                }
+                
+                // Filtered or standard lists
+                let trendingList = filterMovies(data.trendingMovies)
+                let popularList = filterMovies(data.popularMovies)
+                
+                // 3.3 Trending Movies
+                MovieSectionRow(
+                    title: viewModel.selectedGenre != nil ? "Trending in \(viewModel.selectedGenre!.name)" : "Trending Now",
+                    badgeText: viewModel.selectedGenre == nil ? "Hot" : nil,
+                    movies: trendingList,
+                    onMovieSelected: { movie in
+                        router.navigate(to: .movieDetail(id: movie.id))
+                    },
+                    onSeeAllAction: {
+                        router.navigate(to: .search)
+                    }
+                )
+                
+                // 3.4 Popular Movies
+                MovieSectionRow(
+                    title: "Popular on Flicker",
+                    movies: popularList,
+                    onMovieSelected: { movie in
+                        router.navigate(to: .movieDetail(id: movie.id))
+                    },
+                    onSeeAllAction: {
+                        router.navigate(to: .search)
+                    }
+                )
+            }
+            .padding(.bottom, FlickerSpacing.xxxLarge)
+        }
+        .refreshable {
+            await viewModel.refreshFeed()
+        }
+        .ignoresSafeArea(edges: .top)
+    }
+    
+    // MARK: - Top Header Bar
+    private var topHeaderBar: some View {
+        HStack(spacing: FlickerSpacing.medium) {
+            // Brand Logo & Title
+            HStack(spacing: FlickerSpacing.xxSmall) {
+                Image(systemName: "film.stack.fill")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(FlickerColors.brandPrimary)
+                
+                Text("FLICKER")
+                    .font(FlickerTypography.titleMedium.weight(.black))
+                    .foregroundStyle(FlickerColors.textPrimary)
+            }
+            
+            Spacer()
+            
+            // Design System Showcase Shortcut
+            Button(action: { router.navigate(to: .designSystemShowcase) }) {
+                Image(systemName: "paintpalette.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FlickerColors.textPrimary)
+                    .frame(width: 38, height: 38)
+                    .background(FlickerColors.surfaceGlass)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel("Design System Showcase")
+            
+            // Search Icon
+            Button(action: { router.navigate(to: .search) }) {
+                Image(systemName: FlickerIcons.search)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FlickerColors.textPrimary)
+                    .frame(width: 38, height: 38)
+                    .background(FlickerColors.surfaceGlass)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel("Search")
+            
+            // Watchlist Icon
+            Button(action: { router.navigate(to: .watchlist) }) {
+                Image(systemName: FlickerIcons.watchlist)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FlickerColors.textPrimary)
+                    .frame(width: 38, height: 38)
+                    .background(FlickerColors.surfaceGlass)
+                    .clipShape(Circle())
+            }
+            .accessibilityLabel("Watchlist")
+        }
+        .padding(.horizontal, FlickerSpacing.large)
+        .padding(.top, FlickerSpacing.medium)
+        .padding(.bottom, FlickerSpacing.small)
+        .background(
+            LinearGradient(
+                gradient: Gradient(colors: [
+                    FlickerColors.backgroundPrimary.opacity(0.85),
+                    FlickerColors.backgroundPrimary.opacity(0.4),
+                    Color.clear
+                ]),
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .ignoresSafeArea(edges: .top)
+        )
+    }
+    
+    private func filterMovies(_ list: [Movie]) -> [Movie] {
+        guard let selectedGenre = viewModel.selectedGenre else { return list }
+        return list.filter { movie in
+            movie.genres.contains { $0.id == selectedGenre.id }
+        }
+    }
+}
+
+#Preview {
+    HomeView()
+        .environment(NavigationRouter())
+}

@@ -441,8 +441,7 @@ CURRENT STATUS
 Phase 0 — [x] Completed
 Phase 1 — [x] Completed
 Phase 2 — [x] Completed
-
-Phase 3 — [ ] Not started
+Phase 3 — [x] Completed
 
 Phase 4 — [ ] Not started
 

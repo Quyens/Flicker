@@ -14,10 +14,42 @@ struct FlickerApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack(path: $router.path) {
-                RootView()
+                HomeView()
+                    .navigationDestination(for: AppRoute.self) { route in
+                        destinationView(for: route)
+                    }
             }
             .environment(router)
             .preferredColorScheme(.dark)
+        }
+    }
+    
+    @ViewBuilder
+    private func destinationView(for route: AppRoute) -> some View {
+        switch route {
+        case .home:
+            HomeView()
+        case .designSystemShowcase:
+            DesignSystemShowcaseView()
+        default:
+            ZStack {
+                FlickerColors.backgroundPrimary.ignoresSafeArea()
+                VStack(spacing: FlickerSpacing.medium) {
+                    Text("Destination: \(route.id)")
+                        .font(FlickerTypography.titleMedium)
+                        .foregroundStyle(FlickerColors.textPrimary)
+                    
+                    Text("This destination will be fully built in its respective roadmap phase.")
+                        .font(FlickerTypography.bodyMedium)
+                        .foregroundStyle(FlickerColors.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, FlickerSpacing.large)
+                    
+                    FlickerButton(title: "Back to Home", style: .secondary) {
+                        router.pop()
+                    }
+                }
+            }
         }
     }
 }
