@@ -27,21 +27,19 @@ public struct HeroBannerView: View {
             // Backdrop Image
             GeometryReader { geometry in
                 if let backdropURL = movie.backdropURL {
-                    AsyncImage(url: backdropURL) { phase in
-                        switch phase {
-                        case .success(let image):
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fill)
-                                .frame(width: geometry.size.width, height: 480)
-                                .clipped()
-                        case .empty:
+                    FlickerAsyncImage(
+                        url: backdropURL,
+                        contentMode: .fill,
+                        placeholder: {
                             FlickerSkeleton(.backdrop(height: 480))
-                        default:
+                        },
+                        failure: {
                             FlickerColors.surfaceCard
                                 .frame(height: 480)
                         }
-                    }
+                    )
+                    .frame(width: geometry.size.width, height: 480)
+                    .clipped()
                 } else {
                     FlickerColors.surfaceCard
                         .frame(height: 480)
@@ -115,13 +113,13 @@ public struct HeroBannerView: View {
                     .shadow(color: Color.black.opacity(0.8), radius: 4, x: 0, y: 1)
                 
                 // Buttons Row (Watch Now, More Info, Watchlist Toggle)
-                HStack(spacing: FlickerSpacing.medium) {
+                HStack(spacing: FlickerSpacing.small) {
                     // Watch button
                     FlickerButton(
                         title: "Watch Now",
                         icon: FlickerIcons.play,
                         style: .primary,
-                        size: .large,
+                        size: .medium,
                         action: onPlayAction
                     )
                     
@@ -130,7 +128,7 @@ public struct HeroBannerView: View {
                         title: "More Info",
                         icon: FlickerIcons.info,
                         style: .secondary,
-                        size: .large,
+                        size: .medium,
                         action: onInfoAction
                     )
                     
@@ -138,7 +136,7 @@ public struct HeroBannerView: View {
                     FlickerButton(
                         icon: isInWatchlist ? FlickerIcons.watchlistRemove : FlickerIcons.watchlistAdd,
                         style: .iconOnly,
-                        size: .large,
+                        size: .medium,
                         action: onWatchlistToggle
                     )
                 }

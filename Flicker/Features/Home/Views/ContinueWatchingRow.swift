@@ -42,18 +42,27 @@ public struct ContinueWatchingRow: View {
                 ZStack(alignment: .center) {
                     // Backdrop or Poster representation
                     if let backdropURL = item.movie.backdropURL {
-                        AsyncImage(url: backdropURL) { phase in
-                            switch phase {
-                            case .success(let image):
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fill)
-                                    .frame(width: 220, height: 124)
-                                    .clipped()
-                            default:
+                        FlickerAsyncImage(
+                            url: backdropURL,
+                            contentMode: .fill,
+                            placeholder: {
                                 FlickerColors.surfaceCard
+                                    .overlay(
+                                        ProgressView()
+                                            .tint(FlickerColors.brandPrimary)
+                                    )
+                            },
+                            failure: {
+                                FlickerColors.surfaceCard
+                                    .overlay(
+                                        Image(systemName: "film")
+                                            .font(.system(size: 24))
+                                            .foregroundStyle(FlickerColors.textTertiary)
+                                    )
                             }
-                        }
+                        )
+                        .frame(width: 220, height: 124)
+                        .clipped()
                     } else {
                         FlickerColors.surfaceCard
                     }

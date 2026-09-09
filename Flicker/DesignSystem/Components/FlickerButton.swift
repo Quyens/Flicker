@@ -26,7 +26,7 @@ public struct FlickerButton: View {
             switch self {
             case .small: return FlickerSpacing.small
             case .medium: return FlickerSpacing.medium
-            case .large: return FlickerSpacing.xLarge
+            case .large: return FlickerSpacing.large
             }
         }
         
@@ -80,6 +80,9 @@ public struct FlickerButton: View {
                     if let title {
                         Text(title)
                             .font(size.font)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                 }
             }
