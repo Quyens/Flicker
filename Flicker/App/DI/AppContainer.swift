@@ -19,7 +19,7 @@ public final class AppContainer {
         router: NavigationRouter? = nil,
         apiClient: APIClient? = nil,
         movieRepository: MovieRepository? = nil,
-        watchlistRepository: WatchlistRepository = MockWatchlistRepository(),
+        watchlistRepository: WatchlistRepository = UserDefaultsWatchlistRepository(),
         historyRepository: HistoryRepository = MockHistoryRepository(),
         searchHistoryRepository: SearchHistoryRepository = UserDefaultsSearchHistoryRepository()
     ) {

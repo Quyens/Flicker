@@ -1,7 +1,7 @@
 import Foundation
 
 /// Domain model representing a movie or television genre.
-public struct Genre: Identifiable, Hashable, Sendable {
+public struct Genre: Identifiable, Hashable, Sendable, Codable {
     public let id: Int
     public let name: String
     

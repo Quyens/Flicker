@@ -13,4 +13,14 @@ public protocol WatchlistRepository: Sendable {
     
     /// Checks if a movie is currently in the watchlist.
     func isInWatchlist(movieId: String) async throws -> Bool
+    
+    /// Retrieves detailed watchlist items containing chronological added dates.
+    func getWatchlistItems() async throws -> [WatchlistItem]
+}
+
+public extension WatchlistRepository {
+    func getWatchlistItems() async throws -> [WatchlistItem] {
+        let movies = try await getWatchlist()
+        return movies.map { WatchlistItem(movie: $0) }
+    }
 }

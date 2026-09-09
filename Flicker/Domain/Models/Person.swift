@@ -1,8 +1,8 @@
 import Foundation
 
 /// Domain model representing a cast or crew member.
-public struct Person: Identifiable, Hashable, Sendable {
-    public enum Role: String, Hashable, Sendable {
+public struct Person: Identifiable, Hashable, Sendable, Codable {
+    public enum Role: String, Hashable, Sendable, Codable {
         case actor
         case director
         case writer

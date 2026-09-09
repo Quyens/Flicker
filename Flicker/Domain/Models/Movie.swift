@@ -1,7 +1,7 @@
 import Foundation
 
 /// Central domain entity representing a movie or television title in Flicker.
-public struct Movie: Identifiable, Hashable, Sendable {
+public struct Movie: Identifiable, Hashable, Sendable, Codable {
     public let id: String
     public let title: String
     public let overview: String

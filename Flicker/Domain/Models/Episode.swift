@@ -1,7 +1,7 @@
 import Foundation
 
 /// Domain model representing a single episode in a series.
-public struct Episode: Identifiable, Hashable, Sendable {
+public struct Episode: Identifiable, Hashable, Sendable, Codable {
     public let id: String
     public let seasonNumber: Int
     public let episodeNumber: Int

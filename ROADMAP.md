@@ -449,7 +449,7 @@ Phase 6 — [x] Completed
 
 Phase 7 — [x] Completed
 
-Phase 8 — [ ] Not started
+Phase 8 — [x] Completed
 
 Phase 9 — [ ] Not started
 
