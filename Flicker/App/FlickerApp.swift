@@ -31,6 +31,8 @@ struct FlickerApp: App {
             HomeView()
         case .movieDetail(let id):
             MovieDetailView(movieId: id)
+        case .player(let id):
+            PlayerView(movieId: id)
         case .designSystemShowcase:
             DesignSystemShowcaseView()
         default:
