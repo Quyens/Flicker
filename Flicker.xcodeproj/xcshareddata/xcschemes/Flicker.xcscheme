@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2C06AA2E2B3A4A82A3B8DB7B"
+               BlueprintIdentifier = "3A0CB8DE23A94B7AA3A7C172"
                BuildableName = "Flicker.app"
                BlueprintName = "Flicker"
                ReferencedContainer = "container:Flicker.xcodeproj">
@@ -44,7 +44,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2C06AA2E2B3A4A82A3B8DB7B"
+            BlueprintIdentifier = "3A0CB8DE23A94B7AA3A7C172"
             BuildableName = "Flicker.app"
             BlueprintName = "Flicker"
             ReferencedContainer = "container:Flicker.xcodeproj">
@@ -61,7 +61,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2C06AA2E2B3A4A82A3B8DB7B"
+            BlueprintIdentifier = "3A0CB8DE23A94B7AA3A7C172"
             BuildableName = "Flicker.app"
             BlueprintName = "Flicker"
             ReferencedContainer = "container:Flicker.xcodeproj">
