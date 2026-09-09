@@ -1,13 +1,33 @@
 import SwiftUI
+import Combine
 
-/// Hero featured movie banner with cinematic full-bleed backdrop, gradient fade, and action buttons (ROADMAP 3.1).
+/// Hero featured movie carousel with swipeable paging, cinematic full-bleed backdrop, gradient fade, page indicators, and action buttons.
 public struct HeroBannerView: View {
-    private let movie: Movie
-    private let isInWatchlist: Bool
-    private let onPlayAction: () -> Void
-    private let onInfoAction: () -> Void
-    private let onWatchlistToggle: () -> Void
+    private let movies: [Movie]
+    private let isMovieInWatchlist: (String) -> Bool
+    private let onPlayAction: (Movie) -> Void
+    private let onInfoAction: (Movie) -> Void
+    private let onWatchlistToggle: (Movie) -> Void
     
+    @State private var currentIndex: Int = 0
+    private let timer = Timer.publish(every: 6.0, on: .main, in: .common).autoconnect()
+    
+    // Multi-movie carousel initializer
+    public init(
+        movies: [Movie],
+        isMovieInWatchlist: @escaping (String) -> Bool = { _ in false },
+        onPlayAction: @escaping (Movie) -> Void,
+        onInfoAction: @escaping (Movie) -> Void,
+        onWatchlistToggle: @escaping (Movie) -> Void
+    ) {
+        self.movies = movies
+        self.isMovieInWatchlist = isMovieInWatchlist
+        self.onPlayAction = onPlayAction
+        self.onInfoAction = onInfoAction
+        self.onWatchlistToggle = onWatchlistToggle
+    }
+    
+    // Single-movie convenience initializer (backward compatibility)
     public init(
         movie: Movie,
         isInWatchlist: Bool = false,
@@ -15,44 +35,88 @@ public struct HeroBannerView: View {
         onInfoAction: @escaping () -> Void,
         onWatchlistToggle: @escaping () -> Void
     ) {
-        self.movie = movie
-        self.isInWatchlist = isInWatchlist
-        self.onPlayAction = onPlayAction
-        self.onInfoAction = onInfoAction
-        self.onWatchlistToggle = onWatchlistToggle
+        self.movies = [movie]
+        self.isMovieInWatchlist = { _ in isInWatchlist }
+        self.onPlayAction = { _ in onPlayAction() }
+        self.onInfoAction = { _ in onInfoAction() }
+        self.onWatchlistToggle = { _ in onWatchlistToggle() }
     }
     
     public var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            // Backdrop Image
-            GeometryReader { geometry in
-                if let backdropURL = movie.backdropURL {
-                    FlickerAsyncImage(
-                        url: backdropURL,
-                        contentMode: .fill,
-                        placeholder: {
-                            FlickerSkeleton(.backdrop(height: 480))
-                        },
-                        failure: {
-                            FlickerColors.surfaceCard
-                                .frame(height: 480)
-                        }
-                    )
-                    .frame(width: geometry.size.width, height: 480)
-                    .clipped()
-                } else {
+        GeometryReader { geometry in
+            ZStack(alignment: .bottom) {
+                if movies.isEmpty {
                     FlickerColors.surfaceCard
-                        .frame(height: 480)
+                        .frame(height: 500)
+                } else if movies.count == 1, let movie = movies.first {
+                    heroSlide(movie: movie, width: geometry.size.width)
+                } else {
+                    TabView(selection: $currentIndex) {
+                        ForEach(Array(movies.enumerated()), id: \.element.id) { index, movie in
+                            heroSlide(movie: movie, width: geometry.size.width)
+                                .tag(index)
+                        }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    .onReceive(timer) { _ in
+                        guard movies.count > 1 else { return }
+                        withAnimation(.easeInOut(duration: 0.5)) {
+                            currentIndex = (currentIndex + 1) % movies.count
+                        }
+                    }
+                    
+                    // Stationary Page Indicator at bottom
+                    HStack(spacing: 6) {
+                        ForEach(0..<movies.count, id: \.self) { index in
+                            Button {
+                                withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+                                    currentIndex = index
+                                }
+                            } label: {
+                                Capsule()
+                                    .fill(index == currentIndex ? FlickerColors.brandPrimary : Color.white.opacity(0.35))
+                                    .frame(width: index == currentIndex ? 20 : 6, height: 6)
+                                    .animation(.spring(response: 0.35, dampingFraction: 0.7), value: currentIndex)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Slide \(index + 1) of \(movies.count)")
+                        }
+                    }
+                    .padding(.bottom, FlickerSpacing.small)
                 }
             }
-            .frame(height: 480)
+        }
+        .frame(height: 500)
+    }
+    
+    private func heroSlide(movie: Movie, width: CGFloat) -> some View {
+        ZStack(alignment: .bottomLeading) {
+            // Backdrop Image
+            if let backdropURL = movie.backdropURL {
+                FlickerAsyncImage(
+                    url: backdropURL,
+                    contentMode: .fill,
+                    placeholder: {
+                        FlickerSkeleton(.backdrop(height: 500))
+                    },
+                    failure: {
+                        FlickerColors.surfaceCard
+                            .frame(height: 500)
+                    }
+                )
+                .frame(width: width, height: 500)
+                .clipped()
+            } else {
+                FlickerColors.surfaceCard
+                    .frame(width: width, height: 500)
+            }
             
             // Multiple Gradient Overlays for Cinematic Depth & Text Legibility
             VStack {
                 // Top vignette for navigation bar readability
                 LinearGradient(
                     gradient: Gradient(colors: [
-                        FlickerColors.backgroundPrimary.opacity(0.8),
+                        FlickerColors.backgroundPrimary.opacity(0.85),
                         Color.clear
                     ]),
                     startPoint: .top,
@@ -75,7 +139,7 @@ public struct HeroBannerView: View {
                 )
                 .frame(height: 320)
             }
-            .frame(height: 480)
+            .frame(width: width, height: 500)
             
             // Hero Content (Title, Badges, Overview, Buttons)
             VStack(alignment: .leading, spacing: FlickerSpacing.small) {
@@ -120,7 +184,7 @@ public struct HeroBannerView: View {
                         icon: FlickerIcons.play,
                         style: .primary,
                         size: .medium,
-                        action: onPlayAction
+                        action: { onPlayAction(movie) }
                     )
                     
                     // More Info button
@@ -129,23 +193,23 @@ public struct HeroBannerView: View {
                         icon: FlickerIcons.info,
                         style: .secondary,
                         size: .medium,
-                        action: onInfoAction
+                        action: { onInfoAction(movie) }
                     )
                     
                     // Quick Watchlist toggle button
                     FlickerButton(
-                        icon: isInWatchlist ? FlickerIcons.watchlistRemove : FlickerIcons.watchlistAdd,
+                        icon: isMovieInWatchlist(movie.id) ? FlickerIcons.watchlistRemove : FlickerIcons.watchlistAdd,
                         style: .iconOnly,
                         size: .medium,
-                        action: onWatchlistToggle
+                        action: { onWatchlistToggle(movie) }
                     )
                 }
                 .padding(.top, FlickerSpacing.xxSmall)
             }
             .padding(.horizontal, FlickerSpacing.large)
-            .padding(.bottom, FlickerSpacing.large)
+            .padding(.bottom, movies.count > 1 ? FlickerSpacing.xxLarge : FlickerSpacing.large)
         }
-        .frame(height: 480)
+        .frame(width: width, height: 500)
     }
 }
 
@@ -153,11 +217,11 @@ public struct HeroBannerView: View {
     ZStack {
         FlickerColors.backgroundPrimary.ignoresSafeArea()
         HeroBannerView(
-            movie: MockData.dunePartTwo,
-            isInWatchlist: true,
-            onPlayAction: {},
-            onInfoAction: {},
-            onWatchlistToggle: {}
+            movies: [MockData.dunePartTwo, MockData.oppenheimer, MockData.interstellar],
+            isMovieInWatchlist: { _ in true },
+            onPlayAction: { _ in },
+            onInfoAction: { _ in },
+            onWatchlistToggle: { _ in }
         )
     }
 }

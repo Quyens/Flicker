@@ -28,6 +28,19 @@ public struct HomeFeedData: Hashable, Sendable {
         trendingMovies.isEmpty &&
         popularMovies.isEmpty
     }
+    
+    /// Top featured movies for the swipeable hero banner carousel
+    public var featuredMovies: [Movie] {
+        var list: [Movie] = []
+        if let featured = featuredMovie {
+            list.append(featured)
+        }
+        for movie in trendingMovies where movie.id != featuredMovie?.id {
+            list.append(movie)
+            if list.count >= 5 { break }
+        }
+        return list
+    }
 }
 
 /// Use case protocol for fetching the consolidated Home feed.

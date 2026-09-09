@@ -70,19 +70,21 @@ public struct HomeView: View {
     private func loadedFeedView(data: HomeFeedData) -> some View {
         ScrollView(showsIndicators: false) {
             LazyVStack(spacing: FlickerSpacing.xLarge) {
-                // 3.1 Hero Banner
-                if let featured = data.featuredMovie {
+                // 3.1 Hero Banner Carousel (Swipeable featured movies)
+                if !data.featuredMovies.isEmpty {
                     HeroBannerView(
-                        movie: featured,
-                        isInWatchlist: viewModel.isInWatchlist(featured.id),
-                        onPlayAction: {
-                            router.navigate(to: .player(id: featured.id))
+                        movies: data.featuredMovies,
+                        isMovieInWatchlist: { movieId in
+                            viewModel.isInWatchlist(movieId)
                         },
-                        onInfoAction: {
-                            router.navigate(to: .movieDetail(id: featured.id))
+                        onPlayAction: { movie in
+                            router.navigate(to: .player(id: movie.id))
                         },
-                        onWatchlistToggle: {
-                            Task { await viewModel.toggleWatchlist(for: featured) }
+                        onInfoAction: { movie in
+                            router.navigate(to: .movieDetail(id: movie.id))
+                        },
+                        onWatchlistToggle: { movie in
+                            Task { await viewModel.toggleWatchlist(for: movie) }
                         }
                     )
                 }
