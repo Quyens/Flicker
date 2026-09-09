@@ -18,6 +18,7 @@ public final class AppContainer {
     public let notificationRepository: NotificationRepository
     public let downloadRepository: DownloadRepository
     public let recommendationRepository: RecommendationRepository
+    public let subscriptionRepository: SubscriptionRepository
     
     public init(
         configuration: AppConfiguration = .shared,
@@ -31,7 +32,8 @@ public final class AppContainer {
         reviewRepository: ReviewRepository = UserDefaultsReviewRepository(),
         notificationRepository: NotificationRepository = LocalNotificationRepository(),
         downloadRepository: DownloadRepository = LocalDownloadRepository(),
-        recommendationRepository: RecommendationRepository? = nil
+        recommendationRepository: RecommendationRepository? = nil,
+        subscriptionRepository: SubscriptionRepository = LocalSubscriptionRepository()
     ) {
         self.configuration = configuration
         self.router = router ?? NavigationRouter()
@@ -69,5 +71,6 @@ public final class AppContainer {
             historyRepository: historyRepository,
             watchlistRepository: watchlistRepository
         )
+        self.subscriptionRepository = subscriptionRepository
     }
 }

@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		50C3A647EEB946E1AF48233F /* PremiumPaywallViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E8907BAF947434FA7EF8F73 /* PremiumPaywallViewModel.swift */; };
+		45E156563A7D4A1284423B7C /* PremiumPaywallState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6772F515354126932B76A1 /* PremiumPaywallState.swift */; };
+		5A55FE7E64324D3EA3AA0D44 /* PremiumFeatureMatrixView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D50ADABAD14D928DD1B491 /* PremiumFeatureMatrixView.swift */; };
+		7B631D2916A647CBAC633581 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4590BFD08EE14AD49F7E313F /* PaywallView.swift */; };
+		B1882EB8AFA3427B8596004B /* PlanCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90DF6A2506E64519B749A466 /* PlanCardView.swift */; };
+		7A14B98854094B539E5201B3 /* LocalSubscriptionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2785CC2FA264659BF95CB09 /* LocalSubscriptionRepository.swift */; };
+		F19A37B45E394907AACE54F5 /* SubscriptionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD8EE22C48B743B2A896D328 /* SubscriptionRepository.swift */; };
+		079D5D9549DC47128B368A61 /* SubscriptionPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = B433C538C80A47A6B1182363 /* SubscriptionPlan.swift */; };
+		B5CB195A24CB40CEA0194433 /* SubscriptionUseCases.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D544918BD74144A32F2404 /* SubscriptionUseCases.swift */; };
 		F54F383DE7F54EB9B3C9C40B /* SmartQueryMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 855CF56F23624129A195566F /* SmartQueryMatcher.swift */; };
 		2721ABB908A14DF5B0354330 /* RecommendationsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 460281DB0FC2441AA098B2BB /* RecommendationsState.swift */; };
 		53DEAC85905F45D5A0C9715F /* RecommendationsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0120E24BDC524B56A9A68867 /* RecommendationsViewModel.swift */; };
@@ -176,6 +185,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4E8907BAF947434FA7EF8F73 /* PremiumPaywallViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/ViewModels/PremiumPaywallViewModel.swift"; sourceTree = "<group>"; };
+		AF6772F515354126932B76A1 /* PremiumPaywallState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/ViewModels/PremiumPaywallState.swift"; sourceTree = "<group>"; };
+		E3D50ADABAD14D928DD1B491 /* PremiumFeatureMatrixView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/Views/PremiumFeatureMatrixView.swift"; sourceTree = "<group>"; };
+		4590BFD08EE14AD49F7E313F /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/Views/PaywallView.swift"; sourceTree = "<group>"; };
+		90DF6A2506E64519B749A466 /* PlanCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Premium/Views/PlanCardView.swift"; sourceTree = "<group>"; };
+		C2785CC2FA264659BF95CB09 /* LocalSubscriptionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Data/Repositories/Local/LocalSubscriptionRepository.swift"; sourceTree = "<group>"; };
+		AD8EE22C48B743B2A896D328 /* SubscriptionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Repositories/SubscriptionRepository.swift"; sourceTree = "<group>"; };
+		B433C538C80A47A6B1182363 /* SubscriptionPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/Models/SubscriptionPlan.swift"; sourceTree = "<group>"; };
+		A2D544918BD74144A32F2404 /* SubscriptionUseCases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Domain/UseCases/SubscriptionUseCases.swift"; sourceTree = "<group>"; };
 		855CF56F23624129A195566F /* SmartQueryMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Core/Recommendations/SmartQueryMatcher.swift"; sourceTree = "<group>"; };
 		460281DB0FC2441AA098B2BB /* RecommendationsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/ViewModels/RecommendationsState.swift"; sourceTree = "<group>"; };
 		0120E24BDC524B56A9A68867 /* RecommendationsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Flicker/Features/Recommendations/ViewModels/RecommendationsViewModel.swift"; sourceTree = "<group>"; };
@@ -526,6 +544,15 @@
 				97D6AD3BAB3647F0BC15D683 /* RecommendationRepository.swift */,
 				3DD7C93402F34EA792D44E0C /* RecommendationCluster.swift */,
 				3F60146CDA1147C590A04FDB /* RecommendationUseCases.swift */,
+				4E8907BAF947434FA7EF8F73 /* PremiumPaywallViewModel.swift */,
+				AF6772F515354126932B76A1 /* PremiumPaywallState.swift */,
+				E3D50ADABAD14D928DD1B491 /* PremiumFeatureMatrixView.swift */,
+				4590BFD08EE14AD49F7E313F /* PaywallView.swift */,
+				90DF6A2506E64519B749A466 /* PlanCardView.swift */,
+				C2785CC2FA264659BF95CB09 /* LocalSubscriptionRepository.swift */,
+				AD8EE22C48B743B2A896D328 /* SubscriptionRepository.swift */,
+				B433C538C80A47A6B1182363 /* SubscriptionPlan.swift */,
+				A2D544918BD74144A32F2404 /* SubscriptionUseCases.swift */,
 );
 			sourceTree = "<group>";
 		};
@@ -771,6 +798,15 @@ FB5D57AB493356198BC62430 /* SearchMoviesUseCase.swift in Sources */,
 				E79F26D1FF3F4FC4B0C69560 /* RecommendationRepository.swift in Sources */,
 				1580F26C314C43DEB2CC458F /* RecommendationCluster.swift in Sources */,
 				992846E87F334BB6976995F9 /* RecommendationUseCases.swift in Sources */,
+				50C3A647EEB946E1AF48233F /* PremiumPaywallViewModel.swift in Sources */,
+				45E156563A7D4A1284423B7C /* PremiumPaywallState.swift in Sources */,
+				5A55FE7E64324D3EA3AA0D44 /* PremiumFeatureMatrixView.swift in Sources */,
+				7B631D2916A647CBAC633581 /* PaywallView.swift in Sources */,
+				B1882EB8AFA3427B8596004B /* PlanCardView.swift in Sources */,
+				7A14B98854094B539E5201B3 /* LocalSubscriptionRepository.swift in Sources */,
+				F19A37B45E394907AACE54F5 /* SubscriptionRepository.swift in Sources */,
+				079D5D9549DC47128B368A61 /* SubscriptionPlan.swift in Sources */,
+				B5CB195A24CB40CEA0194433 /* SubscriptionUseCases.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};

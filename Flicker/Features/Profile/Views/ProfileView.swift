@@ -216,6 +216,13 @@ public struct ProfileView: View {
                 icon: "sparkles",
                 action: { router.navigate(to: .recommendations) }
             )
+            Divider().background(FlickerColors.divider)
+            menuRow(
+                title: "Gói Thuê Bao Flicker VIP",
+                icon: "crown.fill",
+                badge: "NÂNG CẤP",
+                action: { router.navigate(to: .paywall) }
+            )
         }
         .background(FlickerColors.surfaceCard)
         .clipShape(RoundedRectangle(cornerRadius: FlickerRadius.medium))

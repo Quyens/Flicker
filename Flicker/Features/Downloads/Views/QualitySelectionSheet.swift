@@ -8,6 +8,7 @@ public struct QualitySelectionSheet: View {
     let onConfirm: (DownloadQuality) -> Void
     
     @State private var selectedQuality: DownloadQuality = .hd1080p
+    @State private var isPaywallPresented: Bool = false
     
     public init(movie: Movie, onConfirm: @escaping (DownloadQuality) -> Void) {
         self.movie = movie
@@ -56,8 +57,20 @@ public struct QualitySelectionSheet: View {
                 
                 // Start Download Button
                 Button {
-                    onConfirm(selectedQuality)
-                    dismiss()
+                    if selectedQuality == .uhd4k {
+                        Task {
+                            let has4K = (try? await AppContainer.shared.subscriptionRepository.checkEntitlement(.ultraHDPlayback)) ?? false
+                            if has4K {
+                                onConfirm(selectedQuality)
+                                dismiss()
+                            } else {
+                                isPaywallPresented = true
+                            }
+                        }
+                    } else {
+                        onConfirm(selectedQuality)
+                        dismiss()
+                    }
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: "arrow.down.circle.fill")
@@ -94,6 +107,9 @@ public struct QualitySelectionSheet: View {
         }
         .presentationDetents([.fraction(0.55)])
         .presentationDragIndicator(.visible)
+        .sheet(isPresented: $isPaywallPresented) {
+            PaywallView()
+        }
     }
     
     private func qualityCard(_ quality: DownloadQuality) -> some View {
@@ -116,6 +132,14 @@ public struct QualitySelectionSheet: View {
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(FlickerColors.brandPrimary.opacity(0.15))
+                                .clipShape(Capsule())
+                        } else if quality == .uhd4k {
+                            Text("VIP ULTRA")
+                                .font(FlickerTypography.badge)
+                                .foregroundColor(Color(hex: "F5A623"))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color(hex: "F5A623").opacity(0.15))
                                 .clipShape(Capsule())
                         }
                     }

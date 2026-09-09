@@ -61,6 +61,8 @@ struct FlickerApp: App {
             DownloadsView()
         case .recommendations:
             RecommendationsView()
+        case .paywall:
+            PaywallView()
         default:
             ZStack {
                 FlickerColors.backgroundPrimary.ignoresSafeArea()
