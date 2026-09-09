@@ -29,6 +29,8 @@ struct FlickerApp: App {
         switch route {
         case .home:
             HomeView()
+        case .movieDetail(let id):
+            MovieDetailView(movieId: id)
         case .designSystemShowcase:
             DesignSystemShowcaseView()
         default:
