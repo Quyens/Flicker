@@ -12,8 +12,8 @@ def authenticate_request(headers: Dict[str, str], optional: bool = False) -> Tup
     Extracts Bearer token from headers and validates signature.
     Returns: (is_authenticated: bool, user_claims: dict or None, profile_id: str or None)
     """
-    auth_header = headers.get("Authorization") or headers.get("authorization") or ""
-    profile_id = headers.get("X-Profile-ID") or headers.get("x-profile-id")
+    auth_header = next((v for k, v in headers.items() if k.lower() == "authorization"), "")
+    profile_id = next((v for k, v in headers.items() if k.lower() == "x-profile-id"), None)
     
     if not auth_header:
         if optional:

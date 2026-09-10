@@ -16,6 +16,11 @@ from .search import (
     validate_search_params,
     sanitize_query_string
 )
+from .watchlist import (
+    validate_watchlist_query,
+    validate_movie_id_param,
+    validate_add_watchlist_payload
+)
 
 __all__ = [
     "success_response",
@@ -30,5 +35,9 @@ __all__ = [
     "validate_id_param",
     "validate_genre_id_param",
     "validate_search_params",
-    "sanitize_query_string"
+    "sanitize_query_string",
+    "validate_watchlist_query",
+    "validate_movie_id_param",
+    "validate_add_watchlist_payload"
 ]
+
