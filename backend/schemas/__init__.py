@@ -7,14 +7,22 @@ from .auth import (
     validate_forgot_password_request,
     validate_reset_password_request
 )
+from .catalog import (
+    validate_catalog_query,
+    validate_id_param,
+    validate_genre_id_param
+)
 
 __all__ = [
     "success_response",
     "error_response",
-    "HealthResponseSchema",
+    "make_health_payload",
     "validate_register_request",
     "validate_login_request",
     "validate_refresh_request",
     "validate_forgot_password_request",
-    "validate_reset_password_request"
+    "validate_reset_password_request",
+    "validate_catalog_query",
+    "validate_id_param",
+    "validate_genre_id_param"
 ]
