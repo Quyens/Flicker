@@ -12,6 +12,10 @@ from .catalog import (
     validate_id_param,
     validate_genre_id_param
 )
+from .search import (
+    validate_search_params,
+    sanitize_query_string
+)
 
 __all__ = [
     "success_response",
@@ -24,5 +28,7 @@ __all__ = [
     "validate_reset_password_request",
     "validate_catalog_query",
     "validate_id_param",
-    "validate_genre_id_param"
+    "validate_genre_id_param",
+    "validate_search_params",
+    "sanitize_query_string"
 ]
