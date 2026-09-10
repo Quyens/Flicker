@@ -1,0 +1,68 @@
+{
+  "development": {
+    "database": {
+      "host": "${DB_HOST:-localhost}",
+      "port": 5432,
+      "name": "flicker_dev",
+      "user": "${DB_USER:-flicker_admin}",
+      "password": "${DB_PASSWORD:-flicker_dev_password_change_in_prod}",
+      "ssl_mode": "disable",
+      "max_connections": 25,
+      "idle_connections": 10,
+      "connection_timeout_seconds": 10
+    },
+    "migration": {
+      "auto_apply": true,
+      "seed_sample_data": true,
+      "allow_destructive_reset": true
+    },
+    "logging": {
+      "log_sql_queries": true,
+      "log_level": "debug"
+    }
+  },
+  "staging": {
+    "database": {
+      "host": "${DB_HOST:-staging-db.flicker.internal}",
+      "port": 5432,
+      "name": "flicker_staging",
+      "user": "${DB_USER}",
+      "password": "${DB_PASSWORD}",
+      "ssl_mode": "require",
+      "max_connections": 50,
+      "idle_connections": 20,
+      "connection_timeout_seconds": 15
+    },
+    "migration": {
+      "auto_apply": false,
+      "seed_sample_data": false,
+      "allow_destructive_reset": false
+    },
+    "logging": {
+      "log_sql_queries": false,
+      "log_level": "info"
+    }
+  },
+  "production": {
+    "database": {
+      "host": "${DB_HOST:-prod-db.flicker.internal}",
+      "port": 5432,
+      "name": "flicker_prod",
+      "user": "${DB_USER}",
+      "password": "${DB_PASSWORD}",
+      "ssl_mode": "verify-full",
+      "max_connections": 150,
+      "idle_connections": 40,
+      "connection_timeout_seconds": 20
+    },
+    "migration": {
+      "auto_apply": false,
+      "seed_sample_data": false,
+      "allow_destructive_reset": false
+    },
+    "logging": {
+      "log_sql_queries": false,
+      "log_level": "warn"
+    }
+  }
+}

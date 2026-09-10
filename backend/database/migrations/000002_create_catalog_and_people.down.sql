@@ -1,0 +1,9 @@
+-- Migration 000002: Rollback Catalog and People
+-- Down Migration
+
+DROP TABLE IF EXISTS directors CASCADE;
+DROP TABLE IF EXISTS movie_cast CASCADE;
+DROP TABLE IF EXISTS people CASCADE;
+DROP TABLE IF EXISTS movie_genres CASCADE;
+DROP TABLE IF EXISTS movies CASCADE;
+DROP TABLE IF EXISTS genres CASCADE;
