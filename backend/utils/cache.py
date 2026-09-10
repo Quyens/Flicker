@@ -83,3 +83,4 @@ class TTLCache:
             }
 
 home_cache = TTLCache(default_ttl_seconds=60)
+movie_detail_cache = TTLCache(default_ttl_seconds=300)

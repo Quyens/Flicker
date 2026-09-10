@@ -219,7 +219,8 @@ class Movie:
         genres: Optional[List[Genre]] = None,
         cast: Optional[List[CastMember]] = None,
         directors: Optional[List[Director]] = None,
-        seasons: Optional[List[Season]] = None
+        seasons: Optional[List[Season]] = None,
+        similar_movies: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
         data = {
             "id": self.id,
@@ -248,6 +249,10 @@ class Movie:
             data["cast"] = [c.to_dict() for c in cast]
         if directors is not None:
             data["directors"] = [d.to_dict() for d in directors]
-        if seasons is not None and self.type == "series":
+            data["director"] = directors[0].to_dict() if len(directors) > 0 else None
+        if seasons is not None:
             data["seasons"] = [s.to_dict() for s in seasons]
+        if similar_movies is not None:
+            data["similarMovies"] = similar_movies
         return data
+

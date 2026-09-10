@@ -484,6 +484,62 @@ class MovieRepository(BaseRepository):
         with self._lock:
             return self._movies.get(movie_id)
 
+    def get_complete_movie_detail_aggregate(self, movie_id: str) -> Optional[Dict[str, Any]]:
+        """
+        Fetches the complete movie detail aggregate in a single thread-safe lookup.
+        Prevents N+1 query problems by batch-assembling in one pass:
+        - Movie metadata
+        - Movie genres
+        - Movie cast with Person details
+        - Movie directors with Person details
+        - Seasons and nested Episodes
+        - Similar movies (by shared genres and popularity) with their genres
+        """
+        with self._lock:
+            movie = self._movies.get(movie_id)
+            if not movie:
+                return None
+
+            # 1. Genres
+            genre_ids = self._movie_genres.get(movie_id, set())
+            genres = [self._genres[gid] for gid in genre_ids if gid in self._genres]
+
+            # 2. Cast (sorted by order_index)
+            cast = list(self._movie_cast.get(movie_id, []))
+            cast.sort(key=lambda c: c.order_index)
+
+            # 3. Directors
+            directors = list(self._movie_directors.get(movie_id, []))
+
+            # 4. Seasons & Episodes
+            season_ids = self._movie_seasons.get(movie_id, [])
+            seasons = [self._seasons[sid] for sid in season_ids if sid in self._seasons]
+            seasons.sort(key=lambda s: s.season_number)
+
+            # 5. Similar Movies (avoid N+1 by batch-resolving genres)
+            similar_movies: List[Dict[str, Any]] = []
+            if genre_ids:
+                candidates = []
+                for mid, m in self._movies.items():
+                    if mid == movie_id:
+                        continue
+                    shared = len(genre_ids.intersection(self._movie_genres.get(mid, set())))
+                    if shared > 0:
+                        candidates.append((shared, m.popularity_score, m))
+                candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+                for _, _, sm in candidates[:6]:
+                    sm_genre_ids = self._movie_genres.get(sm.id, set())
+                    sm_genres = [self._genres[gid] for gid in sm_genre_ids if gid in self._genres]
+                    similar_movies.append(sm.to_dict(genres=sm_genres))
+
+            return movie.to_dict(
+                genres=genres,
+                cast=cast,
+                directors=directors,
+                seasons=seasons,
+                similar_movies=similar_movies
+            )
+
     def get_movie_genres(self, movie_id: str) -> List[Genre]:
         with self._lock:
             genre_ids = self._movie_genres.get(movie_id, set())

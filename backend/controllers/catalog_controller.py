@@ -28,8 +28,18 @@ class CatalogController(BaseController):
     def get_movie(self, request: Any) -> Tuple[int, Dict[str, Any]]:
         """Handles GET /api/v1/movies/{id}"""
         movie_id = validate_id_param(request.path_params.get("id"), "id")
-        data = self.service.get_movie_detail(movie_id)
-        return 200, self.success(data=data)
+        query_params = getattr(request, "query_params", {})
+        bypass_cache = query_params.get("refresh", "").lower() in ("true", "1")
+        data, etag, is_hit = self.service.get_movie_detail(movie_id, bypass_cache=bypass_cache)
+        return 200, self.success(
+            data=data,
+            meta={
+                "cached": is_hit,
+                "etag": etag,
+                "cacheTtlSeconds": 300
+            }
+        )
+
 
     def get_trending(self, request: Any) -> Tuple[int, Dict[str, Any]]:
         """Handles GET /api/v1/movies/trending"""

@@ -9,12 +9,18 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..repositories.movie_repository import MovieRepository, movie_repository
 from ..models.catalog import Movie, Genre, Person, Season, Episode
+from ..utils.cache import TTLCache, movie_detail_cache
 from ..utils.errors import NotFoundError
 from .base import BaseService
 
 class CatalogService(BaseService):
-    def __init__(self, repo: Optional[MovieRepository] = None):
+    def __init__(
+        self,
+        repo: Optional[MovieRepository] = None,
+        cache: Optional[TTLCache] = None
+    ):
         self.movie_repo = repo or movie_repository
+        self.cache = cache or movie_detail_cache
 
     def _paginate_response(
         self,
@@ -53,17 +59,29 @@ class CatalogService(BaseService):
         )
         return self._paginate_response(movies, total, params.get("page", 1), params.get("limit", 20))
 
-    def get_movie_detail(self, movie_id: str) -> Dict[str, Any]:
-        movie = self.movie_repo.find_movie_by_id(movie_id)
-        if not movie:
+    def get_movie_detail(
+        self,
+        movie_id: str,
+        bypass_cache: bool = False
+    ) -> Tuple[Dict[str, Any], str, bool]:
+        """
+        Retrieves complete movie detail aggregate with 5-minute TTL caching and ETag.
+        Returns: (data_dict, etag, is_cache_hit)
+        """
+        cache_key = f"movie_detail_{movie_id}"
+        if not bypass_cache:
+            cached = self.cache.get(cache_key)
+            if cached is not None:
+                cached_data, etag, _ = cached
+                return cached_data, etag, True
+
+        detail = self.movie_repo.get_complete_movie_detail_aggregate(movie_id)
+        if not detail:
             raise NotFoundError(f"Movie with ID '{movie_id}' not found", code="MOVIE_NOT_FOUND")
 
-        genres = self.movie_repo.get_movie_genres(movie_id)
-        cast = self.movie_repo.get_movie_cast(movie_id)
-        directors = self.movie_repo.get_movie_directors(movie_id)
-        seasons = self.movie_repo.get_movie_seasons(movie_id) if movie.type == "series" else None
+        etag = self.cache.set(cache_key, detail, ttl_seconds=300)
+        return detail, etag, False
 
-        return movie.to_dict(genres=genres, cast=cast, directors=directors, seasons=seasons)
 
     def get_movie_cast(self, movie_id: str) -> List[Dict[str, Any]]:
         movie = self.movie_repo.find_movie_by_id(movie_id)
