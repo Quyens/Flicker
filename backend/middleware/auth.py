@@ -32,6 +32,8 @@ def authenticate_request(headers: Dict[str, str], optional: bool = False) -> Tup
     if not is_valid:
         if optional:
             return False, None, profile_id
-        raise UnauthorizedError(error_msg or "Invalid access token", code="TOKEN_INVALID")
+        code = "TOKEN_EXPIRED" if error_msg == "Token has expired" else "TOKEN_INVALID"
+        raise UnauthorizedError(error_msg or "Invalid access token", code=code)
         
+    claims["_raw_token"] = token
     return True, claims, profile_id

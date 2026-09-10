@@ -41,6 +41,10 @@ class ForbiddenError(AppError):
     def __init__(self, message: str = "Forbidden Resource", code: str = "FORBIDDEN"):
         super().__init__(message, code=code, status_code=403)
 
+class ConflictError(AppError):
+    def __init__(self, message: str = "Resource Conflict", code: str = "CONFLICT", details: Optional[Any] = None):
+        super().__init__(message, code=code, status_code=409, details=details)
+
 class NotFoundError(AppError):
     def __init__(self, message: str = "Resource Not Found", code: str = "NOT_FOUND"):
         super().__init__(message, code=code, status_code=404)

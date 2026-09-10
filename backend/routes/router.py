@@ -47,6 +47,12 @@ class Router:
             if params is not None:
                 request.path_params = params
                 try:
+                    if not route.is_public:
+                        from ..middleware.auth import authenticate_request
+                        _, claims, profile_id = authenticate_request(getattr(request, "headers", {}))
+                        request.user = claims
+                        request.profile_id = profile_id
+
                     status_code, payload = route.handler(request)
                     return status_code, payload, route.is_public
                 except AppError as ae:

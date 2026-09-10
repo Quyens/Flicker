@@ -130,16 +130,10 @@ class FlickerHTTPHandler(BaseHTTPRequestHandler):
             if not is_allowed:
                 raise RateLimitError()
 
-            # 3. Route Dispatch
+            # 3. Route Dispatch (includes auth middleware enforcement for protected endpoints)
             status_code, payload, is_public = router.dispatch(req.method, req.path, req)
 
-            # 4. Enforce Auth on Private Routes
-            if not is_public:
-                is_auth, user_claims, profile_id = authenticate_request(req.headers)
-                req.user = user_claims
-                req.profile_id = profile_id
-
-            # 5. Send Response
+            # 4. Send Response
             self._send_response_envelope(status_code, payload, rate_limit_info)
 
         except AppError as ae:
